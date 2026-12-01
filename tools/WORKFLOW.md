@@ -15,7 +15,7 @@
 ## 3. Дауыс — ElevenLabs (ТЕК дауыс үшін)
 - `creative_generate_speech`: voice_id `5Vp0RlwW50Qljjz3LC4k` («qalqan qulaq»), model `eleven_v3`, generations_count 1.
 - `creative_get_generations` → full_res_url.
-- Жүктеу: алдымен бұлттан `curl`. 403 болса → Санжардың Mac-індегі Claude браузерінде (mcp__remote-devices__Claude_Browser__*) сілтемені аш, JS: `const b=await fetch(location.href).then(r=>r.blob());const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vo_NN.mp3';document.body.appendChild(a);a.click()` → ~/Downloads → `device_bash` арқылы «Новая папка/tazalyq_kz» папкасына көшір → `device_stage_files`.
+- Жүктеу: бұлттан тікелей `curl -sS -o vo.mp3 "<full_res_url>"` (elevenlabsusercontent.com рұқсат етілген, 2026-12-01 тексерілді). Mac керек емес.
 
 ## 4. Анимация және рендер
 - `tools/scene.html` — үлгі: `RENDERERS.toilet / hands / japan` — әр видео — `RENDERERS.<атауы>=function(t,k,lt){...}` (k — көрініс нөмірі, lt — көрініс ішіндегі уақыт), seg.json ішінде "video":"<атауы>". Қосымша фондар: `bathroom()`, `restroom()`, `classroom()`, `street()`, `darkLab()`; кейіпкерлер: `student()`; құралдар: `plume()`, `clockFace()`, `pie()`, `personIcon()`, `notes()`, `broom()`, `qEnd()`. Функциялар: `kitchen()`, `lab()`, `host()` (тақия+шапан жігіт — ЖАЛҒЫЗ жүргізуші), `scientist()`, `bacterium()`, `sponge()`, `stamp()`, `cap()`, `card()`. Жаңа видеоға `render(t)` ішіндегі `switch` көріністерін және керек жаңа фондарды (дәретхана, аурухана, стадион, метро, мектеп...) жаз. Әйел кейіпкер, әже, кимешек, хиджаб — ЖОҚ.
