@@ -7,6 +7,10 @@ vo_path, out = sys.argv[3], sys.argv[4]
 dur = seg["dur"]; N = int(dur * SR)
 rng = np.random.default_rng(7)
 
+def add(buf, st, s):
+    if st < 0 or st >= len(buf): return
+    n = min(len(s), len(buf) - st); buf[st:st + n] += s[:n]
+
 def pluck(freq, length, damp=0.996):
     n = int(SR / freq); buf = rng.uniform(-1, 1, n); out = np.zeros(int(length * SR))
     for i in range(len(out)):
@@ -30,20 +34,20 @@ while t < dur:
     pattern = [0, 1, 2, 1, 0, 2, 1, 2]  # arpeggio eighths
     for j, idx in enumerate(pattern):
         st = int((t + j * beat / 2) * SR); s = P(ch[idx] + 12, 0.6) * 0.32
-        music[st:st + len(s)] += s[:len(music) - st]
+        add(music, st, s)
     b = P(ch[0] - 12, 1.2) * 0.45  # bass on 1 and 3
     for k in (0, 2):
-        st = int((t + k * beat) * SR); music[st:st + len(b)] += b[:len(music) - st]
+        st = int((t + k * beat) * SR); add(music, st, b)
     # soft kick + shaker
     for k in range(4):
         st = int((t + k * beat) * SR); L = int(0.18 * SR); tt = np.arange(L) / SR
         kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 18) * 0.5
-        music[st:st + L] += kick[:len(music) - st]
+        add(music, st, kick)
         for h in (0.5,):
             st2 = int((t + (k + h) * beat) * SR); L2 = int(0.05 * SR)
             sh = rng.normal(0, 1, L2) * np.exp(-np.arange(L2) / SR * 80) * 0.08
             sh = np.diff(sh, prepend=0)
-            music[st2:st2 + L2] += sh[:len(music) - st2]
+            add(music, st2, sh)
     t += 4 * beat; bar += 1
 music = music[:N]
 music /= np.max(np.abs(music)) + 1e-9
@@ -60,11 +64,11 @@ def whoosh(at):
     env = np.sin(np.pi * tt / tt[-1]) ** 3
     s = n / (np.max(np.abs(n)) + 1e-9) * env * 0.12
     st = max(int(at * SR) - int(0.19 * SR), 0)
-    sfx[st:st + L] += s[:len(sfx) - st]
+    add(sfx, st, s)
 def pop(at):
     L = int(0.12 * SR); tt = np.arange(L) / SR
     s = np.sin(2 * np.pi * (500 + 900 * tt / tt[-1]) * tt) * np.exp(-tt * 35) * 0.45
-    st = int(at * SR); sfx[st:st + L] += s[:len(sfx) - st]
+    st = int(at * SR); add(sfx, st, s)
 for i, (st, _) in enumerate(seg["seg"]):
     if i > 0: whoosh(st)
 for p in pops: pop(p)

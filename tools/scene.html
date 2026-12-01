@@ -181,44 +181,183 @@ window.SEG=null; window.AMP=[]; window.FPS=30;
 function mouthAt(t){const i=Math.floor(t*FPS);const a=AMP[i]||0;return clamp((a-0.04)*3.2,0,1);}
 function blinkAt(t){const ph=(t+0.37)%3.3;return ph<0.12;}
 
-window.render=function(t){
- const S=SEG; let k=S.findIndex((s,i)=>t>=s[0]&&(i==S.length-1||t<S[i+1][0])); if(k<0)k=0;
- const st=S[k][0], lt=t-st, p=lt; // local time
- const mo=mouthAt(t), bl=blinkAt(t), bob=Math.sin(t*2.2)*6;
- let bg='',fx='',ch='',tx='';
- const H=(o)=>host(Object.assign({x:0,y:810+bob,s:1,mouth:mo,blink:bl},o));
+/* ===== extra backgrounds ===== */
+function bathroom(){
+ let s=`<rect width="1080" height="1920" fill="#d8eef0"/>`;
+ s+=`<g opacity=".6">`;for(let y=0;y<1200;y+=90)for(let x=0;x<1080;x+=90)s+=`<rect x="${x+4}" y="${y+4}" width="82" height="82" rx="6" fill="#eaf7f8"/>`;s+=`</g>`;
+ s+=`<rect x="380" y="180" width="320" height="400" rx="30" fill="#bfe3ea" stroke="#fff" stroke-width="14"/>
+ <rect x="60" y="300" width="220" height="40" rx="10" fill="#fff"/><rect x="90" y="220" width="30" height="80" rx="8" fill="#80cbc4"/><rect x="140" y="240" width="28" height="60" rx="8" fill="#f48fb1"/>
+ <rect x="200" y="250" width="40" height="50" rx="8" fill="#fff59d"/>
+ <rect x="820" y="250" width="200" height="420" rx="20" fill="#fff" opacity=".9"/><rect x="840" y="270" width="160" height="380" rx="14" fill="#90caf9" opacity=".5"/>
+ <rect y="1200" width="1080" height="720" fill="#b0bec5"/>`;
+ for(let x=0;x<1080;x+=120)s+=`<rect x="${x+3}" y="1203" width="114" height="114" fill="#cfd8dc"/>`;
+ return s;
+}
+function toiletBig(x,y,s,lidOpen){
+ return `<g transform="translate(${x} ${y}) scale(${s})">
+ <rect x="-150" y="-330" width="300" height="230" rx="24" fill="#fff" stroke="#90a4ae" stroke-width="8"/>
+ <rect x="80" y="-300" width="40" height="14" rx="7" fill="#b0bec5"/>
+ ${lidOpen?`<rect x="-170" y="-420" width="340" height="60" rx="30" fill="#fff" stroke="#90a4ae" stroke-width="8" transform="rotate(-8 0 -390)"/>`:''}
+ <ellipse cx="0" cy="-80" rx="200" ry="60" fill="#fff" stroke="#90a4ae" stroke-width="8"/>
+ <ellipse cx="0" cy="-80" rx="140" ry="36" fill="#9fd3e6"/>
+ <path d="M-190 -70 Q-180 120 -90 160 L90 160 Q180 120 190 -70Z" fill="#fff" stroke="#90a4ae" stroke-width="8"/>
+ <rect x="-110" y="160" width="220" height="60" rx="14" fill="#eceff1" stroke="#90a4ae" stroke-width="8"/></g>`;
+}
+function restroom(){
+ let s=`<rect width="1080" height="1920" fill="#e3eaf0"/>`;
+ for(let i=0;i<4;i++){const x=40+i*260; s+=`<rect x="${x}" y="200" width="220" height="760" rx="10" fill="#7fa7c9"/><rect x="${x+20}" y="220" width="180" height="700" rx="8" fill="#8fb6d6"/><circle cx="${x+175}" cy="580" r="10" fill="#37474f"/>`;}
+ s+=`<rect y="980" width="1080" height="70" fill="#f5f5f5"/>`;
+ for(let i=0;i<3;i++){const x=110+i*320; s+=`<ellipse cx="${x+90}" cy="1000" rx="90" ry="22" fill="#fff" stroke="#b0bec5" stroke-width="6"/><path d="M${x+90} 960 v-50 h40" stroke="#90a4ae" stroke-width="12" fill="none"/>
+ <rect x="${x+20}" y="700" width="140" height="190" rx="14" fill="#cfe8f3" stroke="#fff" stroke-width="10"/>`;}
+ s+=`<rect y="1050" width="1080" height="870" fill="#9fb3c2"/>`;
+ return s;
+}
+function classroom(){
+ let s=`<rect width="1080" height="1920" fill="#f6ead3"/><rect y="0" width="1080" height="120" fill="#e8d6b4"/>
+ <rect x="140" y="200" width="800" height="380" rx="14" fill="#2e5e4e" stroke="#8d6e63" stroke-width="22"/>
+ <path d="M220 300 h200 M220 360 h300 M600 290 q60 -40 120 0 q60 40 120 0" stroke="#e8f5e9" stroke-width="8" fill="none" opacity=".8"/>
+ <text x="540" y="520" text-anchor="middle" font-family="M" font-weight="800" font-size="64" fill="#fff" opacity=".85">掃除</text>`;
+ for(let i=0;i<3;i++)s+=`<rect x="${60+i*360}" y="660" width="250" height="300" rx="12" fill="#bfe6f5" stroke="#fff" stroke-width="12"/>`;
+ s+=`<rect y="1150" width="1080" height="770" fill="#c9a97e"/>`;
+ for(let i=0;i<9;i++)s+=`<line x1="0" y1="${1150+i*90}" x2="1080" y2="${1150+i*90}" stroke="#b8956a" stroke-width="4"/>`;
+ for(let i=0;i<3;i++){const x=90+i*340; s+=`<rect x="${x}" y="1060" width="220" height="30" rx="6" fill="#a1887f"/><rect x="${x+20}" y="1090" width="16" height="120" fill="#6d4c41"/><rect x="${x+184}" y="1090" width="16" height="120" fill="#6d4c41"/>`;}
+ return s;
+}
+function street(){
+ let s=`<rect width="1080" height="1920" fill="#bfe4f6"/><circle cx="880" cy="250" r="90" fill="#fff3b0"/>
+ <path d="M0 520 L120 300 L240 520Z M200 520 L330 260 L460 520Z" fill="#cfd8dc"/>`;
+ const cols=['#f8bbd0','#ffe0b2','#c5e1a5','#b3e5fc','#d1c4e9'];
+ for(let i=0;i<6;i++){const x=i*190-20,h=360+((i*73)%200); s+=`<rect x="${x}" y="${1050-h}" width="180" height="${h}" fill="${cols[i%5]}"/>`;
+  for(let r=0;r<Math.floor(h/120);r++)s+=`<rect x="${x+30}" y="${1050-h+30+r*110}" width="50" height="60" fill="#fff" opacity=".8"/><rect x="${x+100}" y="${1050-h+30+r*110}" width="50" height="60" fill="#fff" opacity=".8"/>`;}
+ s+=`<g transform="translate(860 700)"><rect x="-8" y="0" width="16" height="350" fill="#e53935"/><path d="M-120 0 h240 l-30 -40 h-180z M-100 60 h200" stroke="#e53935" stroke-width="22" fill="#e53935"/></g>`;
+ s+=`<rect y="1050" width="1080" height="870" fill="#9e9e9e"/><rect y="1050" width="1080" height="40" fill="#cfd8dc"/>
+ <path d="M0 1400 h1080" stroke="#fff" stroke-width="12" stroke-dasharray="80 60"/>`;
+ return s;
+}
+function darkLab(){
+ return `<rect width="1080" height="1920" fill="#0f1c24"/><rect y="1200" width="1080" height="720" fill="#18262f"/>
+ <rect x="140" y="260" width="200" height="140" rx="10" fill="#1d2d38"/><rect x="740" y="260" width="200" height="140" rx="10" fill="#1d2d38"/>
+ <circle cx="540" cy="160" r="40" fill="#263845"/>`;
+}
+/* ===== extra characters & props ===== */
+function student(o){ // Japanese schoolboy, navy uniform
+ const bob=o.bob||0;
+ return `<g transform="translate(${o.x} ${o.y+bob}) scale(${o.s})">
+ <path d="M90 1110 Q110 800 540 770 Q970 800 990 1110Z" fill="#1f2a44"/>
+ <path d="M540 800 V1110" stroke="#e3b23c" stroke-width="6" stroke-dasharray="2 60" stroke-linecap="round"/>
+ <rect x="478" y="690" width="124" height="110" fill="${SKIN2}"/><path d="M470 790 l70 30 l70 -30 v-20 h-140z" fill="#1f2a44"/>
+ <ellipse cx="372" cy="585" rx="30" ry="48" fill="${SKIN}"/><ellipse cx="708" cy="585" rx="30" ry="48" fill="${SKIN}"/>
+ <ellipse cx="540" cy="565" rx="168" ry="200" fill="${SKIN}"/>
+ <path d="M372 540 Q350 350 540 345 Q730 350 708 540 Q700 450 640 470 L600 420 L560 470 L500 420 L460 470 Q400 450 372 540Z" fill="#141414"/>
+ ${face(o)}</g>`;
+}
+function broom(x,y,rot){return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-8" y="-320" width="16" height="320" rx="8" fill="#a1887f"/><path d="M-60 0 h120 l20 90 h-160z" fill="#e6c36a" stroke="#b8902e" stroke-width="5"/></g>`;}
+function plume(cx,baseY,height,t,green){
+ let s='';const n=120;
+ for(let i=0;i<n;i++){const k=(i*0.6180339)%1, ph=((t*0.5+k)%1);
+  const h=ph*height, spread=40+ph*260, x=cx+Math.sin(i*12.9898)*spread*(0.5+0.5*Math.sin(t*2+i)), y=baseY-h;
+  const r=3+((i*7)%6); s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${green||'#7CFF6B'}" opacity="${0.85*(1-ph)}"/>`;}
+ return s;
+}
+function laserBeam(t){return `<rect x="0" y="0" width="1080" height="1920" fill="url(#lg)" opacity=".0"/><path d="M0 1000 L1080 1000" stroke="#4dff4d" stroke-width="6" opacity="${0.6+0.3*Math.sin(t*20)}"/><path d="M0 1000 L1080 1000" stroke="#4dff4d" stroke-width="40" opacity=".15"/>`;}
+function clockFace(cx,cy,r,frac,label){
+ const a=frac*Math.PI*2-Math.PI/2;
+ return `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="#1b1b1b" stroke-width="14"/>
+ <path d="M${cx} ${cy} L${cx} ${cy-r+10} A${r-10} ${r-10} 0 ${frac>0.5?1:0} 1 ${cx+Math.cos(a)*(r-10)} ${cy+Math.sin(a)*(r-10)} Z" fill="#ffd21f" opacity=".7"/>
+ <line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*(r-30)}" y2="${cy+Math.sin(a)*(r-30)}" stroke="#e53935" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="${cx}" cy="${cy}" r="14" fill="#1b1b1b"/>
+ <text x="${cx}" y="${cy+r+90}" text-anchor="middle" font-family="M" font-weight="900" font-size="72" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke">${label}</text></g>`;
+}
+function personIcon(x,y,c){return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-60" r="34" fill="${c}"/><path d="M-50 40 q0 -70 50 -70 q50 0 50 70z" fill="${c}"/></g>`;}
+function pie(cx,cy,r,frac,c1,c2){const a=frac*Math.PI*2-Math.PI/2;
+ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c2}" stroke="#1b1b1b" stroke-width="12"/>
+ <path d="M${cx} ${cy} L${cx} ${cy-r} A${r} ${r} 0 ${frac>0.5?1:0} 1 ${cx+Math.cos(a)*r} ${cy+Math.sin(a)*r} Z" fill="${c1}" stroke="#1b1b1b" stroke-width="8"/>`;}
+function notes(t){let s='';for(let i=0;i<6;i++){const ph=(t*0.4+i/6)%1;const x=150+i*150+Math.sin(t*2+i)*30,y=900-ph*500;
+ s+=`<g opacity="${1-ph}" transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="26" ry="20" fill="#1b1b1b" transform="rotate(-20)"/><rect x="20" y="-90" width="8" height="90" fill="#1b1b1b"/><path d="M28 -90 q40 20 20 60" stroke="#1b1b1b" stroke-width="8" fill="none"/></g>`;}return s;}
+
+/* ===== video renderers ===== */
+function sceneIdx(t){const S=SEG;let k=S.findIndex((s,i)=>t>=s[0]&&(i==S.length-1||t<S[i+1][0]));return k<0?0:k;}
+function hostAt(t,o){return host(Object.assign({x:0,y:810+Math.sin(t*2.2)*6,s:1,mouth:mouthAt(t),blink:blinkAt(t)},o||{}));}
+function qEnd(lt,a,b,c,yes,no){return card(yes,150,1560,360,120,'#2e9e4f',64,lt-a)+card(no,570,1560,380,120,'#e53935',64,lt-b)+cap('КОММЕНТКЕ ЖАЗ ↓',1700,56,lt-c);}
+
+const RENDERERS={};
+RENDERERS.toilet=function(t,k,lt){let bg='',fx='',ch='',tx='';
  switch(k){
-  case 0: bg=kitchen();ch=H({});fx=sponge(770,1060-60*easeBack(lt*2),0.85,t);
-   tx=cap('ЫДЫС ЖУАТЫН<br><span class="y">ГУБКАҢ</span>',150,110,lt)+cap('ТАЗА МА?',1640,120,lt-0.5);break;
-  case 1: bg=kitchen();ch=H({});tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
-  case 2: bg=lab();ch=scientist({x:0,y:810+bob,mouth:mo*0.2,blink:bl});
-   tx=cap('<span class="y">2017 ЖЫЛ</span>',150,150,lt)+cap('ГЕРМАНИЯ<br>ҒАЛЫМДАРЫ',360,90,lt-0.4);
-   fx=`<g transform="translate(440 610) scale(${easeBack((lt-0.8)*3)})"><rect x="0" y="0" width="200" height="40" fill="#111"/><rect y="40" width="200" height="40" fill="#dd0000"/><rect y="80" width="200" height="40" fill="#ffce00"/></g>`;break;
-  case 3: { bg=lab(); const R=380*easeBack(lt*2.5);
-   fx=`<circle cx="540" cy="1050" r="${R+20}" fill="#263238"/><circle cx="540" cy="1050" r="${R}" fill="#e8f5e9"/>`;
-   if(lt>0.25){const cs=['#43a047','#8e24aa','#fb8c00','#1e88e5','#e53935','#00897b'];
-    for(let i=0;i<14;i++){const a=i*2.4,rr=60+ (i*37%280);fx+=bacterium(540+Math.cos(a+t*.3)*rr*.9,1050+Math.sin(a+t*.3)*rr*.9,26+(i%4)*8,cs[i%6],t,i);}}
-   tx=cap('<span class="y">362</span> ТҮРЛІ<br>БАКТЕРИЯ!',170,130,lt);break;}
-  case 4: { bg=kitchen(); fx=sponge(220,900,2.0,t*0.3)+`<rect x="560" y="1000" width="160" height="160" fill="none" stroke="#e53935" stroke-width="10" stroke-dasharray="20 12"/>`;
-   const n=Math.floor(45e9*easeOut(lt/1.6)); const ns=n.toLocaleString('ru-RU').replace(/ /g,' ');
-   for(let i=0;i<9;i++)fx+=bacterium(590+(i%3)*50,1030+Math.floor(i/3)*50,14,['#8e24aa','#43a047','#fb8c00'][i%3],t,i);
-   tx=cap('1 СМ² ІШІНДЕ',150,100,lt)+cap(`<span class="y">${ns}</span>`,330,92,lt-0.2)+cap('БАКТЕРИЯ!',1500,110,lt-0.6);break;}
-  case 5: bg=lab();ch=scientist({x:0,y:810+bob,mouth:0,blink:false,shock:1});fx=stamp(540,1720,'ҚАУІПТІ!',lt-0.5);
-   tx=cap('ДӘЛ АДАМНЫҢ<br><span class="y">ІШЕГІНДЕГІДЕЙ!</span>',150,100,lt);break;
-  case 6: bg=kitchen();ch=H({shock:0.8});
-   fx=`<g transform="translate(830 1190) scale(${easeBack(lt*3)})"><circle r="120" fill="#fff" stroke="#e53935" stroke-width="12"/>${sponge(-70,-55,0.45,t)}<path d="M-80 -80 L80 80 M80 -80 L-80 80" stroke="#e53935" stroke-width="20" stroke-linecap="round"/></g>`;
-   tx=cap('АС ҮЙДЕГІ<br><span class="y">ЕҢ ЛАС</span> ЗАТ!',150,115,lt);break;
-  case 7: bg=kitchen();ch=H({});
-   tx=cap('НЕ ІСТЕУ <span class="y">КЕРЕК?</span>',140,100,lt)
-     +card('ЖИІ<br>АУЫСТЫР',60,330,450,300,'#2e9e4f',70,lt-1.2)+card('СЫҒЫП,<br>КЕПТІР',570,330,450,300,'#f08a1c',70,lt-2.95);break;
-  default: bg=kitchen(true);ch=H({});
-   tx=cap('МИКРОТОЛҚЫНДЫ ПЕШ<br><span class="y">БӘРІН ӨЛТІРЕ МЕ?</span>',140,72,lt)
-     +card('✓ РАС',150,1560,360,120,'#2e9e4f',64,lt-5.25)+card('✕ ӨТІРІК',570,1560,380,120,'#e53935',64,lt-5.9)
-     +cap('КОММЕНТКЕ ЖАЗ ↓',1700,56,lt-6.6);
- }
+  case 0: bg=bathroom();ch=hostAt(t);fx=`<g transform="translate(860 1200)">${toiletBig(0,0,0.55,true)}</g>`;
+   tx=cap('УНИТАЗДЫ<br><span class="y">ШАЙҒАНДА</span>',150,110,lt)+cap('НЕ БОЛАДЫ?',1640,110,lt-0.5);break;
+  case 1: bg=bathroom();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=darkLab();ch=scientist({x:-120,y:860+Math.sin(t*2)*5,s:0.85,mouth:0,blink:blinkAt(t)});
+   fx=toiletBig(800,1500,0.8,true)+laserBeam(t);
+   tx=cap('<span class="y">2022 ЖЫЛ</span>',150,150,lt)+cap('КОЛОРАДО<br>УНИВЕРСИТЕТІ',360,84,lt-0.4)+cap('<span style="color:#7CFF6B">ЖАСЫЛ ЛАЗЕР</span>',1720,80,lt-1.2);break;
+  case 3: bg=darkLab();fx=toiletBig(540,1550,1.2,true)+plume(540,1430,700*easeOut(lt/2),t);
+   tx=cap('КӨЗГЕ КӨРІНБЕЙТІН<br><span class="y">ТАМШЫЛАР!</span>',150,96,lt);break;
+  case 4: { bg=darkLab(); const h=easeOut(lt/2.2); fx=toiletBig(420,1550,1.1,true)+plume(420,1440,900*h,t)
+   +`<g><rect x="860" y="540" width="30" height="900" fill="#fff" opacity=".9"/>`+[0,1,2,3].map(i=>`<rect x="840" y="${1440-i*300}" width="70" height="8" fill="#fff"/><text x="830" y="${1452-i*300}" text-anchor="end" font-family="M" font-weight="800" font-size="40" fill="#fff">${(i*0.5).toFixed(1)} м</text>`).join('')
+   +`<rect x="845" y="${1440-900*h}" width="60" height="12" fill="#ffd21f"/></g>`;
+   const sec=Math.min(8,Math.floor(lt*8/2.2));
+   tx=cap(`<span class="y">${sec}</span> СЕКУНД`,150,120,lt)+cap(`<span class="y">${(1.5*h).toFixed(1).replace('.',',')} МЕТР</span>`,330,110,lt-0.2);break;}
+  case 5: bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2.2)*6,mouth:0,blink:false,shock:1});fx=stamp(540,1720,'ҚАУІПТІ!',lt-0.5);
+   for(let i=0;i<5;i++)fx+=bacterium(150+i*190,700+Math.sin(t+i)*30,26,['#43a047','#8e24aa','#fb8c00','#1e88e5','#e53935'][i],t,i);
+   tx=cap('ТАМШЫЛАРДА<br><span class="y">МИКРОБ БАР!</span>',150,110,lt);break;
+  case 6: bg=bathroom();ch=hostAt(t);
+   tx=cap('НЕ ІСТЕУ <span class="y">КЕРЕК?</span>',140,100,lt)+card('ҚАҚПАҒЫН<br>ЖАП',60,330,450,300,'#2e9e4f',66,lt-1.4)+card('ЩЕТКАНЫ<br>АЛЫС ҰСТА',570,330,450,300,'#f08a1c',62,lt-3.5);break;
+  default: bg=bathroom();ch=hostAt(t);
+   tx=cap('ҚОЛ ТИГІЗБЕСЕМ,<br><span class="y">ЖУМАСАМ ДА БОЛАДЫ?</span>',140,72,lt)+qEnd(lt,4.6,5.2,6.3,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
+RENDERERS.hands=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=restroom();ch=hostAt(t);tx=cap('ҚОЛЫҢДЫ<br><span class="y">ДҰРЫС</span> ЖУАСЫҢ БА?',150,104,lt);break;
+  case 1: bg=restroom();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=restroom();ch=scientist({x:0,y:810+Math.sin(t*2.2)*6,mouth:0,blink:blinkAt(t)});
+   const n=Math.floor(3749*easeOut((lt-0.3)/2)); fx=`<g transform="translate(840 1320) rotate(8)"><rect x="-90" y="-120" width="180" height="240" rx="12" fill="#fff" stroke="#8d6e63" stroke-width="10"/><path d="M-60 -60 h120 M-60 -10 h120 M-60 40 h80" stroke="#90a4ae" stroke-width="10"/></g>`;
+   tx=cap('МИЧИГАН ШТАТ<br>УНИВЕРСИТЕТІ',140,84,lt)+cap(`<span class="y">${n.toLocaleString('ru-RU').replace(/ /g,' ')}</span> АДАМ`,360,120,lt-0.3);break;}
+  case 3: { bg=restroom(); fx=pie(540,1050,330,0.05*easeOut(lt*2),'#2e9e4f','#e53935');
+   tx=cap('ТЕК <span class="y">5%</span><br>ДҰРЫС ЖУҒАН!',150,120,lt)+cap('<span style="color:#7be495">5% — ДҰРЫС</span>',1520,70,lt-0.6)+cap('<span style="color:#ff8a80">95% — ҚАТЕ</span>',1610,70,lt-0.9);break;}
+  case 4: { bg=restroom(); fx=clockFace(300,950,200,(Math.min(lt,1.2)/1.2)*0.1,'6 СЕК')+clockFace(780,950,200,(Math.min(Math.max(lt-4.2,0),1.5)/1.5)*(20/60),'20 СЕК');
+   tx=cap('ОРТАША: <span style="color:#ff8a80">6 СЕК</span>',150,96,lt)+cap('КЕРЕГІ: <span class="y">20 СЕК!</span>',290,96,lt-4.2);break;}
+  case 5: { bg=restroom(); for(let i=0;i<10;i++){const x=150+(i%5)*195,y=900+Math.floor(i/5)*300; fx+=personIcon(x,y,i==7?'#e53935':'#90a4ae');}
+   fx+=lt>0.8?`<path d="M${150+2*195-70} 1130 l140 140 M${150+2*195+70} 1130 l-140 140" stroke="#e53935" stroke-width="16" stroke-linecap="round" opacity="${clamp((lt-0.8)*4,0,1)}"/>`:'';
+   tx=cap('ӘР <span class="y">ОНЫНШЫ</span> АДАМ<br>МҮЛДЕМ ЖУМАҒАН!',150,92,lt);break;}
+  case 6: bg=restroom();ch=hostAt(t);
+   tx=cap('<span class="y">20 СЕК</span> САБЫНМЕН:',150,78,lt)
+    +card('АЛАҚАН',60,380,450,170,'#2e9e4f',60,lt-3.3)+card('САУСАҚ<br>АРАСЫ',570,380,450,170,'#f08a1c',54,lt-4.2)
+    +card('БАС<br>БАРМАҚ',60,580,450,170,'#d6336c',54,lt-5.4)+card('ТЫРНАҚ<br>АСТЫ',570,580,450,170,'#1e88e5',54,lt-6.2);break;
+  default: bg=restroom();ch=hostAt(t);
+   tx=cap('ЫСТЫҚ СУ<br><span class="y">МИКРОБТЫ КӨБІРЕК<br>ӨЛТІРЕ МЕ?</span>',140,76,lt)+qEnd(lt,5.1,5.6,6.6,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
+RENDERERS.japan=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const stud=(x,y,s)=>student({x,y,s,mouth:0,blink:blinkAt(t+x/300),bob:Math.sin(t*3+x)*8});
+ switch(k){
+  case 0: bg=street();ch=hostAt(t);
+   fx=`<g transform="translate(180 960)"><circle r="70" fill="#fff" stroke="#1b1b1b" stroke-width="8"/><circle r="34" fill="#e53935"/></g>`;
+   tx=cap('ЖАПОНИЯ НЕГЕ<br><span class="y">СОНШАЛЫҚТЫ ТАЗА?</span>',150,92,lt);break;
+  case 1: bg=street();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=classroom();ch=stud(-110,1140,0.7)+stud(430,1160,0.7);
+   fx=broom(330,1860,-15+Math.sin(t*6)*12)+broom(880,1880,15-Math.sin(t*6)*12);
+   tx=cap('ОҚУШЫЛАР МЕКТЕБІН<br><span class="y">ӨЗДЕРІ</span> ТАЗАЛАЙДЫ',140,80,lt)+cap('«<span class="y">О-СОДЗИ</span>»',1540,120,lt-4.1);break;
+  case 3: bg=classroom();
+   fx=clockFace(540,820,200,Math.min(lt/2,1)*(20/60),'~20 МИНУТ');
+   tx=cap('ТҮСКІ АСТАН <span class="y">КЕЙІН</span>',140,90,lt)
+    +card('СЫНЫП',40,1290,320,150,'#2e9e4f',56,lt-4.4)+card('ДӘЛІЗ',380,1290,320,150,'#f08a1c',56,lt-5.2)+card('ДӘРЕТ-<br>ХАНА!',720,1290,320,150,'#e53935',50,lt-7.5);break;
+  case 4: bg=classroom();ch=stud(0,1000,0.85);fx=notes(t)+`<g transform="translate(900 640)"><rect x="-90" y="-60" width="180" height="120" rx="20" fill="#455a64"/><circle cx="-30" cy="0" r="34" fill="#263238"/><circle cx="45" cy="0" r="20" fill="#263238"/></g>`;
+   tx=cap('КӨҢІЛДІ <span class="y">МУЗЫКА</span><br>ОЙНАЙДЫ ♪',150,96,lt);break;
+  case 5: bg=classroom();fx=`<g transform="translate(540 1000) scale(${easeBack(lt*2)})"><rect x="-300" y="-200" width="600" height="400" rx="20" fill="#fffde7" stroke="#8d6e63" stroke-width="14"/><path d="M-220 -90 h440 M-220 -20 h440 M-220 50 h300" stroke="#bcaaa4" stroke-width="14"/><circle cx="200" cy="120" r="50" fill="none" stroke="#e53935" stroke-width="10"/></g>`;
+   tx=cap('<span class="y">1897 ЖЫЛ</span>',150,150,lt)+cap('ТАЗАЛАУ ТӘРТІБІ<br>БЕКІТІЛГЕН',360,84,lt-0.5);break;
+  case 6: bg=street();ch=hostAt(t);
+   fx=`<g transform="translate(860 1300) scale(${easeBack((lt-0.5)*3)})"><rect x="-80" y="-120" width="160" height="200" rx="14" fill="#43a047"/><rect x="-95" y="-140" width="190" height="34" rx="10" fill="#2e7d32"/><path d="M-30 -60 v100 M0 -60 v100 M30 -60 v100" stroke="#a5d6a7" stroke-width="10"/></g>`;
+   tx=cap('КӨШЕГЕ ДЕ<br><span class="y">ҚОҚЫС ТАСТАМАЙДЫ</span>',150,92,lt);break;
+  default: bg=classroom();ch=hostAt(t);
+   tx=cap('БІЗДЕ ДЕ ОҚУШЫЛАР<br><span class="y">СЫНЫПТЫ ӨЗДЕРІ</span><br>ЖИНАУЫ КЕРЕК ПЕ?',130,70,lt)+qEnd(lt,5.2,5.7,6.4,'✓ ИӘ','✕ ЖОҚ');
+ } return [bg,fx,ch,tx];};
+
+window.render=function(t){
+ const k=sceneIdx(t), lt=t-SEG[k][0];
+ const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
  document.getElementById('bg').innerHTML=bg;document.getElementById('fx').innerHTML=fx;
  document.getElementById('chr').innerHTML=ch;document.getElementById('txt').innerHTML=tx;
- // scene cut flash
  document.getElementById('stage').style.filter= lt<0.06?'brightness(1.25)':'none';
 };
+
 </script></body></html>

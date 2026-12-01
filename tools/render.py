@@ -8,7 +8,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
     import os; HERE=os.path.dirname(os.path.abspath(__file__)); html=open(os.path.join(HERE,"scene.html")).read().replace("LOGO_PATH","file://"+os.path.join(HERE,"logo.png")); open("/tmp/_scene.html","w").write(html); pg.goto("file:///tmp/_scene.html")
-    pg.evaluate("([s,a])=>{window.SEG=s;window.AMP=a;}", [seg["seg"], amp])
+    pg.evaluate("([s,a,v])=>{window.SEG=s;window.AMP=a;window.VIDEO=v;}", [seg["seg"], amp, seg.get("video","toilet")])
     pg.wait_for_timeout(500)
     if len(sys.argv) > 4 and sys.argv[4] == "--stills":
         for i, t in enumerate(map(float, sys.argv[5].split(","))):
