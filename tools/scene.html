@@ -399,6 +399,89 @@ RENDERERS.semmelweis=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('САБЫНСЫЗ ЖАЙ СУ ДА<br><span class="y">МИКРОБТЫ КЕТІРЕ МЕ?</span>',140,72,lt)+qEnd(lt,3.3,3.9,5.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== ancient Rome ===== */
+function rome(){
+ let s=`<rect width="1080" height="1920" fill="#9fd3ee"/><circle cx="880" cy="230" r="90" fill="#fff3b0"/>
+ <path d="M0 640 Q300 560 600 620 T1080 600 V1150 H0Z" fill="#b9d98f"/>`;
+ // colosseum
+ s+=`<g transform="translate(540 700)"><path d="M-380 260 V-60 Q0 -140 380 -60 V260Z" fill="#e2c799" stroke="#b58e58" stroke-width="10"/>`;
+ for(let r=0;r<3;r++)for(let i=0;i<9;i++){const x=-340+i*85,y=-40+r*100;s+=`<path d="M${x} ${y+80} v-45 q25 -35 50 0 v45z" fill="#9c7647" opacity=".85"/>`;}
+ s+=`<path d="M-380 -60 Q0 -140 380 -60" stroke="#b58e58" stroke-width="14" fill="none"/></g>`;
+ // columns
+ for(const cx of [70,1010]){s+=`<rect x="${cx-60}" y="330" width="120" height="30" fill="#f1e6cf" stroke="#c8b48c" stroke-width="6"/><rect x="${cx-45}" y="360" width="90" height="800" fill="#f5ecda"/>`;
+  for(let i=0;i<4;i++)s+=`<line x1="${cx-30+i*20}" y1="370" x2="${cx-30+i*20}" y2="1150" stroke="#d9c9a6" stroke-width="5"/>`;}
+ s+=`<rect y="1150" width="1080" height="770" fill="#cdb489"/>`;
+ for(let y=1150;y<1920;y+=80)for(let x=((y/80)%2)*60-60;x<1080;x+=120)s+=`<rect x="${x+4}" y="${y+4}" width="112" height="72" rx="10" fill="#d9c39b"/>`;
+ return s;
+}
+function fullonica(){
+ let s=`<rect width="1080" height="1920" fill="#ecd3a8"/><rect width="1080" height="130" fill="#d8b985"/>`;
+ for(let i=0;i<3;i++){const x=70+i*340;s+=`<path d="M${x} 760 v-360 q130 -140 260 0 v360z" fill="#c9a56f"/><path d="M${x+25} 760 v-340 q105 -110 210 0 v340z" fill="#a8d4ea"/>`;}
+ s+=`<path d="M0 300 Q540 380 1080 300" stroke="#6d4c41" stroke-width="8" fill="none"/>`;
+ const cl=['#e57373','#fff','#64b5f6','#fff59d','#fff','#a5d6a7'];
+ for(let i=0;i<6;i++){const x=60+i*170,y=310+Math.sin(i/5*Math.PI)*35;s+=`<path d="M${x} ${y} h120 v${190+(i%2)*60} q-60 20 -120 0z" fill="${cl[i]}" stroke="#8d6e63" stroke-width="5"/>`;}
+ s+=`<rect y="1150" width="1080" height="770" fill="#b89466"/>`;
+ for(let y=1150;y<1920;y+=90)s+=`<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#a07c50" stroke-width="5"/>`;
+ return s;
+}
+function vat(x,y,s,liq,t){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="230" ry="60" fill="${liq}" stroke="#6d4c41" stroke-width="12"/>
+ ${[0,1,2].map(i=>{const ph=(t*1.1+i/3)%1;return `<circle cx="${-90+i*90}" cy="${-ph*60}" r="${8+ph*8}" fill="#fff" opacity="${(1-ph)*.8}"/>`}).join('')}
+ <path d="M-230 0 v170 q230 70 460 0 v-170 q-230 70 -460 0z" fill="#a1887f" stroke="#6d4c41" stroke-width="12"/><path d="M-230 80 q230 70 460 0" stroke="#6d4c41" stroke-width="8" fill="none"/></g>`;}
+function roman(o){ // Roman man in tunic (fuller) or emperor (toga + laurel)
+ const emp=o.emp;
+ return `<g transform="translate(${o.x||0} ${o.y||0}) scale(${o.s||1})">
+ <path d="M90 1110 Q110 800 540 770 Q970 800 990 1110Z" fill="${emp?'#fafafa':'#d7b98a'}" stroke="${emp?'#cfd8dc':'#a8875a'}" stroke-width="8"/>
+ ${emp?`<path d="M300 1110 Q330 860 700 790 L800 830 Q480 900 470 1110Z" fill="#7b1fa2" stroke="#4a148c" stroke-width="8"/><path d="M300 1110 Q330 860 700 790" stroke="#e3b23c" stroke-width="10" fill="none"/>`:`<path d="M300 1110 q240 -60 480 0" stroke="#8d6e63" stroke-width="22" fill="none"/>`}
+ <rect x="478" y="690" width="124" height="110" fill="${SKIN2}"/>
+ <ellipse cx="372" cy="585" rx="30" ry="48" fill="${SKIN}"/><ellipse cx="708" cy="585" rx="30" ry="48" fill="${SKIN}"/>
+ <ellipse cx="540" cy="565" rx="168" ry="200" fill="${SKIN}"/>
+ <path d="M372 520 Q360 340 540 350 Q720 340 708 520 Q690 430 630 420 L600 445 L560 418 L520 445 L480 418 L445 440 Q390 430 372 520Z" fill="${emp?'#8a8a8a':'#4e342e'}"/>
+ ${emp?Array.from({length:9},(_,i)=>{const a=Math.PI*(0.95-i*0.1125),x=540+Math.cos(a)*175,y=470-Math.sin(a)*110;return `<ellipse cx="${x}" cy="${y}" rx="34" ry="15" fill="#43a047" stroke="#1b5e20" stroke-width="4" transform="rotate(${-a*180/Math.PI+90} ${x} ${y})"/>`}).join(''):''}
+ ${face(o)}</g>`;}
+function coin(x,y,r,t,spin){const sx=spin?Math.abs(Math.cos(t*4)):1;return `<g transform="translate(${x} ${y}) scale(${Math.max(sx,0.08)} 1)"><circle r="${r}" fill="#ffca28" stroke="#b8860b" stroke-width="${r*0.1}"/><circle r="${r*0.75}" fill="none" stroke="#e0a800" stroke-width="${r*0.06}"/><text y="${r*0.25}" text-anchor="middle" font-family="M" font-weight="900" font-size="${r*0.7}" fill="#b8860b">S</text></g>`;}
+function amphora(x,y,s,fill){const h=260*clamp(fill,0,1);return `<g transform="translate(${x} ${y}) scale(${s})"><defs><clipPath id="ac${x|0}"><path d="M-30 -300 h60 v40 q90 40 90 150 q0 120 -90 190 h-60 q-90 -70 -90 -190 q0 -110 90 -150z"/></clipPath></defs>
+ <path d="M-30 -300 h60 v40 q90 40 90 150 q0 120 -90 190 h-60 q-90 -70 -90 -190 q0 -110 90 -150z" fill="#d1874e"/>
+ <rect x="-130" y="${80-h}" width="260" height="${h}" fill="#f2c94c" opacity=".9" clip-path="url(#ac${x|0})"/>
+ <path d="M-30 -300 h60 v40 q90 40 90 150 q0 120 -90 190 h-60 q-90 -70 -90 -190 q0 -110 90 -150z" fill="none" stroke="#6d3a1c" stroke-width="10"/>
+ <path d="M-30 -270 q-60 0 -60 60 M30 -270 q60 0 60 60" stroke="#6d3a1c" stroke-width="12" fill="none"/></g>`;}
+function tunicCloth(x,y,s,dirt,t){let st='';const sp=[[-60,-40,40],[50,30,50],[-30,90,34],[70,-90,28]];
+ for(const [a,b,r] of sp)st+=`<ellipse cx="${a}" cy="${b}" rx="${r}" ry="${r*0.7}" fill="#7a5a2a" opacity="${0.8*dirt}"/>`;
+ let sh='';if(dirt<0.3)for(let i=0;i<5;i++){const a=t*2+i*1.3,rr=170+Math.sin(t*3+i)*20;sh+=`<path transform="translate(${Math.cos(a)*rr} ${Math.sin(a)*rr*1.1}) scale(${0.6+0.4*Math.sin(t*6+i)})" d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8Z" fill="#fff59d"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-160 -170 L-60 -200 Q0 -170 60 -200 L160 -170 L210 -60 L130 -30 L120 190 H-120 L-130 -30 L-210 -60Z" fill="${dirt>0.3?'#efe3c8':'#ffffff'}" stroke="#1b1b1b" stroke-width="8"/>${st}${sh}</g>`;}
+function sprayBottle(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-80" width="140" height="240" rx="30" fill="#4fc3f7" stroke="#1b1b1b" stroke-width="8"/><rect x="-40" y="-150" width="80" height="80" fill="#eceff1" stroke="#1b1b1b" stroke-width="8"/><path d="M40 -140 h70 v30 h-70" fill="#eceff1" stroke="#1b1b1b" stroke-width="8"/><text y="60" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#fff" stroke="#1b1b1b" stroke-width="6" paint-order="stroke">NH₃</text></g>`;}
+function noSoap(x,y,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-150" y="-80" width="300" height="160" rx="50" fill="#f8bbd0" stroke="#1b1b1b" stroke-width="10"/><text y="22" text-anchor="middle" font-family="M" font-weight="900" font-size="60" fill="#c2185b">САБЫН</text>
+ <path d="M-190 -120 L190 120 M190 -120 L-190 120" stroke="#e53935" stroke-width="30" stroke-linecap="round" opacity="${clamp((p-0.3)*5,0,1)}"/></g>`;}
+RENDERERS.rome=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const rm=(o)=>roman(Object.assign({x:0,y:810+Math.sin(t*2.2)*6,mouth:0,blink:blinkAt(t)},o));
+ switch(k){
+  case 0: bg=rome();ch=hostAt(t);fx=tunicCloth(880,1000,0.55,1,t);
+   tx=cap('ЕЖЕЛГІ РИМДЕ<br>КИІМДІ <span class="y">НЕМЕН</span> ЖУҒАН?',150,92,lt);break;
+  case 1: bg=rome();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=fullonica();
+   if(lt<4.4){fx=`<g transform="translate(540 1000) scale(1.5) translate(-540 -1000)">${noSoap(540,1000,lt-0.2)}</g>`;tx=cap('ОЛ КЕЗДЕ<br><span style="color:#ff8a80">САБЫН ЖОҚ!</span>',150,104,lt);}
+   else {ch=rm({x:0,y:640+Math.abs(Math.sin(t*5))*-30,s:0.8,shock:lt>5.6?1:0});fx=vat(540,1500,1.5,'#f2c94c',t);
+    tx=cap('КІР ЖУУШЫЛАР<br>КИІМДІ...',150,92,lt-4.4)+cap('АДАМ <span class="y">ЗӘРІМЕН</span><br>ЖУҒАН!',1500,104,lt-5.6);}
+   break;
+  case 3: { bg=fullonica(); const d=1-easeOut((lt-2.2)/1.6); fx=tunicCloth(540,1060,1.4,d,t);
+   tx=cap('<span class="y">ИӘ-ИӘ!</span>',150,130,lt)+card('АММИАК<br>NH₃',60,1450,450,200,'#1e88e5',64,lt-1.2)+card(d>0.3?'ДАҚТЫ<br>КЕТІРЕДІ':'АҒАРТАДЫ ✨',570,1450,450,200,d>0.3?'#2e9e4f':'#f08a1c',58,lt-2.2);break;}
+  case 4: bg=rome();
+   for(let i=0;i<4;i++)fx+=amphora(170+i*245,1250,0.85,(lt-1.6-i*0.4)/1.6);
+   fx+=lt>3.9?coin(330,1590,62,t,true)+coin(540,1610,62,t+0.3,true)+coin(750,1590,62,t+0.6,true):'';
+   tx=cap('ҚОҒАМДЫҚ<br><span class="y">ДӘРЕТХАНАДАН</span>',140,92,lt-0.6)+cap('ҚҰМЫРАҒА ЖИНАП',380,74,lt-2.0)+cap('КІР ЖУУШЫҒА <span class="y">САТҚАН!</span>',1410,72,lt-4.0);break;
+  case 5: { bg=rome(); ch=rm({emp:1,shock:lt>4.4&&lt<6?1:0,mouth:lt<1?0.5:0});
+   const q=easeOut((lt-6)/1), cx=lt<6?860:860-250*q, cy=lt<6?1650:1650-200*q;
+   fx=lt>2.4?coin(cx,cy,lt<6?110:60,t,lt<6):'';
+   if(lt<8)tx=cap('ИМПЕРАТОР<br><span class="y">ВЕСПАСИАН</span>',140,92,lt-0.8);
+   if(lt>=2.6&&lt<8) fx+=stamp(540,720,'ЗӘРГЕ САЛЫҚ!',lt-2.6).replace('font-size="82"','font-size="58"');
+   if(lt>=8){tx=cap('«АҚШАНЫҢ<br><span class="y">ИІСІ ЖОҚ!</span>»',140,116,lt-8)+cap('PECUNIA NON OLET',1700,56,lt-8.6);}
+   break;}
+  case 6: bg=bathroom();ch=hostAt(t);
+   tx=cap('БІЗГЕ <span class="y">ОҢАЙ!</span>',150,120,lt)+card('САБЫН ✓',60,380,450,170,'#2e9e4f',62,lt-2.2)+card('СУ ✓',570,380,450,170,'#1e88e5',62,lt-3.0)
+    +card('ЖИІ ҚОЛДАН!',200,580,680,170,'#f08a1c',64,lt-4.0);break;
+  default: bg=bathroom();ch=hostAt(t);fx=sprayBottle(900,1280,0.9);
+   tx=cap('БҮГІНГІ ТАЗАЛАУ<br>ҚҰРАЛДАРЫНДА<br><span class="y">АММИАК БАР?</span>',130,74,lt)+qEnd(lt,3.6,4.1,4.9,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
