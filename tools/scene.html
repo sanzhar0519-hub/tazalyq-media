@@ -541,6 +541,75 @@ RENDERERS.gum=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('СИНГАПУРДА<br><span class="y">САҒЫЗ САТЫЛМАЙДЫ?</span>',140,80,lt)+qEnd(lt,0.6,1.0,1.6,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== stadium (World Cup 2022, Japanese fans) ===== */
+const TRASH=(()=>{const a=[];let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280;};
+ for(let i=0;i<26;i++)a.push({x:60+r()*960,y:640+r()*470,rot:-60+r()*120,kind:Math.floor(r()*3)});return a;})();
+function stadium(trashLeft){
+ let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3d"/><stop offset="1" stop-color="#28407a"/></linearGradient>
+  <radialGradient id="fl"><stop offset="0" stop-color="#fffbe0" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="url(#sky)"/>`;
+ for(const x of [120,960]){s+=`<rect x="${x-10}" y="140" width="20" height="360" fill="#546e7a"/><rect x="${x-90}" y="100" width="180" height="70" rx="10" fill="#eceff1"/><circle cx="${x}" cy="135" r="200" fill="url(#fl)"/>`;}
+ // roof + stands
+ s+=`<path d="M0 470 Q540 400 1080 470 V520 H0Z" fill="#cfd8dc"/>`;
+ const rows=12;
+ for(let r=0;r<rows;r++){const y=540+r*48;const col=r%2?'#1e5aa8':'#2a6cc4';
+  s+=`<rect x="0" y="${y}" width="1080" height="46" fill="#14325e"/>`;
+  for(let x=10;x<1080;x+=44)s+=`<rect x="${x}" y="${y+8}" width="34" height="30" rx="6" fill="${col}"/>`;}
+ s+=`<rect x="0" y="1116" width="1080" height="34" fill="#8d1b3d"/>`;
+ // field
+ s+=`<rect y="1150" width="1080" height="770" fill="#3d9a42"/>`;
+ for(let i=0;i<6;i++)s+=`<rect y="${1150+i*130}" width="1080" height="65" fill="#45a84a"/>`;
+ s+=`<path d="M0 1500 H1080" stroke="#fff" stroke-width="10" opacity=".85"/><ellipse cx="540" cy="1500" rx="260" ry="90" fill="none" stroke="#fff" stroke-width="10" opacity=".85"/>`;
+ // trash
+ const n=Math.round(TRASH.length*clamp(trashLeft,0,1));
+ for(let i=0;i<n;i++)s+=trashItem(TRASH[i]);
+ return s;
+}
+function trashItem(o){const {x,y,rot,kind}=o;
+ if(kind==0)return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-11" y="-30" width="22" height="54" rx="7" fill="#b3e5fc" stroke="#1b1b1b" stroke-width="4"/><rect x="-6" y="-42" width="12" height="13" fill="#1565c0" stroke="#1b1b1b" stroke-width="3"/><rect x="-11" y="-8" width="22" height="14" fill="#e53935"/></g>`;
+ if(kind==1)return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-16 -22 h32 l-6 44 h-20z" fill="#fff" stroke="#1b1b1b" stroke-width="4"/><rect x="-14" y="-8" width="28" height="10" fill="#8d1b3d"/></g>`;
+ return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M-22 -14 l18 -6 l24 8 l-4 20 l-26 6z" fill="#fafafa" stroke="#1b1b1b" stroke-width="4"/></g>`;}
+function fan(x,y,s,t,ph){ // Japanese fan in blue jersey with a garbage bag
+ const bend=Math.sin(t*4+ph)*10;
+ return `<g transform="translate(${x} ${y}) scale(${s})">
+  <path d="M-55 120 q0 -110 55 -115 q55 5 55 115z" fill="#1a3fa0" stroke="#1b1b1b" stroke-width="7"/>
+  <text x="0" y="85" text-anchor="middle" font-family="M" font-weight="900" font-size="40" fill="#fff">J</text>
+  <g transform="rotate(${bend} 0 -40)"><circle cx="0" cy="-45" r="40" fill="${SKIN}" stroke="#1b1b1b" stroke-width="7"/>
+  <path d="M-40 -55 q5 -40 40 -40 q35 0 40 40 q-20 -18 -40 -10 q-20 -8 -40 10z" fill="#141414"/>
+  <circle cx="-14" cy="-44" r="5" fill="#1b1b1b"/><circle cx="14" cy="-44" r="5" fill="#1b1b1b"/><path d="M-10 -26 q10 8 20 0" stroke="#1b1b1b" stroke-width="4" fill="none"/></g>
+  <path d="M50 40 q40 -10 50 30 q20 70 -10 100 q-50 20 -80 -10 q-10 -60 40 -120z" fill="#eceff1" stroke="#1b1b1b" stroke-width="6"/>
+  <path d="M55 40 l-8 -20 M70 36 l8 -18" stroke="#1b1b1b" stroke-width="6"/></g>`;}
+function jpFlag(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-90" y="-60" width="180" height="120" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="8"/><circle r="36" fill="#e53935"/></g>`;}
+function scoreboard(x,y,a,sa,b,sb,p){const sc=easeBack(p*3);
+ return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-400" y="-150" width="800" height="300" rx="30" fill="#111" stroke="#ffd21f" stroke-width="12"/>
+  <text x="-200" y="-40" text-anchor="middle" font-family="M" font-weight="900" font-size="58" fill="#fff">${a}</text>
+  <text x="200" y="-40" text-anchor="middle" font-family="M" font-weight="900" font-size="58" fill="#fff">${b}</text>
+  <text x="0" y="100" text-anchor="middle" font-family="M" font-weight="900" font-size="130" fill="#ffd21f">${sa===''?'VS':sa+' : '+sb}</text></g>`;}
+RENDERERS.stadium=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=stadium(1);ch=hostAt(t);
+   tx=cap('ФУТБОЛ БІТТІ —<br><span class="y">СТАДИОН ТОЛЫ ҚОҚЫС</span>',140,70,lt)
+    +(lt>3.4?cap('АЛ БІРЕУЛЕР ҚОҚЫС<br>ТЕРІП ЖҮР. <span class="y">НЕГЕ?</span>',360,60,lt-3.4):'');break;
+  case 1: bg=stadium(1);ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=stadium(0.15);
+   fx=scoreboard(540,980,'QATAR','','ECUADOR','',lt-3.6)
+    +(lt>6.6?jpFlag(540,1400,1.6)+`<g opacity="${clamp((lt-6.6)*3,0,1)}"><path d="M390 1250 L690 1550 M690 1250 L390 1550" stroke="#e53935" stroke-width="34" stroke-linecap="round"/></g>`:'');
+   tx=cap('<span class="y">2022</span> · КАТАР',140,120,lt)+cap('ӘЛЕМ ЧЕМПИОНАТЫ',320,72,lt-1.6)
+    +(lt>6.6?cap('ЖАПОНИЯ <span style="color:#ff8a80">ОЙНАМАЙДЫ!</span>',1610,70,lt-6.6):'');break;
+  case 3: { const prog=clamp(lt/5.5,0,1);bg=stadium(1-prog);
+   ch=fan(200,1000-Math.sin(t*3)*6,1.5,t,0)+fan(560,820,1.2,t,1.3)+fan(880,1030,1.5,t,2.4);
+   tx=cap('ЖАПОН<br><span class="y">ЖАНКҮЙЕРЛЕРІ</span>',140,92,lt)+(lt>3.6?cap('ҚОҚЫСТЫ <span class="y">ЖИНАП КЕТТІ!</span>',1540,76,lt-3.6):'');break;}
+  case 4: bg=stadium(0);
+   fx=scoreboard(540,900,'JAPAN','2','GERMANY','1',lt-0.8)+jpFlag(540,560,1.1);
+   tx=cap('ЖЕҢІСТЕН КЕЙІН ДЕ',300,72,lt-0.2)
+    +card('1. ТАЗАЛЫҚ',100,1260,880,160,'#2e9e4f',72,lt-4.1)+card('2. ҚУАНЫШ',100,1460,880,160,'#f08a1c',72,lt-4.9);break;
+  case 5: bg=street();ch=hostAt(t);
+   { const q=easeOut((lt-4.6)/1.2); fx=trashBin(870,1480,0.9)+(lt>4.4?paperBall(260+600*q,1250+80*q-280*Math.sin(q*Math.PI),1.5):'');}
+   tx=cap('ТАЗАЛЫҚ —<br><span class="y">ӨЗІҢ ҮШІН</span>',140,100,lt)+(lt>4.3?cap('ҚОҚЫСЫҢДЫ <span class="y">АЛА КЕТ!</span>',430,70,lt-4.3):'');break;
+  default: bg=stadium(0);ch=hostAt(t);
+   tx=cap('ЖАПОН ЖАНКҮЙЕРЛЕРІ<br><span class="y">БӨТЕН МАТЧТА ДА<br>ТАЗАЛАДЫ?</span>',120,70,lt)+qEnd(lt,0.4,0.8,1.3,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
