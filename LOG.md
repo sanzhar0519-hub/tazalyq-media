@@ -10,3 +10,6 @@
 | 2026-12-04 | 01:24 | videos/tazalyq_06_rim.mp4 | №5 Рим/Веспасиан | Buffer post 6b11cfbb3ba3b8707e2edd9e (sent) |
 | 2026-12-04 | 01:24 | videos/tazalyq_07_sagyz.mp4 | №9 Сингапур сағыз | Buffer post 6b11cfc69d07e0afd535a447 (sent) |
 | 2026-12-04 | 01:24 | videos/tazalyq_08_stadion.mp4 | №8 жапон жанкүйерлері | Buffer post 6b11cfd1ec832d74e311618b (sent) |
+| 2026-12-05 | 21:56 | videos/tazalyq_09_babylon.mp4 | №6 Вавилон сабыны | Buffer post 6b144218b72dcf877c4ef697 (sent) |
+| 2026-12-05 | 21:56 | videos/tazalyq_10_ruanda.mp4 | №10 Руанда Умуганда | Buffer post 6b144223a0f36ef161f81ab6 |
+| 2026-12-05 | 21:56 | videos/tazalyq_11_maulinnong.mp4 | №11 Маулиннонг | Buffer post 6b14422eb72dcf877c4f048f (sent) |
