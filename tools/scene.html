@@ -610,6 +610,71 @@ RENDERERS.stadium=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('ЖАПОН ЖАНКҮЙЕРЛЕРІ<br><span class="y">БӨТЕН МАТЧТА ДА<br>ТАЗАЛАДЫ?</span>',120,70,lt)+qEnd(lt,0.4,0.8,1.3,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== ancient Babylon / soap ===== */
+function babylon(){
+ let s=`<rect width="1080" height="1920" fill="#f7c873"/><rect width="1080" height="700" fill="#ffd98e"/><circle cx="820" cy="260" r="110" fill="#fff4c2"/>`;
+ // ziggurat
+ s+=`<g transform="translate(470 860)">`;
+ const L=[[520,120,'#c98d4f'],[400,110,'#d49a5c'],[290,100,'#c98d4f'],[180,90,'#d49a5c']];let y=0;
+ for(const [w,h,c] of L){s+=`<rect x="${-w/2}" y="${y-h}" width="${w}" height="${h}" fill="${c}" stroke="#8d5a2b" stroke-width="8"/>`;for(let i=-w/2+30;i<w/2-20;i+=60)s+=`<rect x="${i}" y="${y-h+25}" width="26" height="${h-50}" fill="#a86d36" opacity=".55"/>`;y-=h;}
+ s+=`<rect x="-30" y="${y-60}" width="60" height="60" fill="#3f6fb5" stroke="#8d5a2b" stroke-width="6"/><path d="M-40 0 h80 l-20 -420 h-40z" fill="#b57b42" opacity=".9"/></g>`;
+ // palms
+ for(const [x,sc] of [[930,1],[130,0.8]]){s+=`<g transform="translate(${x} 1050) scale(${sc})"><path d="M-14 0 q-10 -200 20 -380 l18 4 q-24 180 -6 376z" fill="#8d6e63" stroke="#5d4037" stroke-width="6"/>`;
+  for(const a of [-150,-110,-60,-20,20]){s+=`<path transform="translate(14 -380) rotate(${a})" d="M0 0 q90 -30 170 30 q-90 -10 -170 -30z" fill="#4caf50" stroke="#2e7d32" stroke-width="6"/>`;}s+=`</g>`;}
+ s+=`<path d="M0 1060 Q300 1010 600 1060 T1080 1040 V1920 H0Z" fill="#e8b766"/>`;
+ for(let i=0;i<14;i++){const x=(i*173)%1080,yy=1150+((i*97)%700);s+=`<ellipse cx="${x}" cy="${yy}" rx="60" ry="10" fill="#d9a352" opacity=".7"/>`;}
+ return s;
+}
+function clayJar(x,y,s,glow,t){const g=clamp(glow,0,1);let b='';
+ if(g>0)for(let i=0;i<7;i++){const ph=(t*0.6+i/7)%1;b+=`<circle cx="${Math.sin(i*2.3+t)*60}" cy="${-230-ph*320}" r="${18+ph*26}" fill="#e3f6ff" stroke="#81d4fa" stroke-width="5" opacity="${g*(1-ph)}"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g>0?`<ellipse cx="0" cy="-230" rx="${170*g}" ry="${60*g}" fill="#fff59d" opacity=".55"/>`:''}${b}
+ <path d="M-55 -230 h110 v30 q120 30 130 150 q8 150 -90 220 h-190 q-98 -70 -90 -220 q10 -120 130 -150z" fill="#b5653a" stroke="#5d2f16" stroke-width="10"/>
+ <path d="M-150 -60 h300 M-150 0 h300" stroke="#8a4524" stroke-width="8"/>
+ ${[-110,-70,-30,10,50,90].map(xx=>`<path d="M${xx} 60 l12 -18 l12 18 M${xx+12} 42 v40" stroke="#5d2f16" stroke-width="6" fill="none"/>`).join('')}
+ <ellipse cx="0" cy="-230" rx="55" ry="14" fill="#3e1f0f"/></g>`;}
+function soapBar(x,y,s,rot,t){let b='';for(let i=0;i<4;i++){const ph=(t*0.7+i/4)%1;b+=`<circle cx="${-80+i*55}" cy="${-70-ph*160}" r="${14+ph*16}" fill="#e3f6ff" stroke="#81d4fa" stroke-width="4" opacity="${1-ph}"/>`;}
+ return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})">${b}<rect x="-140" y="-70" width="280" height="140" rx="50" fill="#80deea" stroke="#1b1b1b" stroke-width="9"/><rect x="-110" y="-50" width="220" height="40" rx="20" fill="#e0f7fa" opacity=".7"/><text y="40" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#00838f">САБЫН</text></g>`;}
+function tablet(x,y,s,p){const sc=easeBack(p*3);let w='';for(let r=0;r<5;r++)for(let c=0;c<6;c++){const xx=-150+c*58,yy=-150+r*66;w+=`<path d="M${xx} ${yy} l14 -12 l14 12 M${xx+14} ${yy-12} v34 M${xx+30} ${yy+8} l12 10" stroke="#5d3a1a" stroke-width="7" fill="none"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s*sc}) rotate(-4)"><rect x="-200" y="-220" width="400" height="420" rx="40" fill="#c8915a" stroke="#5d3a1a" stroke-width="10"/>${w}</g>`;}
+function cauldron(x,y,s,t,fill){let fire='';for(let i=0;i<5;i++){const h=90+Math.sin(t*12+i*1.7)*25;fire+=`<path d="M${-160+i*80} 285 q-30 -${h*0.6} 0 -${h} q30 ${h*0.4} 0 ${h}z" fill="${i%2?'#ffb300':'#ff7043'}"/>`;}
+ let bub='';for(let i=0;i<5;i++){const ph=(t*1.2+i/5)%1;bub+=`<circle cx="${-120+i*60}" cy="${-ph*70}" r="${10+ph*14}" fill="#fff" opacity="${(1-ph)*.85}"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})">${fire}<path d="M-250 0 q0 210 250 210 q250 0 250 -210z" fill="#424242" stroke="#1b1b1b" stroke-width="12"/>
+ <ellipse cx="0" cy="0" rx="250" ry="55" fill="${fill}" stroke="#1b1b1b" stroke-width="12"/>${bub}</g>`;}
+function fatBlob(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-90 30 q-30 -80 40 -100 q60 -30 100 20 q50 50 0 100 q-70 40 -140 -20z" fill="#fff3c4" stroke="#1b1b1b" stroke-width="8"/><text y="20" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#b8860b">МАЙ</text></g>`;}
+function ashPile(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-120 50 q20 -110 120 -120 q100 10 120 120z" fill="#9e9e9e" stroke="#1b1b1b" stroke-width="8"/><circle cx="-40" cy="0" r="10" fill="#616161"/><circle cx="30" cy="-30" r="8" fill="#616161"/><text y="35" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#fff" stroke="#1b1b1b" stroke-width="6" paint-order="stroke">КҮЛ</text></g>`;}
+RENDERERS.babylon=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=bathroom();ch=hostAt(t);fx=soapBar(860,1180,0.8,-12+Math.sin(t*3)*6,t);
+   tx=cap('САБЫНДЫ<br><span class="y">КІМ</span> ОЙЛАП ТАПТЫ?',150,100,lt)
+    +(lt>2.8?card('100 ЖЫЛ?',80,1460,420,150,'#1e88e5',64,lt-2.8):'')+(lt>4.3?card('1000 ЖЫЛ?',580,1460,420,150,'#f08a1c',64,lt-4.3):'');break;
+  case 1: bg=bathroom();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=babylon(); const rise=easeOut((lt-2.2)/1.4);
+   fx=lt>2.0?`<g opacity="${clamp((lt-2)*4,0,1)}">${clayJar(540,1560-160*rise,1.45,(lt-5.4)/0.8,t)}</g>`:'';
+   fx+=`<ellipse cx="540" cy="1640" rx="420" ry="70" fill="#c48c45" opacity=".8"/>`;
+   tx=lt<5.3?cap('ЕЖЕЛГІ<br><span class="y">ВАВИЛОН</span>',140,120,lt)+(lt>2.4?cap('САЗ ҚҰМЫРАЛАР',430,80,lt-2.4):'')
+     :cap('ІШІНДЕ...',140,110,lt-5.3)+(lt>7?cap('<span class="y">САБЫНҒА</span><br>ҰҚСАС ЗАТ!',330,104,lt-7):'');break;}
+  case 3: { bg=babylon(); const n=Math.round(4800*easeOut((lt-1.6)/2.2));
+   fx=tablet(540,1350,1.15,lt-0.2);
+   tx=cap('ЖАСЫ —',140,96,lt)+(lt>1.6?cap(`<span class="y">~${n}</span> ЖЫЛ!`,300,150,lt-1.6):'')
+     +(lt>5.9?card('Б.З.Д. 2800 Ж.',140,1640,800,150,'#c62828',72,lt-5.9):'');break;}
+  case 4: { bg=babylon(); const f1=easeOut((lt-2.4)/0.7), f2=easeOut((lt-3.6)/0.7);
+   const fill=lt<4.4?'#8d6e63':'#fff8e1';
+   fx=cauldron(540,1340,1.3,t,fill);
+   if(lt>1.9&&lt<3.2)fx+=fatBlob(330,700+600*f1,1.3);
+   if(lt>3.1&&lt<4.4)fx+=ashPile(750,700+600*f2,1.3);
+   if(lt>=1.9)fx+=fatBlob(200,1000,0.9)+`<text x="540" y="1040" text-anchor="middle" font-family="M" font-weight="900" font-size="110" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke">+</text>`;
+   if(lt>=3.1)fx+=ashPile(880,1020,0.9);
+   tx=cap('<span class="y">РЕЦЕПТ</span> ҚАНДАЙ?',140,100,lt);
+   if(lt>4.3)fx+=stamp(540,700,'ҚАЙНАТҚАН!',lt-4.3).replace('font-size="82"','font-size="64"');
+   break;}
+  case 5: bg=bathroom();ch=hostAt(t);fx=soapBar(860,1300,0.75,-10+Math.sin(t*3)*5,t);
+   tx=cap('<span class="y">5000 ЖЫЛ</span><br>ТАЗАЛЫҚҚА ҰМТЫЛЫС',150,86,lt)
+    +(lt>3.4?card('САБЫН —<br>ҚОЛ СОЗЫМ ЖЕРДЕ',100,1430,880,190,'#2e9e4f',62,lt-3.4):'')
+    +(lt>6.9?card('ҚОЛЫҢДЫ ЖИІ ЖУ!',100,1650,880,150,'#f08a1c',62,lt-6.9):'');break;
+  default: bg=bathroom();ch=hostAt(t);
+   tx=cap('САБЫН <span class="y">4800 ЖЫЛ</span><br>БҰРЫН ПАЙДА<br>БОЛДЫ?',120,84,lt)+qEnd(lt,0.4,0.8,1.4,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
