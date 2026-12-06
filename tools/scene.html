@@ -812,6 +812,62 @@ RENDERERS.mawlynnong=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=(lt<3.2?cap('АУЛАҢДЫ<br><span class="y">КӨРШІЛЕРМЕН</span><br>БІРГЕ ТАЗАЛА!',130,92,lt):cap('БІЗДІҢ АУЫЛДАР<br><span class="y">ОСЫНДАЙ</span> БОЛА АЛА МА?',130,80,lt-3.2)+qEnd(lt-3.2,1.0,1.5,2.4,'✓ ИӘ','✕ ЖОҚ'));
  } return [bg,fx,ch,tx];};
 
+/* ===== WHO/UNICEF hygiene: 1.7 bn without soap+water at home ===== */
+function worldBg(t){let s=`<defs><radialGradient id="wsp" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#1e3a6e"/><stop offset="1" stop-color="#0b1530"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#wsp)"/>`;
+ for(let i=0;i<60;i++){const x=(i*137)%1080,y=(i*251)%1920,tw=0.4+0.6*Math.abs(Math.sin(t*2+i));s+=`<circle cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#fff" opacity="${tw}"/>`;}
+ return s;}
+function globe(x,y,r,t,p,dots){const sc=easeBack(p*3);const off=(t*45)%900;let land='';
+ const B=[[-260,-120,150,90],[-120,60,110,150],[60,-160,170,80],[120,20,90,120],[300,-60,130,90],[420,120,80,60]];
+ for(const dx of [0,-900])for(const b of B)land+=`<ellipse cx="${b[0]+off+dx}" cy="${b[1]}" rx="${b[2]}" ry="${b[3]}" fill="#66bb6a" stroke="#2e7d32" stroke-width="6"/>`;
+ let d='';if(dots){const D=[[-150,-40],[60,90],[180,-120],[-60,160],[230,60],[-230,90],[20,-200]];D.forEach((q,i)=>{const ph=(t*1.4+i/7)%1;if(p*3>i*0.25)d+=`<circle cx="${q[0]}" cy="${q[1]}" r="16" fill="#e53935" stroke="#fff" stroke-width="5"/><circle cx="${q[0]}" cy="${q[1]}" r="${16+ph*50}" fill="none" stroke="#ff5252" stroke-width="5" opacity="${1-ph}"/>`;});}
+ return `<g transform="translate(${x} ${y}) scale(${r/300*sc})"><circle r="330" fill="#4fc3f7" opacity=".25"/><clipPath id="gcl"><circle r="300"/></clipPath>
+ <circle r="300" fill="#1e88e5" stroke="#1b1b1b" stroke-width="12"/><g clip-path="url(#gcl)">${land}<path d="M-300 0 h600" stroke="#ffffff22" stroke-width="4"/></g>
+ <circle r="300" fill="none" stroke="#1b1b1b" stroke-width="12"/><path d="M-200 -180 q60 -70 150 -90" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".5" fill="none"/>${d}</g>`;}
+function dryVillage(t,dark){let s=`<defs><linearGradient id="dvs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dark?'#c0703a':'#ffb74d'}"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient></defs>
+ <rect width="1080" height="1920" fill="url(#dvs)"/><circle cx="820" cy="300" r="${120+Math.sin(t*2)*6}" fill="#fff3b0" opacity=".9"/>
+ <path d="M0 900 Q200 760 420 860 Q640 740 860 850 Q980 800 1080 830 V1200 H0Z" fill="#e0a868"/>
+ <rect y="1050" width="1080" height="870" fill="#d9a066"/>`;
+ for(const [x,y,sc] of [[150,1060,1],[820,1030,0.85],[480,960,0.6]])s+=`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-120" y="-150" width="240" height="160" fill="#a1683a" stroke="#5d3a1a" stroke-width="7"/><path d="M-160 -140 L0 -290 L160 -140Z" fill="#c8a24a" stroke="#7a5a1a" stroke-width="7"/><rect x="-30" y="-90" width="60" height="100" fill="#4e342e"/></g>`;
+ for(let i=0;i<9;i++){const x=80+i*120,y=1250+(i%3)*190;s+=`<path d="M${x} ${y} l30 25 l-10 30 l35 20 M${x+30} ${y+25} l40 -10" stroke="#a86b35" stroke-width="5" fill="none"/>`;}
+ if(dark)s+=`<rect width="1080" height="1920" fill="#3e1f0a" opacity=".25"/>`;
+ return s;}
+function standTap(x,y,s,t,water,cross){let w='';if(water){for(let i=0;i<4;i++){const ph=(t*2+i/4)%1;w+=`<ellipse cx="0" cy="${-150+ph*200}" rx="10" ry="18" fill="#4fc3f7" opacity="${1-ph}"/>`;}}
+ else{const ph=(t*0.6)%1;w=`<ellipse cx="0" cy="${-150+ph*20}" rx="9" ry="14" fill="#4fc3f7" opacity="${ph<0.8?1:0}"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-330" width="48" height="330" fill="#90a4ae" stroke="#1b1b1b" stroke-width="7"/>
+ <path d="M24 -300 h80 q30 0 30 30 v60 h-40 v-40 h-70z" fill="#b0bec5" stroke="#1b1b1b" stroke-width="7"/><rect x="-40" y="-380" width="80" height="40" rx="10" fill="#e53935" stroke="#1b1b1b" stroke-width="6"/>
+ <g transform="translate(114 0)">${w}</g><path d="M40 -10 h150 l-20 -90 h-110z" fill="#78909c" stroke="#1b1b1b" stroke-width="7"/>
+ ${cross?`<g opacity="${clamp(cross*4,0,1)}"><path d="M-170 -420 L290 60 M290 -420 L-170 60" stroke="#e53935" stroke-width="34" stroke-linecap="round"/></g>`:''}</g>`;}
+RENDERERS.hygiene=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const big=(n)=>Math.floor(n).toLocaleString('ru-RU').replace(/\s/g,' ');
+ switch(k){
+  case 0: bg=bathroom();ch=hostAt(t);fx=soapBar(820,560,0.8,-10,t);
+   tx=cap('КҮНІНЕ <span class="y">НЕШЕ РЕТ</span><br>ҚОЛ ЖУАСЫҢ?',140,100,lt);break;
+  case 1: bg=worldBg(t);fx=globe(540,1020,380,t,lt,1);
+   tx=cap('ӘЛЕМДЕ<br>МҰНЫ <span style="color:#ff8a80">ЖАСАЙ АЛМАЙТЫН</span><br>МИЛЛИОНДАР БАР!',130,84,lt);break;
+  case 2: bg=bathroom();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 3: bg=dryVillage(t,0);
+   if(lt<4.1){fx=globe(540,1000,300,t,lt,0);tx=cap('<span class="y">ДДҰ</span> + <span class="y">ЮНИСЕФ</span>',140,110,lt)+cap('ЕСЕБІ · 2025',300,76,lt-0.5);}
+   else{fx=standTap(430,1500,1.4,t,0,lt>7.2?(lt-7.2):0);
+    tx=cap(`<span class="y">${big(1.7e9*easeOut((lt-4.1)/1.6))}</span>`,150,104,lt-4.1)+cap('АДАМНЫҢ ҮЙІНДЕ',290,76,lt-4.1)
+     +(lt>7.2?card('САБЫН + СУ<br>ЖОҚ!',140,620,800,250,'#e53935',92,lt-7.2):'');}
+   break;
+  case 4: bg=dryVillage(t,1);
+   fx=`<g opacity=".95">${standTap(430,1520,1.3,t,0,lt>4.4?(lt-4.4):0)}</g>`;
+   tx=cap('ОНЫҢ ІШІНДЕ',140,80,lt)+(lt>0.8?cap(`<span class="y">${Math.round(611*easeOut((lt-0.8)/1.2))} МЛН</span>`,270,150,lt-0.8):'')
+    +(lt>3.6?card('<div>ҚОЛ ЖУАТЫН ОРЫН<br><span style="color:#ffd21f">МҮЛДЕМ ЖОҚ!</span></div>',90,560,900,250,'#5d4037',76,lt-3.6):'');break;
+  case 5: { bg=worldBg(t);fx="";
+   for(let i=0;i<5;i++){const red=(i==2&&lt>1.9);const bob=red?Math.sin(t*8)*8:0;fx+=`<g transform="translate(${140+i*200} ${1030+bob}) scale(${1.5*easeBack((lt-i*0.18)*3)})">${personIcon(0,0,red?'#e53935':'#cfd8dc')}</g>`;}
+   if(lt>1.9)fx+=`<circle cx="540" cy="1000" r="${140+Math.sin(t*6)*8}" fill="none" stroke="#ffd21f" stroke-width="12" opacity="${clamp((lt-1.9)*4,0,1)}"/>`;
+   tx=cap('ЯҒНИ...',140,96,lt)+(lt>1.9?cap('<span class="y">ӘР 5-ШІ</span> АДАМ',290,120,lt-1.9):'')+(lt>3.4?cap('ҮЙДЕ ҚОЛЫН<br><span style="color:#ff8a80">ДҰРЫС ЖУА АЛМАЙДЫ</span>',1190,72,lt-3.4):'');break;}
+  case 6: bg=bathroom();ch=hostAt(t);
+   if(lt<4.1){fx=standTap(330,1000,0.9,t,1,0)+soapBar(780,800,0.85,-8,t);tx=cap('БІЗДЕ <span class="y">СУ ДА</span>,<br><span class="y">САБЫН ДА</span> БАР!',140,96,lt)+(lt>3.0?cap('СОНЫ <span class="y">БАҒАЛА!</span>',420,84,lt-3.0):'');}
+   else if(lt<6.9){tx=cap('ҚОЛЫҢДЫ ЖУ:',140,90,lt-4.1)+card('ТАМАҚ<br>АЛДЫНДА',60,360,450,200,'#2e9e4f',64,lt-4.2)+card('КӨШЕДЕН<br>КЕЛГЕНДЕ',570,360,450,200,'#1e88e5',64,lt-5.8);}
+   else{fx=clockFace(540,640,200,clamp((lt-7.0)/1.6,0,1)*(20/60),'20 СЕКУНД');tx=cap('<span class="y">САБЫНДАП</span> ЖУ!',140,100,lt-6.9);}
+   break;
+  default: bg=bathroom();ch=hostAt(t);
+   tx=cap('СЕН БҰНЫ<br><span class="y">БІЛДІҢ БЕ?</span>',140,104,lt)+qEnd(lt,0.5,0.8,1.5,'✓ ИӘ','✕ ЖОҚ');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
