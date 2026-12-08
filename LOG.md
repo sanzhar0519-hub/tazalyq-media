@@ -15,4 +15,4 @@
 | 2026-12-05 | 21:56 | videos/tazalyq_11_maulinnong.mp4 | №11 Маулиннонг | Buffer post 6b14422eb72dcf877c4f048f (sent) |
 | 2026-12-08 | 15:48 (12:00 слоты, кешіккен) | videos/tazalyq_12_gigiena.mp4 | №12 гигиена 1,7 млрд | https://www.instagram.com/reel/Dgr05GLzA2j/ |
 | 2026-12-08 | 15:48 (12:00 слоты, кешіккен) | videos/tazalyq_13_tuqyl.mp4 | №13 темекі тұқылы | https://www.instagram.com/reel/Dgr03_6PTe6/ |
-| 2026-12-08 | 16:00 (жоспарланған) | videos/tazalyq_14_plastik.mp4 | №14 пластик 9% | Buffer post 6b17e07907c0aaa851d6550d |
+| 2026-12-08 | 16:00 (жоспарланған) | videos/tazalyq_14_plastik.mp4 | №14 пластик 9% | https://www.instagram.com/reel/Dgr2LvGNqzO/ |
