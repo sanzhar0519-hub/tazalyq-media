@@ -913,6 +913,58 @@ RENDERERS.butts=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">4,5 ТРИЛЛИОН</span><br>ТҰҚЫЛ...',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== OECD 2022: only 9% of plastic waste recycled ===== */
+function bottle(x,y,s,rot,col,cross){col=col||'#81d4fa';return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-22" y="-190" width="44" height="34" rx="6" fill="#1e88e5" stroke="#1b1b1b" stroke-width="7"/>
+ <path d="M-22 -156 q-48 40 -48 90 v150 q0 26 26 26 h88 q26 0 26 -26 v-150 q0 -50 -48 -90z" fill="${col}" fill-opacity=".85" stroke="#1b1b1b" stroke-width="8"/>
+ <rect x="-70" y="-20" width="140" height="60" fill="#fff" opacity=".85"/><path d="M-40 -110 v70" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+ ${cross?`<path d="M-80 -170 L80 120 M80 -170 L-80 120" stroke="#e53935" stroke-width="22" stroke-linecap="round" opacity="${clamp(cross*4,0,1)}"/>`:''}</g>`;}
+function recycleSign(x,y,s,t,p){const sc=easeBack(p*3);let a='';for(let i=0;i<3;i++)a+=`<g transform="rotate(${i*120})"><path d="M-40 -120 L60 -120 L95 -60" fill="none" stroke="#2e9e4f" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 -95 l55 50 l-70 15z" fill="#2e9e4f"/></g>`;
+ return `<g transform="translate(${x} ${y}) scale(${s*sc}) rotate(${t*40})"><circle r="175" fill="#fff" stroke="#1b1b1b" stroke-width="10"/>${a}</g>`;}
+function landfill(t,fire){let s=`<defs><linearGradient id="lfs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb7c4"/><stop offset="1" stop-color="#e3d9c6"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#lfs)"/>
+ <path d="M-40 1100 Q200 640 470 900 Q700 560 1120 1050 V1920 H-40Z" fill="#8d7b68"/>`;
+ const C=['#81d4fa','#ef5350','#fff176','#a5d6a7','#ce93d8','#ffb74d','#eceff1'];
+ for(let i=0;i<70;i++){const x=(i*157)%1080,y=820+((i*233)%520)+Math.abs(540-x)*0.25;s+=`<rect x="${x}" y="${y}" width="${40+i%4*16}" height="${26+i%3*12}" rx="8" fill="${C[i%7]}" stroke="#4e342e" stroke-width="5" transform="rotate(${(i*47)%90-45} ${x} ${y})"/>`;}
+ for(let i=0;i<4;i++){const x=150+i*260,y=180+Math.sin(t*1.5+i)*20;s+=`<path d="M${x} ${y} q20 -12 40 0 q20 -12 40 0" stroke="#37474f" stroke-width="7" fill="none"/>`;}
+ if(fire)for(let i=0;i<5;i++){const h=110+Math.sin(t*10+i*1.7)*30,x=200+i*170,y=960+(i%2)*60;s+=`<path d="M${x-40} ${y} q-20 -${h*0.6} 40 -${h} q60 ${h*0.4} 40 ${h}z" fill="${i%2?'#ffb300':'#ff7043'}"/><circle cx="${x}" cy="${y-h-80-((t*60+i*40)%200)}" r="${40+i*6}" fill="#616161" opacity=".45"/>`;}
+ return s+`<rect y="1500" width="1080" height="420" fill="#6d5c4b"/>`;}
+function beach(t){let s=`<rect width="1080" height="1920" fill="#bfe4f6"/><circle cx="830" cy="260" r="90" fill="#fff3b0"/><rect y="760" width="1080" height="480" fill="#1e88e5"/>`;
+ for(let i=0;i<4;i++)s+=`<path d="M0 ${820+i*100+Math.sin(t*2+i)*10} q135 -30 270 0 t270 0 t270 0 t270 0" stroke="#90caf9" stroke-width="8" fill="none" opacity=".7"/>`;
+ return s+`<rect y="1240" width="1080" height="680" fill="#f2d49b"/>`;}
+RENDERERS.plastic=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const D=(k<SEG.length-1?SEG[k+1][0]:(window.SEG_DUR||SEG[k][0]+5))-SEG[k][0];
+ switch(k){
+  case 0: { bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   const f=clamp((lt-0.6)/1.1,0,1);if(f<1)fx+=bottle(160+720*f,1250-Math.sin(f*Math.PI)*450+180*f,0.8,f*500);
+   tx=cap('ПЛАСТИК БӨТЕЛКЕ<br><span class="y">ҚАЙТА ӨҢДЕЛЕ МЕ?</span>',130,90,lt);break;}
+  case 1: bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const h=6.0;
+   if(lt<h){bg=worldBg(t);fx=globe(540,1050,330,t,lt,0);tx=cap('<span class="y">ЭЫДҰ</span> ЕСЕБІ',150,120,lt)+cap('БІР ЖЫЛДА · ӘЛЕМДЕ',320,70,lt-0.4);}
+   else{bg=landfill(t,0);const l2=lt-h;
+    for(let i=0;i<18;i++){const st=i*0.15;if(l2>st){const f=clamp((l2-st)/0.8,0,1);const x=80+((i*191)%920),y1=1150+((i*71)%330);fx+=bottle(x,-200+(y1+200)*easeOut(f),0.55,(i*61)%180+f*240,['#81d4fa','#a5d6a7','#fff176','#ef9a9a'][i%4]);}}
+    const v=Math.round(353*easeOut(l2/1.6));
+    tx=cap(`<span class="y">${v} МИЛЛИОН</span>`,150,110,l2)+cap('ТОННА ПЛАСТИК ҚОҚЫС!',300,72,l2-0.3);}
+   break;}
+  case 3: { const h=D*0.4;
+   if(lt<h){bg=landfill(t,0);fx=`<rect width="1080" height="1920" fill="#000" opacity=".35"/>`+pie(540,1000,300,0.09*easeOut(lt/1.2),'#2e9e4f','#90a4ae')+recycleSign(540,1000,0.35,t,lt-1.0);
+    tx=cap('ТЕК',140,90,lt)+cap(`<span class="y">${Math.round(9*easeOut(lt/1.2))}%</span>`,250,190,lt)+cap('ҚАЙТА ӨҢДЕЛГЕН!',1400,84,lt-0.8);}
+   else{const l2=lt-h;bg=landfill(t,1);
+    tx=cap('ҚАЛҒАНЫ...',140,96,l2)+card('ӨРТЕЛЕДІ',140,380,800,170,'#e53935',70,l2-0.6)+card('ЖЕРГЕ КӨМІЛЕДІ',140,600,800,170,'#6d4c41',70,l2-1.9)+card('ТАБИҒАТҚА ТАСТАЛАДЫ',140,820,800,170,'#8e24aa',62,l2-3.7);}
+   break;}
+  case 4: { bg=beach(t);
+   for(let i=0;i<10;i++){const row=i<5?0:1,col=i%5;const x=140+col*200,y=900+row*420;const good=(i==4);const bad=!good&&lt>2.2+i*0.1;
+    fx+=`<g transform="translate(0 ${Math.sin(t*3+i)*6})">${bottle(x,y,0.9*easeBack((lt-i*0.08)*3),0,good?'#a5d6a7':(bad?'#b0bec5':'#81d4fa'),bad?(lt-2.2-i*0.1):0)}</g>`;
+    if(good&&lt>3.2)fx+=recycleSign(x,y-280,0.32,t,lt-3.2);}
+   tx=cap('ЯҒНИ...',120,90,lt)+(lt>0.9?cap('<span class="y">10</span> БӨТЕЛКЕНІҢ <span style="color:#ff8a80">9-Ы</span>',250,84,lt-0.9):'')
+    +(lt>D*0.55?cap('ЖАҢА ЗАТҚА<br><span style="color:#ff8a80">АЙНАЛМАЙДЫ!</span>',1500,80,lt-D*0.55):'');break;}
+  case 5: { bg=street();ch=hostAt(t);const a=D*0.3,b=D*0.55,c=D*0.78;
+   tx=cap('НЕ ІСТЕЙМІЗ?',130,90,lt)+card('<div>♻ ҚОҚЫСТЫ<br><span style="color:#ffd21f">СҰРЫПТА</span></div>',60,280,450,220,'#2e9e4f',58,lt-a*0.5)
+    +(lt>b-0.3?card('<div>ПАКЕТКЕ<br><span style="color:#ffd21f">«ЖОҚ» ДЕ</span></div>',570,280,450,220,'#e53935',58,lt-b+0.3):'')
+    +(lt>c-0.3?card('<div>ӨЗ БӨТЕЛКЕҢДІ<br><span style="color:#ffd21f">АЛЫП ЖҮР!</span></div>',160,540,760,200,'#1e88e5',58,lt-c+0.3):'');
+   if(lt>c-0.3)fx=bottle(900,1450,0.9,Math.sin(t*3)*8,'#a5d6a7');break;}
+  default: bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   tx=cap('ТЕК <span class="y">9%</span>...',140,110,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
