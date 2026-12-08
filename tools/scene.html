@@ -965,6 +965,53 @@ RENDERERS.plastic=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('ТЕК <span class="y">9%</span>...',140,110,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== CDC: handwashing education cuts diarrhea 23-40%, colds 16-21%, school absences up to 57% ===== */
+function schoolRoom(){
+ let s=`<rect width="1080" height="1920" fill="#e8f1f6"/><rect y="0" width="1080" height="110" fill="#d3e3ec"/>
+ <rect x="140" y="190" width="800" height="380" rx="14" fill="#2e5e4e" stroke="#8d6e63" stroke-width="22"/>
+ <text x="540" y="330" text-anchor="middle" font-family="M" font-weight="800" font-size="70" fill="#fff" opacity=".85">САБАҚ</text>
+ <path d="M240 420 h260 M240 480 h380 M660 420 q50 -30 100 0 q50 30 100 0" stroke="#e8f5e9" stroke-width="8" fill="none" opacity=".7"/>`;
+ for(let i=0;i<3;i++)s+=`<rect x="${60+i*360}" y="650" width="250" height="300" rx="12" fill="#bfe6f5" stroke="#fff" stroke-width="12"/>`;
+ s+=`<rect y="1000" width="1080" height="920" fill="#c9a97e"/>`;
+ for(let i=0;i<10;i++)s+=`<line x1="0" y1="${1000+i*95}" x2="1080" y2="${1000+i*95}" stroke="#b8956a" stroke-width="4"/>`;
+ return s;}
+function desk(x,y,s,kid,c){return `<g transform="translate(${x} ${y}) scale(${s})">${kid?personIcon(0,-10,c):''}
+ <rect x="-90" y="20" width="180" height="26" rx="6" fill="#a1887f" stroke="#5d4037" stroke-width="5"/><rect x="-80" y="46" width="12" height="80" fill="#6d4c41"/><rect x="68" y="46" width="12" height="80" fill="#6d4c41"/></g>`;}
+function virus(x,y,r,t,k){let sp='';for(let i=0;i<10;i++){const a=i/10*Math.PI*2+t*0.8+k;sp+=`<line x1="${x+Math.cos(a)*r}" y1="${y+Math.sin(a)*r}" x2="${x+Math.cos(a)*(r*1.35)}" y2="${y+Math.sin(a)*(r*1.35)}" stroke="#c62828" stroke-width="7"/><circle cx="${x+Math.cos(a)*(r*1.4)}" cy="${y+Math.sin(a)*(r*1.4)}" r="${r*0.14}" fill="#ef5350"/>`;}
+ return `<g>${sp}<circle cx="${x}" cy="${y}" r="${r}" fill="#e57373" stroke="#b71c1c" stroke-width="6"/><circle cx="${x-r*.3}" cy="${y-r*.15}" r="${r*.12}" fill="#1b1b1b"/><circle cx="${x+r*.3}" cy="${y-r*.15}" r="${r*.12}" fill="#1b1b1b"/><path d="M${x-r*.3} ${y+r*.4} q${r*.3} -${r*.25} ${r*.6} 0" stroke="#1b1b1b" stroke-width="5" fill="none"/></g>`;}
+function bubbles(t,n,y0){let s='';for(let i=0;i<n;i++){const ph=(t*0.3+i/n)%1;const x=(i*137)%1080+Math.sin(t*2+i)*30,y=y0-ph*900;s+=`<circle cx="${x}" cy="${y}" r="${18+(i%4)*10}" fill="#e3f6ff" fill-opacity=".5" stroke="#81d4fa" stroke-width="4" opacity="${1-ph}"/>`;}return s;}
+function cdcBoard(x,y,s,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})"><rect x="-200" y="-260" width="400" height="520" rx="20" fill="#fff" stroke="#1b1b1b" stroke-width="10"/><rect x="-80" y="-290" width="160" height="60" rx="14" fill="#8d6e63" stroke="#1b1b1b" stroke-width="8"/>
+ <text y="-140" text-anchor="middle" font-family="M" font-weight="900" font-size="96" fill="#1565c0">CDC</text>
+ ${[0,1,2,3].map(i=>`<rect x="-140" y="${-60+i*70}" width="${280-i*40}" height="24" rx="12" fill="#b0bec5"/><path d="M-170 ${-48+i*70} l10 10 l18 -22" stroke="#2e9e4f" stroke-width="8" fill="none"/>`).join('')}</g>`;}
+RENDERERS.soap=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const D=(k<SEG.length-1?SEG[k+1][0]:(window.SEG_DUR||SEG[k][0]+5))-SEG[k][0];
+ switch(k){
+  case 0: bg=restroom();ch=hostAt(t);fx=soapBar(900,1560,0.8,-10,t);
+   tx=cap('ҚОЛ ЖУУ АУРУДЫ<br><span class="y">ҚАНША АЗАЙТАДЫ?</span>',140,92,lt);break;
+  case 1: bg=restroom();ch=hostAt(t);fx=soapBar(900,1560,0.8,-10,t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=hospital();fx=cdcBoard(540,1080,1.15,lt-0.2);
+   tx=cap('АҚШ АУРУЛАРДЫ<br>БАҚЫЛАУ ОРТАЛЫҒЫ',140,74,lt)+cap('<span class="y">ЗЕРТТЕУЛЕР ЖИНАҒЫ</span>',1500,72,lt-1.2);break;
+  case 3: { bg=hospital();const g=lt>1.6?Math.round(4*clamp((lt-1.6)/1.2,0,1)):0;
+   for(let i=0;i<10;i++){const x=150+(i%5)*195,y=980+Math.floor(i/5)*330;fx+=personIcon(x,y,i<g?'#2e9e4f':'#e57373');}
+   for(let i=0;i<6;i++){const f=clamp((lt-1.6)/1.5,0,1);fx+=bacterium(140+i*160,1560+Math.sin(t*3+i)*20+f*500,28,['#43a047','#8e24aa','#fb8c00'][i%3],t,i);}
+   fx+=bubbles(t,10,1800);
+   tx=cap('<span style="color:#ff8a80">ІШ ӨТУ</span> АУРУЫ',140,96,lt)+(lt>0.8?cap('<span class="y">23–40%</span> АЗАЯДЫ!',270,104,lt-0.8):'');break;}
+  case 4: { bg=street();
+   for(let i=0;i<5;i++){const f=clamp((lt-2.0-i*0.25)/3,0,1);const x=150+i*195,y=1150+Math.sin(t*2+i)*40-f*1400;fx+=virus(x,y,48,t,i);}
+   fx+=bubbles(t,12,1900)+soapBar(540,1500,1.1,0,t);
+   tx=cap('ТЫМАУ,<br><span style="color:#81d4fa">СУЫҚ ТИЮ</span>',130,90,lt)+(lt>0.8?cap('<span class="y">16–21%</span><br>АЗАЯДЫ!',360,104,lt-0.8):'');break;}
+  case 5: { bg=schoolRoom();const back=clamp((lt-1.2)/1.6,0,1);
+   for(let i=0;i<8;i++){const x=180+(i%4)*240,y=1230+Math.floor(i/4)*330;const absent=(i%2==1)&&(i/8>back*0.9);fx+=desk(x,y,0.95,!absent,absent?'#e57373':'#1e88e5');}
+   tx=cap('АУЫРЫП САБАҚ<br>ҚАЛДЫРУ',140,88,lt)+(lt>0.8?cap('<span class="y">57%-ҒА ДЕЙІН</span><br>АЗАЯДЫ!',380,88,lt-0.8):'');break;}
+  case 6: { bg=restroom();ch=hostAt(t);const a=1.9,b=4.25,c=5.3,d=8.2;
+   if(lt<b-0.4)tx=cap('ЕҢ АРЗАН ДӘРІ —',140,84,lt)+cap('<span class="y">САБЫН МЕН СУ!</span>',260,104,lt-a);
+   else tx=card('ҮЙГЕ<br>КЕЛГЕНДЕ',60,150,450,190,'#2e9e4f',58,lt-b+0.4)+(lt>c-0.4?card('ТАМАҚ<br>АЛДЫНДА',570,150,450,190,'#f08a1c',58,lt-c+0.4):'')
+    +(lt>6.2?card('ДӘРЕТХАНАДАН<br>КЕЙІН',60,370,450,190,'#1e88e5',50,lt-6.2):'')+(lt>d-0.3?card('<div><span style="color:#ffd21f">20 СЕК</span><br>САБЫНМЕН</div>',570,370,450,190,'#d6336c',56,lt-d+0.3):'');
+   break;}
+  default: bg=restroom();ch=hostAt(t);fx=soapBar(900,1560,0.8,-10,t);
+   tx=cap('САБЫН МЕН СУ —<br><span class="y">ЕҢ АРЗАН ДӘРІ!</span>',140,84,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
