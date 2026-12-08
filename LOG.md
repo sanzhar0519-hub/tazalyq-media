@@ -16,3 +16,4 @@
 | 2026-12-08 | 15:48 (12:00 слоты, кешіккен) | videos/tazalyq_12_gigiena.mp4 | №12 гигиена 1,7 млрд | https://www.instagram.com/reel/Dgr05GLzA2j/ |
 | 2026-12-08 | 15:48 (12:00 слоты, кешіккен) | videos/tazalyq_13_tuqyl.mp4 | №13 темекі тұқылы | https://www.instagram.com/reel/Dgr03_6PTe6/ |
 | 2026-12-08 | 16:00 (жоспарланған) | videos/tazalyq_14_plastik.mp4 | №14 пластик 9% | https://www.instagram.com/reel/Dgr2LvGNqzO/ |
+| 2026-12-08 | 18:30 (жоспарланған) | videos/tazalyq_15_sabyn.mp4 | №15 қол жуу ауруды азайтады (CDC) | Buffer post 6b17f8c703b357dfaca0b763 (scheduled) |
