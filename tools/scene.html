@@ -868,6 +868,51 @@ RENDERERS.hygiene=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('СЕН БҰНЫ<br><span class="y">БІЛДІҢ БЕ?</span>',140,104,lt)+qEnd(lt,0.5,0.8,1.5,'✓ ИӘ','✕ ЖОҚ');
  } return [bg,fx,ch,tx];};
 
+/* ===== WHO 2022: 4.5 trillion cigarette butts littered yearly ===== */
+function cigButt(x,y,s,rot,smoke){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-90" y="-22" width="110" height="44" rx="8" fill="#fafafa" stroke="#1b1b1b" stroke-width="7"/><rect x="20" y="-22" width="80" height="44" rx="8" fill="#f5a142" stroke="#1b1b1b" stroke-width="7"/>
+ <circle cx="45" cy="-6" r="5" fill="#c46a12"/><circle cx="70" cy="8" r="5" fill="#c46a12"/><path d="M-90 -18 q-14 18 0 36" fill="#5d4037" stroke="#1b1b1b" stroke-width="6"/>${smoke?`<path d="M-100 -20 q-30 -40 0 -80 q30 -40 0 -80" stroke="#cfd8dc" stroke-width="10" fill="none" opacity=".6"/>`:''}</g>`;}
+function buttsOnGround(n,y0,t,p){let s='';for(let i=0;i<n;i++){const x=60+((i*167)%960),y=y0+((i*97)%600),r=(i*53)%180;if(p===undefined||p*n>i)s+=cigButt(x,y,0.55,r);}return s;}
+function park(t){let s=`<rect width="1080" height="1920" fill="#bfe4f6"/><circle cx="860" cy="260" r="90" fill="#fff3b0"/>
+ <path d="M0 980 Q270 860 540 950 Q810 860 1080 960 V1920 H0Z" fill="#7cb342"/>`;
+ for(const [x,y,h] of [[140,980,330],[930,960,300],[560,930,220]])s+=`<rect x="${x-18}" y="${y-h*0.5}" width="36" height="${h*0.5}" fill="#6d4c41"/><circle cx="${x}" cy="${y-h*0.6}" r="${h*0.38}" fill="#43a047" stroke="#2e7d32" stroke-width="8"/>`;
+ s+=`<g transform="translate(540 1110)"><rect x="-200" y="-40" width="400" height="24" rx="8" fill="#a1683a"/><rect x="-200" y="-90" width="400" height="24" rx="8" fill="#a1683a"/><rect x="-180" y="-16" width="20" height="70" fill="#4e342e"/><rect x="160" y="-16" width="20" height="70" fill="#4e342e"/></g>
+ <rect y="1200" width="1080" height="720" fill="#d7ccc8"/>`;return s;}
+function waterSoil(t){let s=`<rect width="1080" height="1920" fill="#8d6e63"/><rect y="0" width="1080" height="700" fill="#6d4c41"/>`;
+ for(let i=0;i<30;i++)s+=`<circle cx="${(i*131)%1080}" cy="${80+(i*211)%600}" r="${6+i%4*3}" fill="#5d4037"/>`;
+ s+=`<rect y="1050" width="1080" height="870" fill="#1e88e5"/>`;
+ for(let i=0;i<5;i++)s+=`<path d="M0 ${1100+i*150+Math.sin(t*2+i)*10} q135 -30 270 0 t270 0 t270 0 t270 0" stroke="#64b5f6" stroke-width="8" fill="none" opacity=".6"/>`;
+ return s;}
+function leak(x,y,t,p){let s='';for(let i=0;i<22;i++){const ph=(t*0.35+i/22)%1;const xx=x+Math.sin(i*2.3)*260*ph,yy=y+ph*900;const c=i%3==0?'#d500f9':(i%3==1?'#76ff03':'#ff1744');if(p*22>i)s+=(i%2?`<rect x="${xx}" y="${yy}" width="16" height="16" fill="${c}" opacity="${1-ph*0.6}" transform="rotate(${i*30} ${xx} ${yy})"/>`:`<circle cx="${xx}" cy="${yy}" r="9" fill="${c}" opacity="${1-ph*0.6}"/>`);}return s;}
+function skull(x,y,s,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})"><path d="M-110 20 q-10 -140 110 -140 q120 0 110 140 q0 40 -40 50 v40 h-140 v-40 q-40 -10 -40 -50z" fill="#fff" stroke="#1b1b1b" stroke-width="10"/><circle cx="-45" cy="0" r="30" fill="#1b1b1b"/><circle cx="45" cy="0" r="30" fill="#1b1b1b"/><path d="M0 30 l-15 30 h30z" fill="#1b1b1b"/></g>`;}
+RENDERERS.butts=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=street()+buttsOnGround(9,1110,t,lt/1.5);ch=hostAt(t);
+   tx=cap('КӨШЕДЕ <span class="y">ЕҢ КӨП</span><br>ТАСТАЛАТЫН<br>ҚОҚЫС НЕ?',130,96,lt);break;
+  case 1: bg=street()+buttsOnGround(9,1110,t);ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: bg=worldBg(t);
+   if(lt<3.9){fx=globe(540,1050,330,t,lt,0);tx=cap('<span class="y">ДДҰ</span> ЕСЕБІ',150,120,lt)+cap('2022 ЖЫЛ',320,80,lt-0.4);}
+   else{fx=`<g transform="translate(540 1050) rotate(${Math.sin(t*3)*6}) scale(${3.2*easeBack((lt-3.9)*3)})">${cigButt(0,0,1,0,1)}</g>`;
+    tx=cap('БҰЛ —',150,90,lt-3.9)+cap('<span class="y">ТЕМЕКІ<br>ТҰҚЫЛЫ!</span>',280,130,lt-4.1);}
+   break;
+  case 3: { bg=park(t);
+   for(let i=0;i<26;i++){const st=i*0.12;if(lt>st){const f=clamp((lt-st)/0.7,0,1);const x=60+((i*173)%960),y0=-100,y1=1260+((i*89)%560);fx+=cigButt(x,y0+(y1-y0)*easeOut(f),0.6,(i*61)%180+f*200);}}
+   const v=4.5*easeOut((lt-1.0)/1.5);
+   tx=cap('ЖЫЛ САЙЫН',130,80,lt)+(lt>1.0?cap(`<span class="y">${v.toFixed(1).replace('.',',')} ТРИЛЛИОН</span>`,250,104,lt-1.0)+cap('ТҰҚЫЛ!',380,96,lt-1.2):'')
+    +(lt>3.0?cap('КӨШЕГЕ · САЯБАҚҚА<br><span style="color:#81d4fa">ӨЗЕН МЕН МҰХИТҚА</span>',560,64,lt-3.0):'');break;}
+  case 4: bg=waterSoil(t);fx=cigButt(540,880,2.2,-15)+leak(540,900,t,clamp(lt/1.5,0,1));
+   tx=cap('СҮЗГІСІНДЕ<br><span class="y">МИКРОПЛАСТИК</span>',130,92,lt)
+    +(lt>3.9?card('<div><span style="color:#ffd21f">7000+</span><br>УЛЫ ЗАТ</div>',240,1300,600,260,'#8e24aa',90,lt-3.9):'')
+    +(lt>3.9?`<svg style="position:absolute;left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">${skull(150,1430,0.6,lt-4.2)+skull(930,1430,0.6,lt-4.4)}</svg>`:'')
+    +(lt>7.8?cap('<span style="color:#ff8a80">ТОПЫРАҚ ПЕН СУҒА<br>СІҢЕДІ!</span>',1100,66,lt-7.8):'');break;
+  case 5: { bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   if(lt>4.4&&lt<6.2){const f=clamp((lt-4.4)/1.2,0,1);fx+=cigButt(200+700*f,1300-Math.sin(f*Math.PI)*420+260*f,0.7,f*540);}
+   if(lt<4.2)tx=cap('ЯҒНИ...',130,90,lt)+cap('КІШКЕНТАЙ ТҰҚЫЛ —<br><span style="color:#ff8a80">ҮЛКЕН У!</span>',270,88,lt-0.5);
+   else if(lt<7.3)tx=card('<div>ЖЕРГЕ <span style="color:#ff8a80">ЕМЕС</span></div>',60,200,450,200,'#e53935',62,lt-4.3)+card('ҚОҚЫС<br>ЖӘШІГІНЕ!',570,200,450,200,'#2e9e4f',62,lt-5.8);
+   else tx=cap('ДОСЫҢ ТАСТАСА —<br><span class="y">ЕСКЕРТ!</span>',150,96,lt-7.3);break;}
+  default: bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   tx=cap('<span class="y">4,5 ТРИЛЛИОН</span><br>ТҰҚЫЛ...',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
