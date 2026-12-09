@@ -1101,6 +1101,42 @@ RENDERERS.cans=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">60 КҮНДЕ</span><br>ЖАҢА БАНКА?',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+function phone(x,y,s,rot,crack){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-80" y="-150" width="160" height="300" rx="26" fill="#263238" stroke="#1b1b1b" stroke-width="8"/><rect x="-66" y="-124" width="132" height="240" rx="10" fill="#4fc3f7"/><circle cx="0" cy="132" r="9" fill="#90a4ae"/>${crack?`<path d="M-50 -100 l40 50 l-20 30 l50 40 l-10 40 l40 40" stroke="#fff" stroke-width="6" fill="none"/>`:''}</g>`;}
+function battery(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-60" y="-110" width="120" height="220" rx="18" fill="#43a047" stroke="#1b1b1b" stroke-width="8"/><rect x="-26" y="-134" width="52" height="26" rx="6" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="7"/><rect x="-60" y="30" width="120" height="80" rx="10" fill="#212121"/><text y="-10" text-anchor="middle" font-family="M" font-weight="900" font-size="70" fill="#fff">+</text></g>`;}
+function laptop(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-150" y="-110" width="300" height="190" rx="14" fill="#455a64" stroke="#1b1b1b" stroke-width="8"/><rect x="-130" y="-92" width="260" height="154" rx="6" fill="#80deea"/><path d="M-190 80 h380 l-20 34 h-340z" fill="#90a4ae" stroke="#1b1b1b" stroke-width="8"/></g>`;}
+function truck(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-120" y="-70" width="160" height="100" rx="10" fill="#ffd21f" stroke="#1b1b1b" stroke-width="7"/><path d="M40 -40 h50 l30 35 v35 h-80z" fill="#e53935" stroke="#1b1b1b" stroke-width="7"/><rect x="58" y="-32" width="30" height="24" fill="#b3e5fc"/><circle cx="-80" cy="38" r="20" fill="#263238" stroke="#1b1b1b" stroke-width="5"/><circle cx="80" cy="38" r="20" fill="#263238" stroke="#1b1b1b" stroke-width="5"/></g>`;}
+function eHeap(x,y,s,t,p){let h='';const it=[[0,0,'l',0],[-180,40,'p',-30],[170,30,'b',25],[-90,-80,'p',20],[100,-90,'l',-12],[-230,-30,'b',-15],[230,-60,'p',35],[0,-170,'b',8],[-120,-190,'p',-40],[140,-200,'p',15]];
+ it.forEach((q,i)=>{if(p*it.length>i){const d=clamp((p*it.length-i)*1.5,0,1);const yy=q[1]-300*(1-easeOut(d));h+=q[2]=='l'?laptop(q[0],yy,0.8,q[3]):q[2]=='p'?phone(q[0],yy,0.6,q[3],i%2):battery(q[0],yy,0.55,q[3]);}});
+ return `<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`;}
+function homeRoom(){let s=`<rect width="1080" height="1920" fill="#f3dfc1"/><rect y="0" width="1080" height="150" fill="#e8cfa6"/>
+ <rect x="320" y="230" width="440" height="380" rx="20" fill="#fff"/><rect x="340" y="250" width="400" height="340" fill="#9fd6f0"/><rect x="533" y="250" width="14" height="340" fill="#fff"/><rect x="340" y="413" width="400" height="14" fill="#fff"/>
+ <path d="M340 520 Q450 460 540 520 T740 500 V590 H340Z" fill="#7cc48f"/>
+ <rect x="40" y="300" width="220" height="300" rx="10" fill="#fff8ea" stroke="#c9a27a" stroke-width="10"/><path d="M70 560 l60 -120 l40 60 l30 -40 l40 100z" fill="#a5d6a7"/>
+ <rect y="1150" width="1080" height="770" fill="#b98d64"/>
+ <rect x="40" y="900" width="320" height="260" rx="16" fill="#8d6e63" stroke="#5d4037" stroke-width="8"/><rect x="60" y="920" width="280" height="100" rx="10" fill="#a1887f"/><rect x="60" y="1040" width="280" height="100" rx="10" fill="#a1887f"/><rect x="170" y="960" width="60" height="16" rx="8" fill="#5d4037"/><rect x="170" y="1080" width="60" height="16" rx="8" fill="#5d4037"/>`;
+ return s;}
+function eBin(x,y,s,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})"><rect x="-150" y="-200" width="300" height="400" rx="24" fill="#1e88e5" stroke="#1b1b1b" stroke-width="10"/><rect x="-100" y="-160" width="200" height="30" rx="15" fill="#0d47a1"/>${phone(0,10,0.45,0)}${bolt(70,-30,0.25)}<text y="170" text-anchor="middle" font-family="M" font-weight="900" font-size="48" fill="#fff">E-ҚОҚЫС</text></g>`;}
+RENDERERS.ewaste=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: { bg=homeRoom();ch=hostAt(t);const o=clamp((lt-1.8)*2,0,1);
+   fx=`<rect x="60" y="${1040+90*o}" width="280" height="100" rx="10" fill="#a1887f" stroke="#5d4037" stroke-width="6"/>`+(o>0.3?phone(200,1050+90*o,0.4,-70,1)+battery(290,1070+90*o,0.3,80):'')+phone(880,1560,0.75,Math.sin(t*3)*10,1);
+   tx=cap('ЕСКІ ТЕЛЕФОНЫҢ',130,86,lt)+cap('<span class="y">ҚАЙДА?</span>',250,120,lt-0.3);break;}
+  case 1: bg=homeRoom();ch=hostAt(t);fx=phone(880,1560,0.75,Math.sin(t*3)*10,1);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=worldBg(t);fx=globe(540,700,260,t,lt)+eHeap(540,1420,1,t,(lt-0.8)/3.5);const v=Math.round(62*easeOut((lt-4.7)/1.2));
+   tx=cap('БҰҰ ЕСЕБІ · 2022',110,62,lt)+(lt>4.6?cap(`<span class="y">${v} МЛН</span> ТОННА`,200,100,lt-4.6):'')+cap('ЭЛЕКТРОНДЫҚ ҚОҚЫС!',330,70,lt-6.2);break;}
+  case 3: { bg=worldBg(t);fx=globe(540,1000,330,t,lt);
+   const n=Math.floor(clamp((lt-2.7)*10,0,22));for(let i=0;i<n;i++){const a=i/22*Math.PI*2+t*0.5;fx+=truck(540+Math.cos(a)*420,1000+Math.sin(a)*150,0.42,0);}
+   tx=cap('ЖҮК КӨЛІГІНЕ ТИЕСЕК...',140,70,lt)+(lt>2.7?cap('<span class="y">1,5 МЛН</span> КӨЛІК',250,100,lt-2.7):'')+cap('ЭКВАТОРДЫ<br><span class="y">АЙНАЛАДЫ!</span>',1420,92,lt-4.7);break;}
+  case 4: { bg=landfill(t,0);fx=`<rect width="1080" height="1920" fill="#000" opacity=".25"/>`+pie(540,1000,300,0.223*easeOut((lt-1.2)/1.2),'#2e9e4f','#78909c');
+   tx=cap('ТЕК',130,90,lt)+cap(`<span class="y">${Math.round(22*easeOut((lt-1.2)/1.2))}%</span>`,230,170,lt-1.1)+cap('ДҰРЫС ӨҢДЕЛГЕН',1430,84,lt-2.9);break;}
+  case 5: { bg=street();ch=hostAt(t);const a=3.0,b=4.6;
+   tx=cap('ЯҒНИ...',130,90,lt)+(lt>a?card('<div>ҚОҚЫСҚА<br><span style="color:#ffd21f">ТАСТАМА!</span></div>',60,280,450,220,'#e53935',56,lt-a):'')
+    +(lt>b?card('<div>ҚАБЫЛДАУ<br><span style="color:#ffd21f">ПУНКТІНЕ АПАР</span></div>',570,280,450,220,'#2e9e4f',48,lt-b):'');
+   fx=eBin(880,1500,0.75,lt-b);break;}
+  default: bg=homeRoom();ch=hostAt(t);fx='';
+   tx=cap('<span class="y">62 МЛН ТОННА</span><br>ЖЫЛЫНА?',140,90,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
