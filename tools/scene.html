@@ -1012,6 +1012,44 @@ RENDERERS.soap=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('САБЫН МЕН СУ —<br><span class="y">ЕҢ АРЗАН ДӘРІ!</span>',140,84,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== UNEP Food Waste Index 2024: 1.05 bn t wasted in 2022 (~1/5), 1 bn meals/day, 783 mn hungry, 60% households ===== */
+function loaf(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><ellipse cx="0" cy="0" rx="110" ry="60" fill="#d9944a" stroke="#1b1b1b" stroke-width="7"/><path d="M-60 -30 q15 25 0 50 M-15 -38 q15 30 0 66 M30 -36 q15 28 0 62 M72 -26 q12 20 0 42" stroke="#a5622a" stroke-width="7" fill="none"/></g>`;}
+function apple(x,y,s,rot,c){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><path d="M0 -40 q-70 -40 -80 30 q0 70 80 70 q80 0 80 -70 q-10 -70 -80 -30z" fill="${c||'#e53935'}" stroke="#1b1b1b" stroke-width="7"/><path d="M0 -40 q5 -25 15 -35" stroke="#5d4037" stroke-width="7" fill="none"/><ellipse cx="25" cy="-62" rx="18" ry="9" fill="#43a047" transform="rotate(-25 25 -62)"/></g>`;}
+function plate(x,y,s,food){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="120" ry="44" fill="#fff" stroke="#1b1b1b" stroke-width="7"/><ellipse cx="0" cy="-4" rx="80" ry="26" fill="#eceff1"/>${food?`<ellipse cx="-20" cy="-20" rx="44" ry="24" fill="#ffcc80" stroke="#1b1b1b" stroke-width="5"/><circle cx="30" cy="-22" r="18" fill="#66bb6a" stroke="#1b1b1b" stroke-width="5"/><circle cx="5" cy="-32" r="12" fill="#ef5350" stroke="#1b1b1b" stroke-width="5"/>`:''}</g>`;}
+function fridge(x,y,s,open){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-130" y="-420" width="260" height="560" rx="26" fill="#eceff1" stroke="#1b1b1b" stroke-width="8"/><line x1="-130" y1="-200" x2="130" y2="-200" stroke="#1b1b1b" stroke-width="7"/><rect x="90" y="-360" width="16" height="110" rx="8" fill="#90a4ae"/><rect x="90" y="-150" width="16" height="140" rx="8" fill="#90a4ae"/>${open?`<rect x="-110" y="-180" width="220" height="300" rx="10" fill="#e3f2fd"/>${apple(-50,-100,0.45)}${loaf(40,40,0.5)}<line x1="-110" y1="-40" x2="110" y2="-40" stroke="#90caf9" stroke-width="6"/>`:''}</g>`;}
+function foodBin(x,y,s,t){return `<g transform="translate(${x} ${y}) scale(${s})">${loaf(-40,-170,0.7,-20)}${apple(60,-180,0.6,15,'#8bc34a')}${plate(10,-210,0.6,1)}${trashBin(0,0,1)}</g>`;}
+RENDERERS.food=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const D=(k<SEG.length-1?SEG[k+1][0]:(window.SEG_DUR||SEG[k][0]+5))-SEG[k][0];
+ switch(k){
+  case 0: bg=kitchen();ch=hostAt(t);fx=foodBin(880,1600,0.8,t);
+   tx=cap('ҚАНША ТАМАҚ<br><span class="y">ҚОҚЫСҚА КЕТЕДІ?</span>',140,92,lt);break;
+  case 1: bg=kitchen();ch=hostAt(t);fx=foodBin(880,1600,0.8,t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const h=D*0.42;
+   if(lt<h){bg=worldBg(t);fx=globe(540,1050,330,t,lt,0);tx=cap('<span class="y">БҰҰ</span> ЕСЕБІ',150,120,lt)+cap('2022 ЖЫЛ · БҮКІЛ ӘЛЕМ',320,70,lt-0.4);}
+   else{const l2=lt-h;bg=landfill(t,0);
+    for(let i=0;i<20;i++){const st=i*0.12;if(l2>st){const f=clamp((l2-st)/0.8,0,1);const x=80+((i*191)%920),y1=1150+((i*71)%330),r=(i*61)%180+f*200;const yy=-200+(y1+200)*easeOut(f);fx+=[loaf(x,yy,0.55,r),apple(x,yy,0.6,r,i%2?'#e53935':'#8bc34a'),plate(x,yy,0.55,1)][i%3];}}
+    if(l2<D*0.3){const v=(1.05*easeOut(l2/1.4)).toFixed(2).replace('.',',');tx=cap(`<span class="y">${v} МИЛЛИАРД</span>`,150,104,l2)+cap('ТОННА ТАМАҚ ТАСТАЛДЫ!',300,72,l2-0.3);}
+    else{const l3=l2-D*0.3;fx+=`<rect width="1080" height="1920" fill="#000" opacity=".35"/>`+pie(540,1000,280,0.2*easeOut(l3/1.0),'#e53935','#90a4ae');
+     tx=cap('БАРЛЫҚ ТАМАҚТЫҢ',140,80,l3)+cap('<span class="y">БЕСТЕН БІРІ!</span>',250,120,l3-0.3);}}
+   break;}
+  case 3: { const h=D*0.45;
+   if(lt<h){bg=kitchen();for(let i=0;i<12;i++){const x=150+(i%4)*260,y=950+Math.floor(i/4)*260;const f=clamp((lt-0.3-i*0.08)*3,0,1);fx+=`<g opacity="${f}">${plate(x,y+Math.sin(t*3+i)*6,0.9*easeBack(f),1)}</g>`;}
+    fx+=`<rect width="1080" height="1920" fill="#000" opacity=".15"/>`;tx=cap('КҮН САЙЫН',140,90,lt)+cap('<span class="y">1 МИЛЛИАРД</span><br>ПОРЦИЯ!',250,110,lt-0.3);}
+   else{const l2=lt-h;bg=dryVillage(t,1);for(let i=0;i<15;i++){const x=140+(i%5)*200,y=1000+Math.floor(i/5)*270;fx+=personIcon(x,y,'#8d6e63');fx+=plate(x,y+90,0.45,0);}
+    tx=cap('АЛ <span style="color:#ff8a80">783 МИЛЛИОН</span>',140,88,l2)+cap('АДАМ АШ ЖҮР!',270,96,l2-0.4);}
+   break;}
+  case 4: { bg=kitchen();fx=`<rect width="1080" height="1920" fill="#000" opacity=".3"/>`+pie(540,1050,300,0.6*easeOut((lt-0.3)/1.2),'#f08a1c','#90a4ae');
+   for(let i=0;i<3;i++)fx+=loaf(200+i*340,1520+Math.sin(t*3+i)*10,0.8,i*20-20);
+   tx=cap('ЕҢ КӨБІ —',140,90,lt)+cap(`<span class="y">${Math.round(60*easeOut((lt-0.3)/1.2))}%</span>`,250,170,lt-0.2)+cap('БІЗДІҢ ҮЙЛЕРДЕН!',1300,84,lt-0.9);break;}
+  case 5: { bg=kitchen();ch=hostAt(t);const a=D*0.12,b=D*0.42,c=D*0.7;
+   tx=cap('ЯҒНИ...',120,90,lt)+(lt>a?card('<div>КЕРЕГІНШЕ<br><span style="color:#ffd21f">ҒАНА АЛ</span></div>',60,280,450,220,'#2e9e4f',56,lt-a):'')
+    +(lt>b?card('<div>АРТЫЛҒАНЫН<br><span style="color:#ffd21f">САҚТА</span></div>',570,280,450,220,'#1e88e5',56,lt-b):'')
+    +(lt>c?card('<div>НАНДЫ ҚОҚЫСҚА<br><span style="color:#ffd21f">ТАСТАМА!</span></div>',160,540,760,200,'#e53935',56,lt-c):'');
+   if(lt>b)fx+=fridge(900,1600,0.7,1);if(lt>c)fx+=loaf(180,1560,0.9,Math.sin(t*3)*6);break;}
+  default: bg=kitchen();ch=hostAt(t);fx=foodBin(880,1600,0.8,t);
+   tx=cap('<span class="y">БЕСТЕН БІРІ</span><br>ҚОҚЫСҚА...',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
