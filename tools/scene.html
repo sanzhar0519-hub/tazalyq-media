@@ -1050,6 +1050,57 @@ RENDERERS.food=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">БЕСТЕН БІРІ</span><br>ҚОҚЫСҚА...',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== Aluminum cans: infinitely recyclable, back on shelf <60 days, 75% still in use, 95% energy saved ===== */
+function can(x,y,s,rot,col,crush){col=col||'#e53935';const c=clamp(crush||0,0,1);const h=1-0.55*c;
+ return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s} ${s*h})"><rect x="-70" y="-120" width="140" height="240" rx="18" fill="${col}" stroke="#1b1b1b" stroke-width="8"/>
+ <rect x="-70" y="-120" width="140" height="26" rx="10" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="7"/><rect x="-70" y="94" width="140" height="26" rx="10" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="7"/>
+ <path d="M-40 -80 v150" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".45"/><path d="M-70 10 q70 ${-30-40*c} 140 0" stroke="#fff" stroke-width="10" fill="none" opacity=".8"/>
+ <ellipse cx="10" cy="-126" rx="22" ry="7" fill="#90a4ae" stroke="#1b1b1b" stroke-width="5"/></g>`;}
+function store(){let s=`<rect width="1080" height="1920" fill="#fff8e1"/><rect y="0" width="1080" height="140" fill="#2e9e4f"/><text x="540" y="100" text-anchor="middle" font-family="M" font-weight="900" font-size="72" fill="#fff">ДҮКЕН</text>`;
+ const C=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1'];
+ for(let r=0;r<4;r++){const y=420+r*330;s+=`<rect x="40" y="${y+130}" width="1000" height="26" fill="#8d6e63" stroke="#4e342e" stroke-width="6"/>`;
+  for(let i=0;i<9;i++)s+=can(110+i*108,y+60,0.5,0,C[(i+r)%6]);}
+ return s+`<rect y="1700" width="1080" height="220" fill="#d7ccc8"/>`;}
+function plant(t){let s=`<rect width="1080" height="1920" fill="#cfd8dc"/><rect y="1350" width="1080" height="570" fill="#78909c"/>`;
+ for(let i=0;i<3;i++)s+=`<rect x="${120+i*320}" y="${300}" width="120" height="700" fill="#90a4ae" stroke="#455a64" stroke-width="8"/><circle cx="${180+i*320}" cy="${260-((t*50+i*60)%200)}" r="${50+i*8}" fill="#eceff1" opacity=".7"/>`;
+ s+=`<rect x="0" y="1150" width="1080" height="80" fill="#37474f"/>`;for(let i=0;i<14;i++){const x=((i*90+t*160)%1260)-90;s+=`<circle cx="${x}" cy="1190" r="22" fill="#546e7a" stroke="#263238" stroke-width="5"/>`;}
+ return s;}
+function furnace(x,y,s,t){let fire='';for(let i=0;i<5;i++){const h=90+Math.sin(t*12+i*1.7)*25;fire+=`<path d="M${-150+i*75} 60 q-30 -${h*0.6} 0 -${h} q30 ${h*0.4} 0 ${h}z" fill="${i%2?'#ffb300':'#ff7043'}"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-220" y="-220" width="440" height="360" rx="30" fill="#5d4037" stroke="#1b1b1b" stroke-width="10"/><rect x="-170" y="-150" width="340" height="230" rx="20" fill="#3e2723"/>${fire}<ellipse cx="0" cy="40" rx="150" ry="30" fill="#ffe082" opacity=".8"/></g>`;}
+function calendar(x,y,s,day,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})"><rect x="-170" y="-170" width="340" height="340" rx="30" fill="#fff" stroke="#1b1b1b" stroke-width="10"/><rect x="-170" y="-170" width="340" height="90" rx="30" fill="#e53935" stroke="#1b1b1b" stroke-width="10"/><text y="-108" text-anchor="middle" font-family="M" font-weight="900" font-size="46" fill="#fff">КҮН</text><text y="110" text-anchor="middle" font-family="M" font-weight="900" font-size="170" fill="#1b1b1b">${day}</text></g>`;}
+function bolt(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M30 -160 L-70 20 H0 L-30 160 L80 -30 H10z" fill="${c||'#ffd21f'}" stroke="#1b1b1b" stroke-width="9" stroke-linejoin="round"/></g>`;}
+function loopArrows(x,y,r,t){let a='';for(let i=0;i<3;i++){const ang=t*90+i*120;a+=`<g transform="rotate(${ang})"><path d="M0 ${-r} A${r} ${r} 0 0 1 ${r*0.85} ${-r*0.5}" stroke="#2e9e4f" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M${r*0.85} ${-r*0.5} l-40 -6 l30 -36z" fill="#2e9e4f" transform="rotate(20 ${r*0.85} ${-r*0.5})"/></g>`;}return `<g transform="translate(${x} ${y})">${a}</g>`;}
+RENDERERS.cans=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const D=(k<SEG.length-1?SEG[k+1][0]:(window.SEG_DUR||SEG[k][0]+5))-SEG[k][0];
+ switch(k){
+  case 0: { bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   const f=clamp((lt-0.5)/1.1,0,1);if(f<1)fx+=can(160+720*f,1250-Math.sin(f*Math.PI)*450+180*f,0.8,f*540,'#e53935');
+   if(lt>3.7)fx+=stamp(540,640,'ТОҚТА!',lt-3.7);
+   tx=cap('БАНКАНЫ<br><span class="y">ҚОҚЫСҚА АТАСЫҢ БА?</span>',130,78,lt);break;}
+  case 1: bg=street();ch=hostAt(t);fx=can(880,1560,0.9,Math.sin(t*3)*8,'#e53935');tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const h=3.6;
+   if(lt<h){bg=plant(t);fx=loopArrows(540,1000,300,t*0.6)+can(540,1000,1.1,Math.sin(t*2)*8,'#90a4ae');
+    tx=cap('АЛЮМИНИЙ БАНКА',150,84,lt)+cap('<span class="y">ШЕКСІЗ</span><br>ҚАЙТА ӨҢДЕЛЕДІ!',280,96,lt-0.4);}
+   else{const l2=lt-h;
+    if(l2<3.7){bg=plant(t);fx=furnace(540,1350,1,t);for(let i=0;i<5;i++){const ph=(l2*0.9+i/5)%1;fx+=can(300+i*120,700+ph*600,0.5,ph*300,'#90a4ae',ph);}
+     tx=cap('АҚШ ЗЕРТТЕУІ',150,90,l2)+cap('БАНКА → ЕРІТІЛЕДІ → <span class="y">ЖАҢА БАНКА</span>',300,64,l2-0.3);}
+    else{const l3=l2-3.7;bg=store();fx=calendar(540,1100,1.2,Math.round(60*easeOut(l3/1.2)),l3);
+     tx=cap('<span class="y">60 КҮНГЕ</span> ЖЕТПЕЙ',170,78,l3)+cap('ҚАЙТА СӨРЕДЕ!',1560,84,l3-0.3);}}
+   break;}
+  case 3: { bg=worldBg(t);fx=pie(540,1050,300,0.75*easeOut((lt-2.9)/1.2),'#2e9e4f','#455a64');
+   for(let i=0;i<6;i++){const a=i/6*Math.PI*2+t*0.6;fx+=can(540+Math.cos(a)*420,1050+Math.sin(a)*420,0.45,t*40+i*60,['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1'][i]);}
+   tx=cap('БАРЛЫҚ АЛЮМИНИЙДІҢ',150,62,lt)+cap(`<span class="y">${Math.round(75*easeOut((lt-2.9)/1.2))}%</span>`,240,170,lt-2.8)+cap('ӘЛІ ҚОЛДАНЫСТА!',1500,84,lt-4.6);break;}
+  case 4: { bg=plant(t);fx=`<rect width="1080" height="1920" fill="#000" opacity=".3"/>`;
+   const v=Math.round(95*easeOut((lt-5.0)/1.3));fx+=bolt(540,1050,1.6*easeBack((lt-0.2)*3))+`<rect x="240" y="1320" width="600" height="70" rx="35" fill="#455a64" stroke="#fff" stroke-width="6"/><rect x="246" y="1326" width="${588*v/95}" height="58" rx="29" fill="#ffd21f"/>`;
+   tx=cap('ЯҒНИ...',120,90,lt)+cap('ҚАЙТА ӨҢДЕСЕҢ...',250,80,lt-0.5)+(lt>4.6?cap(`ЭНЕРГИЯНЫҢ <span class="y">${v}%</span>`,380,90,lt-4.6):'')+cap('ҮНЕМДЕЛЕДІ!',1450,90,lt-6.4);break;}
+  case 5: { bg=street();ch=hostAt(t);const a=1.2,b=2.3;
+   tx=cap('НЕ ІСТЕЙМІЗ?',130,90,lt)+(lt>a?card('<div>БАНКАНЫ<br><span style="color:#ffd21f">БӨЛЕК ЖИНА</span></div>',60,280,450,220,'#2e9e4f',56,lt-a):'')
+    +(lt>b?card('<div>ҚАЙТА ӨҢДЕУГЕ<br><span style="color:#ffd21f">ТАПСЫР!</span></div>',570,280,450,220,'#1e88e5',52,lt-b):'');
+   fx=recycleSign(900,1450,0.55,t,lt-b);break;}
+  default: bg=street();ch=hostAt(t);fx=can(880,1560,0.9,Math.sin(t*3)*8,'#e53935');
+   tx=cap('<span class="y">60 КҮНДЕ</span><br>ЖАҢА БАНКА?',140,96,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
