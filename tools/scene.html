@@ -1228,6 +1228,65 @@ RENDERERS.toothbrush=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">3–4 АЙДА</span><br>БІР РЕТ?',140,100,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== Columbia Univ., PNAS 2024: bottled water ~240,000 plastic particles per liter (110k-370k), ~90% nanoplastics, 10-100x previous estimates ===== */
+function waterStore(){let s=`<rect width="1080" height="1920" fill="#e3f2fd"/><rect y="0" width="1080" height="140" fill="#1e88e5"/><text x="540" y="100" text-anchor="middle" font-family="M" font-weight="900" font-size="72" fill="#fff">ДҮКЕН</text>`;
+ for(let r=0;r<4;r++){const y=420+r*330;s+=`<rect x="40" y="${y+130}" width="1000" height="26" fill="#8d6e63" stroke="#4e342e" stroke-width="6"/>`;
+  for(let i=0;i<8;i++)s+=bottle(100+i*126,y+105,0.5,0);}
+ return s+`<rect y="1700" width="1080" height="220" fill="#cfd8dc"/>`;}
+function particles(cx,cy,R,n,t,p,big){let s='';const C=['#e53935','#ffd21f','#d500f9','#76ff03','#ff9100','#00e5ff'];
+ for(let i=0;i<n;i++){if(p!==undefined&&p*n<i)break;const a=i*2.39996+t*0.3*(i%2?1:-1),hh=Math.sin(i*12.9898)*43758.5453,r=R*0.92*Math.sqrt(hh-Math.floor(hh)),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r+Math.sin(t*3+i)*6;
+  const z=big?(i%5==0?16:6):(i%7==0?9:4);s+=i%3?`<circle cx="${x}" cy="${y}" r="${z}" fill="${C[i%6]}"/>`:`<rect x="${x}" y="${y}" width="${z*1.8}" height="${z*1.2}" fill="${C[i%6]}" transform="rotate(${i*40} ${x} ${y})"/>`;}
+ return s;}
+function lens(x,y,r,t,p,n){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${sc})"><defs><clipPath id="lc"><circle r="${r}"/></clipPath></defs>
+ <circle r="${r}" fill="#b3e5fc"/><g clip-path="url(#lc)">${particles(0,0,r,n,t,clamp(p,0,1)*1.0,1)}</g>
+ <circle r="${r}" fill="none" stroke="#1b1b1b" stroke-width="26"/><circle r="${r}" fill="none" stroke="#90a4ae" stroke-width="12"/>
+ <path d="M${r*0.72} ${r*0.72} l${r*0.55} ${r*0.55}" stroke="#1b1b1b" stroke-width="70" stroke-linecap="round"/><path d="M${r*0.72} ${r*0.72} l${r*0.55} ${r*0.55}" stroke="#6d4c41" stroke-width="50" stroke-linecap="round"/></g>`;}
+function bigBottle(x,y,s,t,n,p){return `<g transform="translate(${x} ${y}) scale(${s})">${bottle(0,0,1,0)}<g>${particles(0,-20,60,n,t,p,0)}</g><text y="28" text-anchor="middle" font-family="M" font-weight="900" font-size="36" fill="#1e88e5">1 Л</text></g>`;}
+function bloodVessel(t,p){let s=`<rect width="1080" height="1920" fill="#3b0a10"/><path d="M-50 700 q540 -120 1180 0 v520 q-640 120 -1180 0z" fill="#b71c1c" stroke="#ff8a80" stroke-width="14"/>`;
+ for(let i=0;i<9;i++){const x=((i*170+t*160)%1300)-110,y=820+((i*97)%260);s+=`<ellipse cx="${x}" cy="${y}" rx="50" ry="30" fill="#e53935" stroke="#7f0000" stroke-width="6"/><ellipse cx="${x}" cy="${y}" rx="22" ry="10" fill="#c62828"/>`;}
+ for(let i=0;i<30;i++){if(p*30<i)break;const x=((i*61+t*220)%1300)-110,y=760+((i*53)%380);s+=`<circle cx="${x}" cy="${y}" r="${5+(i%3)*2}" fill="${['#ffd21f','#76ff03','#00e5ff'][i%3]}"/>`;}
+ return s;}
+function tumbler(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-60" y="-210" width="120" height="50" rx="16" fill="#263238" stroke="#1b1b1b" stroke-width="8"/>
+ <path d="M-80 -160 h160 l-10 330 q0 24 -24 24 h-92 q-24 0 -24 -24z" fill="#26a69a" stroke="#1b1b1b" stroke-width="9"/><path d="M-45 -120 v240" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".5"/>
+ <path d="M-30 -40 q30 -40 60 0 q-30 40 -60 0z" fill="#ffd21f" stroke="#1b1b1b" stroke-width="5"/></g>`;}
+function filterJug(x,y,s,t){let d='';for(let i=0;i<4;i++){const ph=(t*1.5+i/4)%1;d+=`<ellipse cx="0" cy="${-60+ph*140}" rx="8" ry="14" fill="#4fc3f7" opacity="${1-ph}"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110 -170 h200 l30 -30 v40 l-20 10 l-10 330 h-200z" fill="#e1f5fe" fill-opacity=".9" stroke="#1b1b1b" stroke-width="9"/>
+ <rect x="-60" y="-160" width="110" height="120" rx="14" fill="#fff" stroke="#1b1b1b" stroke-width="7"/><path d="M-40 -130 h70 M-40 -100 h70" stroke="#90caf9" stroke-width="8"/>${d}
+ <rect x="-100" y="60" width="190" height="110" fill="#4fc3f7" opacity=".6"/><path d="M90 -120 q80 20 70 120 q-10 60 -60 70" stroke="#1b1b1b" stroke-width="22" fill="none"/></g>`;}
+function counter(x,y,v,size){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="${size}" fill="#ffd21f" stroke="#1b1b1b" stroke-width="16" paint-order="stroke">${Math.round(v).toLocaleString('ru-RU').replace(/ /g,' ')}</text>`;}
+RENDERERS.bottles=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=waterStore();ch=hostAt(t);fx=bottle(860,1530,1.0,-14+Math.sin(t*3)*6);
+   tx=cap('БІР БӨТЕЛКЕ СУДА',140,84,lt)+cap('<span class="y">ҚАНША ПЛАСТИК</span><br>БАР?',250,100,lt-0.4);break;
+  case 1: bg=waterStore();ch=hostAt(t);fx=bottle(860,1530,1.0,-14+Math.sin(t*3)*6);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { if(lt<2.2){bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});fx=bottle(860,1560,0.9,0);
+     tx=cap('<span class="y">КОЛУМБИЯ</span>',140,100,lt)+cap('УНИВЕРСИТЕТІ (АҚШ)',260,72,lt-0.3);}
+   else{const l2=lt-2.2;bg=darkLab();fx=bigBottle(540,1080,2.6,t,0,0)+(l2>1.6?laserBeam(t):'');
+    tx=cap('ДҮКЕН СУЫН',140,90,l2)+cap('<span class="y">ЛАЗЕРМЕН</span> ТЕКСЕРДІ',250,84,l2-1.6)+cap('PNAS, 2024',1500,60,l2-2.4);}
+   break;}
+  case 3: { bg=darkLab();
+   if(lt<5.5){const v=240000*easeOut(clamp((lt-1.2)/2.8,0,1));fx=bigBottle(540,1200,2.2,t,60,clamp((lt-1.2)/2.8,0,1));
+     tx=cap('1 ЛИТР СУДА',140,96,lt)+`<svg style="position:absolute;left:0;top:0" width="1080" height="1920">${lt>1.2?counter(540,430,v,170):''}</svg>`+(lt>3.4?cap('ПЛАСТИК <span class="y">БӨЛШЕГІ!</span>',1620,84,lt-3.4):'');}
+   else{const l2=lt-5.5;fx=lens(540,1000,330,t,l2,220);
+     tx=cap('БҰРЫНҒЫ ЕСЕПТЕН',140,84,l2)+cap('<span class="y">10–100 ЕСЕ</span> КӨП!',250,100,l2-1.2)+(l2>1.6?cap('БҰРЫН <span class="y">САНАЛМАҒАН</span>',1560,76,l2-1.6):'');}
+   break;}
+  case 4: { if(lt<3.9){bg=darkLab();fx=pie(540,1050,300,0.9*easeOut(clamp(lt/1.5,0,1)),'#d500f9','#ffd21f');
+     tx=cap('<span class="y">90%</span>',140,150,lt)+cap('КӨЗГЕ КӨРІНБЕЙТІН',1450,70,lt-1.0)+cap('<span class="y">НАНОПЛАСТИК</span>',1560,92,lt-1.6);}
+    else if(lt<7.6){const l2=lt-3.9;bg=bloodVessel(t,clamp(l2/1.5,0,1));
+     tx=cap('ІШЕК, ӨКПЕ АРҚЫЛЫ',140,80,l2)+cap('<span class="y">ҚАНҒА</span> ӨТУІ МҮМКІН',250,84,l2-1.4);}
+    else{const l2=lt-7.6;bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});fx=lens(860,1500,150,t,1,60);
+     tx=cap('ӘСЕРІН ҒАЛЫМДАР',140,84,l2)+cap('<span class="y">ӘЛІ ЗЕРТТЕУДЕ</span>',250,92,l2-0.5);}
+   break;}
+  case 5: { bg=kitchen(false);ch=hostAt(t);const a=1.1,b=3.9,c=5.5,d=7.5;
+   tx=cap('ЯҒНИ...',120,90,lt)+card('<div>БІР РЕТТІК<br><span style="color:#ffd21f">БӨТЕЛКЕНІ АЗАЙТ</span></div>',60,250,960,200,'#e53935',58,lt-a)
+    +(lt>b?card('<div>ӨЗ <span style="color:#ffd21f">БӨТЕЛКЕҢ</span></div>',60,490,450,170,'#2e9e4f',52,lt-b):'')
+    +(lt>c?card('<div><span style="color:#ffd21f">СҮЗГІДЕН</span> ӨТКІЗ</div>',570,490,450,170,'#1e88e5',50,lt-c):'')
+    +(lt>d?cap('ДЕНСАУЛЫҚҚА ДА, <span class="y">ТАБИҒАТҚА ДА!</span>',710,58,lt-d):'');
+   fx=lt<b?bottle(870,1540,1.0,-10,null,clamp(lt-a-0.3,0,1)):(lt<c?tumbler(870,1530,1.0*easeBack((lt-b)*3),Math.sin(t*3)*5):filterJug(870,1540,0.85*easeBack((lt-c)*3),t));break;}
+  default: bg=waterStore();ch=hostAt(t);fx=tumbler(860,1530,1.0,Math.sin(t*3)*5);
+   tx=cap('<span class="y">240 000</span><br>ЛИТРІНЕ?',140,110,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
