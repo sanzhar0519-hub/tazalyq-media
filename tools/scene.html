@@ -1178,6 +1178,56 @@ RENDERERS.waste=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">2 МЛРД ТОННА</span><br>ЖЫЛЫНА?',140,90,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== ADA: replace toothbrush every 3-4 months; worn bristles clean worse; closed moist container -> microbes; store upright, air-dry, don't share ===== */
+function toothbrush(x,y,s,rot,worn,col){col=col||'#1e88e5';let br='';
+ for(let i=0;i<9;i++){const bx=-150+i*22,sp=worn?((i-4)*7+Math.sin(i*2.3)*9):0,h=worn?70+((i*37)%25):80;
+  br+=`<path d="M${bx} -14 q${sp*0.4} ${-h*0.6} ${sp} ${-h}" stroke="#1b1b1b" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M${bx} -14 q${sp*0.4} ${-h*0.6} ${sp} ${-h}" stroke="${worn?'#d7ccc8':'#e3f2fd'}" stroke-width="11" stroke-linecap="round" fill="none"/>`;
+  if(!worn)br+=`<path d="M${bx} -40 v-40" stroke="#4fc3f7" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;}
+ return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})">${br}
+ <path d="M-170 -20 h220 q40 0 60 10 l260 0 q30 0 30 20 q0 20 -30 20 l-260 0 q-20 10 -60 10 h-220 q-14 0 -14 -14 v-32 q0 -14 14 -14z" fill="${col}" stroke="#1b1b1b" stroke-width="9"/>
+ <rect x="150" y="-6" width="160" height="12" rx="6" fill="#fff" opacity=".5"/></g>`;}
+function tooth(x,y,s,dirt,t){let d='';const sp=[[-60,-40],[30,-70],[70,10],[-30,40],[0,-10],[-80,60],[60,70]];
+ sp.forEach((q,i)=>{const o=clamp(dirt-i*0.02,0,1);if(o>0.02)d+=`<circle cx="${q[0]}" cy="${q[1]}" r="${22+(i%3)*8}" fill="#c9b037" opacity="${o*0.9}"/>`;});
+ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 -120 q0 -90 80 -90 q40 0 70 20 q30 -20 70 -20 q80 0 80 90 q0 90 -30 150 l-25 160 q-10 40 -35 0 l-30 -110 q-30 -20 -60 0 l-30 110 q-25 40 -35 0 l-25 -160 q-30 -60 -30 -150z" fill="#fff" stroke="#1b1b1b" stroke-width="12"/>${d}</g>`;}
+function brushCase(x,y,s,open){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-330" y="-80" width="660" height="160" rx="80" fill="#b3e5fc" opacity=".85" stroke="#1b1b1b" stroke-width="12"/>
+ <line x1="${open?-330:60}" y1="-80" x2="${open?-330:60}" y2="80" stroke="#1b1b1b" stroke-width="10"/>${toothbrush(-120,30,0.75,0,0,'#8e24aa')}
+ ${[[-250,-40],[-60,-50],[200,-30],[120,40],[260,30]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="10" ry="14" fill="#4fc3f7" stroke="#1b1b1b" stroke-width="3"/>`).join('')}</g>`;}
+function brushCup(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">${toothbrush(-40,-120,0.55,-78,0,'#43a047')}${toothbrush(40,-130,0.55,-100,0,'#e53935')}
+ <path d="M-110 -120 h220 l-20 240 h-180z" fill="#80deea" stroke="#1b1b1b" stroke-width="10"/><rect x="-90" y="-60" width="180" height="20" rx="10" fill="#fff" opacity=".5"/></g>`;}
+function monthPages(x,y,s,n,p){const sc=easeBack(p*3);let g='';const M=['1-АЙ','2-АЙ','3-АЙ','4-АЙ'];
+ for(let i=0;i<4;i++){const on=i<n;g+=`<g transform="translate(${(i-1.5)*230} ${on?0:20})" opacity="${on?1:0.35}"><rect x="-100" y="-120" width="200" height="240" rx="22" fill="#fff" stroke="#1b1b1b" stroke-width="9"/><rect x="-100" y="-120" width="200" height="70" rx="22" fill="${i>=2?'#e53935':'#1e88e5'}" stroke="#1b1b1b" stroke-width="9"/>
+ <text y="-70" text-anchor="middle" font-family="M" font-weight="900" font-size="40" fill="#fff">${M[i]}</text>${on?`<path d="M-50 30 l35 40 l70 -90" stroke="#2e9e4f" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:''}</g>`;}
+ return `<g transform="translate(${x} ${y}) scale(${s*sc})">${g}</g>`;}
+function phoneNote(x,y,s,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})">${phone(0,0,1.6,0,0)}
+ <rect x="-118" y="-150" width="236" height="120" rx="18" fill="#fff" stroke="#1b1b1b" stroke-width="6"/><text y="-98" text-anchor="middle" font-family="M" font-weight="900" font-size="30" fill="#1b1b1b">ЩЕТКАНЫ</text><text y="-58" text-anchor="middle" font-family="M" font-weight="900" font-size="30" fill="#e53935">АУЫСТЫР!</text></g>`;}
+RENDERERS.toothbrush=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: bg=bathroom();ch=hostAt(t);fx=toothbrush(840,1540,0.75,-20+Math.sin(t*3)*6,1,'#e53935');
+   tx=cap('ТІС ЩЕТКАҢДЫ',140,96,lt)+cap('<span class="y">ҚАШАН</span><br>АУЫСТЫРДЫҢ?',270,104,lt-0.4);break;
+  case 1: bg=bathroom();ch=hostAt(t);fx=toothbrush(840,1540,0.75,-20+Math.sin(t*3)*6,1,'#e53935');tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=bathroom();fx=`<rect width="1080" height="1920" fill="#000" opacity=".25"/>`;
+   if(lt<6.3){fx+=monthPages(540,1050,1,lt<4.1?0:Math.min(4,1+Math.floor((lt-4.1)*2)),lt-0.6);
+    tx=cap('АҚШ СТОМАТОЛОГТАР',140,68,lt)+cap('ҚАУЫМДАСТЫҒЫ (<span class="y">ADA</span>)',230,68,lt-0.3)+(lt>4.0?cap('ӘР <span class="y">3–4 АЙ</span> САЙЫН',1350,96,lt-4.0)+cap('АУЫСТЫР!',1480,96,lt-4.4):'');}
+   else{const l2=lt-6.3;fx+=toothbrush(420,900,1.0,0,0,'#43a047')+toothbrush(420,1350,1.0,0,1,'#e53935')+stamp(540,1580,'ЕРТЕРЕК!',l2-2.6);
+    tx=cap('ҚЫЛШЫҚ <span class="y">ТАРАП КЕТСЕ</span>',150,76,l2)+cap('✓ ЖАҢА',650,70,l2-0.3)+cap('✕ ТОЗҒАН',1100,70,l2-0.6);}
+   break;}
+  case 3: { if(lt<3.6){bg=bathroom();fx=`<rect width="1080" height="1920" fill="#000" opacity=".3"/>`+tooth(540,1100,1.5,1-0.35*clamp((lt-1)/2,0,1),t)+toothbrush(560+Math.sin(t*14)*60,760,0.8,180,1,'#e53935');
+     tx=cap('<span class="y">НЕГЕ?</span>',140,120,lt)+cap('ТОЗҒАН ҚЫЛШЫҚ',1450,76,lt-1.0)+cap('<span class="y">НАШАР ТАЗАЛАЙДЫ!</span>',1560,68,lt-1.6);}
+   else{const l2=lt-3.6;bg=darkLab();fx=brushCase(540,1050,1.3,0);
+    const n=Math.floor(clamp((l2-2.4)*4,0,12));for(let i=0;i<n;i++)fx+=bacterium(170+((i*263)%740),850+((i*131)%400),24+(i%3)*6,['#43a047','#8e24aa','#fb8c00','#e53935'][i%4],t,i);
+    tx=cap('ДЫМҚЫЛ ЩЕТКА +',150,80,l2)+cap('<span class="y">ЖАБЫҚ ҚАП</span>',260,100,l2-0.4)+(l2>2.6?cap('МИКРОБ <span class="y">КӨБЕЙЕДІ!</span>',1450,90,l2-2.6):'');}
+   break;}
+  case 4: bg=bathroom();fx=`<rect width="1080" height="1920" fill="#000" opacity=".3"/>`+toothbrush(470,1050,1.3,-8+Math.sin(t*2)*3,1,'#e53935')+stamp(540,1450,'КӨЗБОЯУ!',lt-3.2);
+   tx=cap('ЯҒНИ...',140,90,lt)+cap('ЕСКІ ЩЕТКА —',260,90,lt-0.8)+cap('<span class="y">ТАЗАЛЫҚ ЕМЕС!</span>',380,96,lt-2.1);break;
+  case 5: { bg=bathroom();ch=hostAt(t);const a=1.0,b=4.0,c=5.8;
+   tx=cap('<span class="y">КЕҢЕС</span>',120,90,lt)+card('<div>ТІК ҚОЙ,<br><span style="color:#ffd21f">АУАДА КЕПТІР</span></div>',60,250,450,220,'#2e9e4f',50,lt-a)
+    +(lt>b?card('<div>ЕШКІММЕН<br><span style="color:#ffd21f">ОРТАҚ ЕМЕС</span></div>',570,250,450,220,'#e53935',52,lt-b):'')
+    +(lt>c?card('<div>ЕСКЕ САЛҒЫШ: <span style="color:#ffd21f">3 АЙ</span></div>',100,510,880,160,'#1e88e5',58,lt-c):'');
+   fx=lt<c?brushCup(880,1520,0.9*easeBack((lt-a)*3)):phoneNote(880,1480,0.9,lt-c);break;}
+  default: bg=bathroom();ch=hostAt(t);fx=toothbrush(840,1540,0.75,-20+Math.sin(t*3)*6,0,'#43a047');
+   tx=cap('<span class="y">3–4 АЙДА</span><br>БІР РЕТ?',140,100,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
