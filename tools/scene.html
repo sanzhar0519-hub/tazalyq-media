@@ -1137,6 +1137,47 @@ RENDERERS.ewaste=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">62 МЛН ТОННА</span><br>ЖЫЛЫНА?',140,90,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== UNEP GWMO 2024: 2+ bn t municipal waste/yr -> 3.8 bn t by 2050, $640 bn/yr ===== */
+function toteBag(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><path d="M-70 -120 q0 -90 70 -90 q70 0 70 90" stroke="#1b1b1b" stroke-width="16" fill="none"/><path d="M-70 -120 q0 -90 70 -90 q70 0 70 90" stroke="#8d6e63" stroke-width="8" fill="none"/>
+ <path d="M-130 -120 h260 l-20 260 h-220z" fill="#c8e6c9" stroke="#1b1b1b" stroke-width="10"/><text y="40" text-anchor="middle" font-family="M" font-weight="900" font-size="90" fill="#2e7d32">♻</text></g>`;}
+function growBars(x,y,p1,p2){const H=640,b1=H*2.1/3.8*easeOut(p1),b2=H*easeOut(p2);
+ const lab=(tx,ty,txt,c,o)=>`<text x="${tx}" y="${ty}" text-anchor="middle" font-family="M" font-weight="900" font-size="80" fill="${c}" stroke="#1b1b1b" stroke-width="14" paint-order="stroke" opacity="${o}">${txt}</text>`;
+ return `<g transform="translate(${x} ${y})"><line x1="-40" y1="0" x2="760" y2="0" stroke="#1b1b1b" stroke-width="12"/>
+ <rect x="40" y="${-b1}" width="260" height="${b1}" rx="14" fill="#8d6e63" stroke="#1b1b1b" stroke-width="10"/>
+ <rect x="420" y="${-b2}" width="260" height="${b2}" rx="14" fill="#e53935" stroke="#1b1b1b" stroke-width="10"/>
+ ${lab(170,-b1-30,'2+ МЛРД','#fff',clamp(p1*3,0,1))}${lab(550,-b2-30,'3,8 МЛРД','#ffd21f',clamp(p2*3,0,1))}
+ ${lab(170,100,'БҮГІН','#fff',1)}${lab(550,100,'2050','#fff',1)}</g>`;}
+RENDERERS.waste=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const D=(k<SEG.length-1?SEG[k+1][0]:(window.SEG_DUR||SEG[k][0]+5))-SEG[k][0];
+ const rain=(l,n,y0,y1)=>{let s='';for(let i=0;i<n;i++){const st=i*0.12;if(l>st){const f=easeOut((l-st)/0.9);s+=trashItem({x:60+((i*197)%960),y:-150+(y0+((i*83)%(y1-y0))+150)*f,rot:(i*67)%180+f*200,kind:i%3}).replace(/translate\(([^)]*)\)/,'translate($1) scale(2.2)');}}return s;};
+ switch(k){
+  case 0: { bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   for(let i=0;i<3;i++){const f=clamp((lt-0.5-i*0.9)/1.0,0,1);if(f>0&&f<1)fx+=paperBall(150+700*f,1200-Math.sin(f*Math.PI)*420+260*f,1.1);}
+   tx=cap('БІР ЖЫЛДА',130,90,lt)+cap('<span class="y">ҚАНША ҚОҚЫС?</span>',250,110,lt-0.4);break;}
+  case 1: bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const h=4.2;
+   if(lt<h){bg=worldBg(t);fx=globe(540,1050,330,t,lt,0);tx=cap('<span class="y">БҰҰ</span> ЕСЕБІ',150,120,lt)+cap('ЮНЕП · 2024',290,70,lt-0.5);}
+   else{const l2=lt-h;bg=landfill(t,0);fx=rain(l2,24,1100,1480);
+    const v=(2*easeOut((l2-1.4)/1.0));
+    tx=cap('БІР ЖЫЛДА · ӘЛЕМДЕ',130,70,l2)+(l2>1.4?cap(`<span class="y">${v>=1.99?'2 МЛРД+':v.toFixed(1).replace('.',',')+' МЛРД'}</span>`,240,130,l2-1.4):'')+cap('ТОННА ТҰРМЫСТЫҚ<br>ҚОҚЫС!',410,72,l2-2.4);}
+   break;}
+  case 3: { bg=landfill(t,0);fx=`<rect width="1080" height="1920" fill="#000" opacity=".35"/>`+growBars(180,1400,lt/1.0,(lt-3.2)/1.6);
+   tx=cap('<span class="y">2050</span> ЖЫЛҒА ҚАРАЙ...',130,84,lt)+(lt>6.9?cap('ЕКІ ЕСЕГЕ<br><span class="y">ЖУЫҚ!</span>',1520,90,lt-6.9):'');break;}
+  case 4: { bg=landfill(t,1);fx=`<rect width="1080" height="1920" fill="#000" opacity=".2"/>`;
+   for(let i=0;i<14;i++){const st=2.8+i*0.12;if(lt>st){const f=easeOut((lt-st)/1.0);fx+=coin(80+((i*173)%920),-100+(1150+((i*61)%300))*f,48,t+i,1);}}
+   const v=Math.round(640*easeOut((lt-3.2)/1.4));
+   tx=cap('ЖИНАУ + ЖОЮ',130,90,lt)+(lt>3.1?cap(`<span class="y">$${v} МЛРД</span>`,260,130,lt-3.1):'')+cap('ЖЫЛ САЙЫН!',430,90,lt-4.8);break;}
+  case 5: { bg=street();ch=hostAt(t);const a=5.9,b=7.1,c=9.0;
+   if(lt<a-0.2){tx=cap('ЯҒНИ...',130,90,lt)+cap('ЕҢ ЖАҚСЫ ҚОҚЫС —',260,72,lt-0.9)+cap('<span class="y">БОЛМАҒАН<br>ҚОҚЫС!</span>',370,110,lt-2.6);fx=trashBin(900,1560,0.9);}
+   else{tx=card('<div>ӨЗ СӨМКЕҢДІ<br><span style="color:#ffd21f">АЛ</span></div>',60,200,450,220,'#2e9e4f',56,lt-a)
+    +(lt>b?card('<div>АРТЫҚ ЗАТ<br><span style="color:#ffd21f">АЛМА</span></div>',570,200,450,220,'#e53935',56,lt-b):'')
+    +(lt>c?card('<div>♻ ҚАЛДЫҚТЫ <span style="color:#ffd21f">СҰРЫПТА!</span></div>',100,460,880,180,'#1e88e5',56,lt-c):'');
+    fx=toteBag(880,1480,0.9*easeBack((lt-a)*3),Math.sin(t*3)*6);}
+   break;}
+  default: bg=street();ch=hostAt(t);fx=trashBin(900,1560,0.9);
+   tx=cap('<span class="y">2 МЛРД ТОННА</span><br>ЖЫЛЫНА?',140,90,lt)+qEnd(lt,0.6,0.9,1.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
