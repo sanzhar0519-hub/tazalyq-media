@@ -1450,6 +1450,55 @@ RENDERERS.towel=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">СҮЛГІҢДІ</span> ҚАНША<br>ЖИІ ЖУАСЫҢ?',140,92,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 25: kitchen vs bathroom germs (NSF International household germ study, 2011) ===== */
+function sinkBig(x,y,s,t,n){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-300" y="-40" width="600" height="60" rx="16" fill="#c9a27a" stroke="#1b1b1b" stroke-width="8"/>
+ <path d="M-240 -30 h480 l-40 200 q-200 40 -400 0z" fill="#b0bec5" stroke="#1b1b1b" stroke-width="9"/><path d="M-210 -20 h420 l-34 170 q-176 30 -352 0z" fill="#cfd8dc"/>
+ <ellipse cx="0" cy="140" rx="30" ry="10" fill="#607d8b"/>${faucet(60,-60,0.9,t,false)}${germsIn(0,80,360,110,n||0,t,1)}</g>`;}
+function board(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-200" y="-120" width="400" height="240" rx="40" fill="#d7a86e" stroke="#1b1b1b" stroke-width="9"/><circle cx="150" cy="-70" r="20" fill="#a97f58" stroke="#1b1b1b" stroke-width="6"/><path d="M-150 -40 h220 M-150 10 h260 M-150 60 h180" stroke="#b98d64" stroke-width="8" stroke-linecap="round"/></g>`;}
+function bathTap(x,y,s,t){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-260" y="60" width="520" height="70" rx="20" fill="#fff" stroke="#1b1b1b" stroke-width="9"/>
+ <rect x="-40" y="-120" width="80" height="190" rx="20" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="9"/><path d="M0 -100 h150 q30 0 30 30 v40" stroke="#1b1b1b" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M0 -100 h150 q30 0 30 30 v40" stroke="#cfd8dc" stroke-width="28" fill="none" stroke-linecap="round"/>
+ <g transform="rotate(${Math.sin(t*2)*8} 0 -130)"><rect x="-130" y="-160" width="260" height="56" rx="28" fill="#90a4ae" stroke="#1b1b1b" stroke-width="9"/></g></g>`;}
+function pctPie(cx,cy,r,frac,p,label,c){const f=frac*easeOut(p),sc=easeBack(p*3);
+ return `<g transform="translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})">${pie(cx,cy,r,Math.max(f,0.001),c||'#e53935','#fff')}
+ <text x="${cx}" y="${cy+r+110}" text-anchor="middle" font-family="M" font-weight="900" font-size="${r*0.62}" fill="#ffd21f" stroke="#1b1b1b" stroke-width="14" paint-order="stroke">${label||Math.round(f*100)+'%'}</text></g>`;}
+function houseIcon(x,y,s,p,t,i){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y+Math.sin(t*3+i)*5}) scale(${s*sc})"><path d="M-70 -10 L0 -80 L70 -10 V70 H-70Z" fill="#fff3e0" stroke="#1b1b1b" stroke-width="8" stroke-linejoin="round"/><path d="M-90 -5 L0 -95 L90 -5" stroke="#e53935" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-18" y="20" width="36" height="50" fill="#8d6e63"/></g>`;}
+function swab(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-8" y="-240" width="16" height="240" rx="8" fill="#fff" stroke="#1b1b1b" stroke-width="5"/><ellipse cx="0" cy="-250" rx="22" ry="34" fill="#fafafa" stroke="#1b1b1b" stroke-width="6"/></g>`;}
+function vsBars(x,y,p,t){const H=560,b1=H*0.75*easeOut(p),b2=H*0.09*easeOut(p-0.3);
+ return `<line x1="${x-330}" y1="${y}" x2="${x+330}" y2="${y}" stroke="#1b1b1b" stroke-width="10"/>
+ <rect x="${x-260}" y="${y-b1}" width="200" height="${b1}" rx="14" fill="#e53935" stroke="#1b1b1b" stroke-width="8"/>${b1>120?germsIn(x-160,y-b1/2,140,b1-80,6,t,1):''}
+ <rect x="${x+60}" y="${y-b2}" width="200" height="${Math.max(b2,0)}" rx="14" fill="#4fc3f7" stroke="#1b1b1b" stroke-width="8"/>
+ <text x="${x-160}" y="${y+90}" text-anchor="middle" font-family="M" font-weight="900" font-size="62" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke">АС ҮЙ</text>
+ <text x="${x+160}" y="${y+90}" text-anchor="middle" font-family="M" font-weight="900" font-size="62" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke">ВАННА</text>`;}
+function rag(x,y,s,t){return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${Math.sin(t*4)*10})"><path d="M-120 -60 q60 -30 120 0 q60 30 120 0 v120 q-60 30 -120 0 q-60 -30 -120 0z" fill="#ffb74d" stroke="#1b1b1b" stroke-width="8"/><path d="M-90 -20 h180 M-90 20 h180" stroke="#fff" stroke-width="8" opacity=".6"/></g>`;}
+function lab25(x,y,h,p){return `<svg style="position:absolute;left:0;top:0" width="1080" height="1920"><text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="60" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke" opacity="${clamp(p*4,0,1)}">${h}</text></svg>`;}
+RENDERERS.germhome=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const svg=x=>`<svg style="position:absolute;left:0;top:0" width="1080" height="1920">${x}</svg>`;
+ switch(k){
+  case 0: bg=bathroom();ch=hostAt(t);fx=toiletBig(880,1500,0.55,false)+(lt>1.2?`<text x="880" y="1180" text-anchor="middle" font-family="M" font-weight="900" font-size="${200*easeBack((lt-1.2)*3)}" fill="#ffd21f" stroke="#1b1b1b" stroke-width="14" paint-order="stroke">?</text>`:'');
+   tx=cap('ҮЙДЕГІ <span class="y">ЕҢ ЛАС</span> ЖЕР —',110,76,lt)+cap('<span class="y">ДӘРЕТХАНА</span> МА?',240,104,lt-0.8);break;
+  case 1: bg=kitchen(false);ch=hostAt(t);fx=sponge(760,1500,0.7,t)+germsIn(870,1560,220,120,4,t,1);
+   tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});const b=2.4;
+   fx=lt>b?[0,1,2,3,4].map(i=>houseIcon(140+i*200,1560,0.8,lt-b-i*0.12,t,i)).join(''):'';
+   tx=cap('<span class="y">NSF</span> ҰЙЫМЫ (АҚШ)',110,84,lt)+(lt>b?cap('<span class="y">22</span> ОТБАСЫ',250,84,lt-b):'')+(lt>b+2.2?cap('<span class="y">30</span> ЗАТ ТЕКСЕРІЛДІ',390,70,lt-b-2.2):'');break;}
+  case 3: { bg=kitchen(false);const b=7.3;
+   fx=sponge(380,1250,1.0,t)+germsIn(540,1360,360,240,lt<b?Math.floor(clamp(lt/1.2,0,1)*12):12,t,1)+svg(lt<b?counter(540,640,75*easeOut(clamp((lt-1.9)/1.4,0,1)),240).replace('</text>','%+</text>'):'');
+   tx=(lt<b?cap('ГУБКА МЕН <span class="y">ШҮБЕРЕК</span>',110,84,lt):cap('ІШЕК ТАЯҚШАСЫ,',230,70,lt-b)+cap('<span class="y">САЛЬМОНЕЛЛА</span> ТОБЫ!',330,76,lt-b-0.4)+svg(counter(540,640,75,200).replace('</text>','%+</text>')));break;}
+  case 4: { bg=kitchen(false);const b=2.9;
+   fx=sinkBig(540,1450,1.0,t,lt<b?6:4)+pctPie(300,700,150,0.45,lt-1.4,'45%','#e53935')+(lt>b?pctPie(780,700,150,0.32,lt-b,'32%','#fb8c00'):'');
+   tx=cap('АС ҮЙДЕ <span class="y">ТАҒЫ:</span>',110,84,lt)+lab25(300,1070,'РАКОВИНА',lt-1.4)+(lt>b?lab25(780,1070,'ҮСТЕЛ',lt-b):'');break;}
+  case 5: bg=bathroom();fx=bathTap(540,1450,1.1,t)+germsIn(540,1330,160,60,1,t,1)+pctPie(540,720,170,0.09,lt-3.0,'9%','#4fc3f7');
+   tx=cap('ВАННАДАҒЫ <span class="y">КРАН</span>',110,84,lt)+(lt>2.6?cap('<span class="y">НЕБӘРІ!</span>',1640,90,lt-2.6):'');break;
+  case 6: { bg=kitchen(false);fx=vsBars(540,1500,clamp((lt-1.2)/1.2,0,1),t)+(lt>4.2?stamp(540,700,'АС ҮЙ!',clamp((lt-4.2)*2,0,1)):'');
+   tx=cap('ЯҒНИ...',110,90,lt)+cap('ЕҢ КӨП <span class="y">МИКРОБ</span>',240,84,lt-1.3);break;}
+  case 7: { bg=kitchen(false);ch=hostAt(t,{y:900+Math.sin(t*2.2)*6});
+   const c=(h,y,col,d)=>lt>d?card(h,60,y,960,150,col,46,lt-d):'';
+   tx=c('<div>ГУБКАНЫ <span style="color:#ffd21f">ЖИІ АУЫСТЫР</span></div>',120,'#e53935',0)+c('<div>РАКОВИНА, ҮСТЕЛ: <span style="color:#ffd21f">КҮНДЕ СҮРТ</span></div>',300,'#1e88e5',2.2)+c('<div>ЕТКЕ — <span style="color:#ffd21f">БӨЛЕК ТАҚТАЙ</span></div>',480,'#2e9e4f',4.7);
+   fx=lt>4.7?board(880,1600,0.6*easeBack((lt-4.7)*3),-10):(lt>2.2?rag(880,1560,0.9*easeBack((lt-2.2)*3),t):sponge(760,1520,0.6*easeBack(lt*3),t));break;}
+  default: bg=kitchen(false);ch=hostAt(t);fx=sponge(780,1030,0.5,t)+germsIn(860,1080,160,90,3,t,1);
+   tx=cap('АС ҮЙ МЕ,<br><span class="y">ДӘРЕТХАНА</span> МА?',140,92,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
