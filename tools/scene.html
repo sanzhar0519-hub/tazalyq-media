@@ -1499,6 +1499,66 @@ RENDERERS.germhome=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('АС ҮЙ МЕ,<br><span class="y">ДӘРЕТХАНА</span> МА?',140,92,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 26: five-second rule (Miranda & Schaffner, Rutgers, Appl Environ Microbiol 2016) ===== */
+function melon(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><path d="M-170 -60 Q0 200 170 -60Z" fill="#43a047" stroke="#1b1b1b" stroke-width="9" stroke-linejoin="round"/><path d="M-148 -56 Q0 165 148 -56Z" fill="#c5e1a5"/><path d="M-135 -55 Q0 145 135 -55Z" fill="#ef5350"/>
+ ${[[-70,-20],[-25,10],[25,10],[70,-20],[0,-30],[-40,-40],[40,-40],[0,45]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="7" ry="11" fill="#1b1b1b"/>`).join('')}<path d="M-170 -60 H170" stroke="#1b1b1b" stroke-width="9" stroke-linecap="round"/></g>`;}
+function bread(x,y,s,butter,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><path d="M-120 110 V-30 Q-160 -60 -130 -100 Q-60 -150 0 -130 Q60 -150 130 -100 Q160 -60 120 -30 V110Z" fill="#c68642" stroke="#1b1b1b" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M-98 92 V-36 Q-130 -60 -110 -84 Q-55 -122 0 -108 Q55 -122 110 -84 Q130 -60 98 -36 V92Z" fill="#fff1d0"/>${butter?`<path d="M-80 -60 q40 -20 80 0 q40 20 80 -5 v70 q-40 20 -80 0 q-40 -20 -80 5z" fill="#ffe066" stroke="#e0b000" stroke-width="5"/>`:''}</g>`;}
+function gummy(x,y,s,c,rot){c=c||'#ff7043';return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})" fill="${c}" stroke="#1b1b1b" stroke-width="8" opacity=".95"><circle cx="-48" cy="-108" r="26"/><circle cx="48" cy="-108" r="26"/><circle cx="0" cy="-70" r="62"/>
+ <circle cx="-62" cy="10" r="30"/><circle cx="62" cy="10" r="30"/><circle cx="-46" cy="98" r="32"/><circle cx="46" cy="98" r="32"/><ellipse cx="0" cy="40" rx="66" ry="78"/>
+ <circle cx="-20" cy="-78" r="8" fill="#1b1b1b" stroke="none"/><circle cx="20" cy="-78" r="8" fill="#1b1b1b" stroke="none"/><ellipse cx="-30" cy="20" rx="12" ry="26" fill="#fff" stroke="none" opacity=".45"/></g>`;}
+function swatch(x,y,w,kind,p){const sc=easeBack(p*3);const h=w;let pat='',fill='';
+ if(kind=='steel'){fill='#b0bec5';for(let i=0;i<6;i++)pat+=`<path d="M${-w/2+10} ${-h/2+20+i*w/6} h${w-20}" stroke="#eceff1" stroke-width="6" opacity=".7"/>`;pat+=`<path d="M${-w/2} ${h/2-20} L${w/2-20} ${-h/2}" stroke="#fff" stroke-width="18" opacity=".5"/>`;}
+ if(kind=='tile'){fill='#e3f2fd';for(let i=1;i<3;i++)pat+=`<path d="M${-w/2+i*w/3} ${-h/2} v${h} M${-w/2} ${-h/2+i*h/3} h${w}" stroke="#90a4ae" stroke-width="7"/>`;}
+ if(kind=='wood'){fill='#c08552';for(let i=0;i<5;i++)pat+=`<path d="M${-w/2} ${-h/2+18+i*w/5} q${w/4} -14 ${w/2} 0 t${w/2} 0" stroke="#8d5a2b" stroke-width="6" fill="none"/>`;}
+ if(kind=='carpet'){fill='#c62828';for(let i=0;i<7;i++)for(let j=0;j<7;j++)pat+=`<circle cx="${-w/2+12+i*(w-24)/6}" cy="${-h/2+12+j*(h-24)/6}" r="5" fill="#ef9a9a"/>`;}
+ return `<g transform="translate(${x} ${y}) scale(${sc})"><clipPath id="sw${kind}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26"/></clipPath><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26" fill="${fill}"/><g clip-path="url(#sw${kind})">${pat}</g><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="26" fill="none" stroke="#1b1b1b" stroke-width="9"/></g>`;}
+function tFloor(dirt){let s=`<rect width="1080" height="1920" fill="#e9d7b8"/><rect width="1080" height="700" fill="#cfe3d6"/><rect y="690" width="1080" height="30" fill="#a97f58"/>`;
+ for(let r=0;r<9;r++){const y0=720+r*r*14+r*60,y1=720+(r+1)*(r+1)*14+(r+1)*60;for(let c=-6;c<=6;c++){const x0=540+c*(90+r*30),x1=540+c*(90+(r+1)*30),x2=540+(c+1)*(90+(r+1)*30),x3=540+(c+1)*(90+r*30);
+  s+=`<path d="M${x0} ${y0} L${x1} ${y1} L${x2} ${y1} L${x3} ${y0}Z" fill="${(r+c)%2?'#f5f5f5':'#d7dde0'}" stroke="#b0bec5" stroke-width="3"/>`;}}
+ return s;}
+function stopwatch(x,y,r,sec,p,label){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})"><rect x="${x-26}" y="${y-r-60}" width="52" height="46" rx="10" fill="#e53935" stroke="#1b1b1b" stroke-width="8"/>${clockFace(x,y,r,clamp(sec/5,0,0.999),label)}</g>`;}
+function hopGerms(x0,y0,x1,y1,n,t,p){let s='';for(let i=0;i<n;i++){const q=clamp(p*1.6-i*0.12,0,1),e=easeOut(q);const xs=x0+(i-n/2)*60,xe=x1+(i-n/2)*36;const yy=y0+(y1-y0)*e-Math.sin(Math.PI*q)*160;
+  s+=bacterium(xs+(xe-xs)*e,yy,20+(i%3)*5,['#7cb342','#8e24aa','#43a047'][i%3],t,i);}return s;}
+function vbar(x,y,v,p,c,label,t,germs){const H=560*v*easeOut(p);return `<rect x="${x-110}" y="${y-H}" width="220" height="${H}" rx="14" fill="${c}" stroke="#1b1b1b" stroke-width="8"/>${germs&&H>140?germsIn(x,y-H/2,120,H-90,germs,t,1):''}`;}
+const lbl26=(x,y,h,p,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="${sz||56}" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke" opacity="${clamp(p*4,0,1)}">${h}</text>`;
+RENDERERS.fivesec=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const svg=x=>`<svg style="position:absolute;left:0;top:0" width="1080" height="1920">${x}</svg>`;
+ switch(k){
+  case 0: { bg=kitchen(false);ch=hostAt(t);const fall=easeOut(clamp(lt/0.9,0,1));
+   fx=melon(900,1050+fall*560,0.6,fall*160)+(lt>1.6?stopwatch(200,1450,120,Math.min((lt-1.6)*2.2,5),lt-1.6,'5 СЕК?'):'');
+   tx=cap('ТАМАҚ <span class="y">ЖЕРГЕ</span> ТҮСТІ...',110,64,lt)+cap('<span class="y">5 СЕКУНДТА</span><br>КӨТЕРСЕҢ — ТАЗА?',220,84,lt-1.0);break;}
+  case 1: bg=kitchen(false);ch=hostAt(t);fx=melon(900,1610,0.6,160)+germsIn(900,1560,200,80,3,t,1);
+   tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});const b=2.6;
+   tx=cap('<span class="y">РАТГЕРС</span>',110,100,lt)+cap('УНИВЕРСИТЕТІ (АҚШ)',240,64,lt-0.4)+(lt>b?svg(counter(540,1640,2560*easeOut(clamp((lt-b)/1.6,0,1)),200))+cap('<span class="y">ТӘЖІРИБЕ!</span>',1700,80,lt-b-1.0):'');break;}
+  case 3: { bg=lab();const F=[[0.1,melon(150,690,0.48,0),'ҚАРБЫЗ'],[0.7,bread(400,690,0.62,false),'НАН'],[1.2,bread(660,690,0.62,true),'МАЙЛЫ НАН'],[2.0,gummy(920,690,0.75),'МАРМЕЛАД']];
+   const S=[[3.6,'steel','БОЛАТ'],[4.6,'tile','ПЛИТКА'],[5.3,'wood','АҒАШ'],[6.1,'carpet','КІЛЕМ']];
+   F.forEach(([d,g,n],i)=>{if(lt>d){const sc=easeBack((lt-d)*3),x=150+i*257;fx+=`<g transform="translate(${x} 690) scale(${sc}) translate(${-x} -690)">${g}</g>`+(i==2?lbl26(x,890,'МАЙЛЫ',lt-d,46)+lbl26(x,945,'НАН',lt-d,46):lbl26(x,900,n,lt-d,i==3?40:52));}});
+   S.forEach(([d,kd,n],i)=>{if(lt>d){const x=150+i*257;fx+=swatch(x,1280,220,kd,lt-d)+lbl26(x,1470,n,lt-d,52);}});
+   tx=cap('<span class="y">4</span> ТАҒАМ',120,90,lt)+(lt>3.5?cap('× <span class="y">4</span> БЕТ',1560,90,lt-3.5):'');break;}
+  case 4: { bg=tFloor();const b=1.7;
+   fx=melon(540,1250,1.05,180)+(lt>0.3?stopwatch(820,500,120,Math.min((lt-0.3)*0.55,0.9),lt-0.3,lt>b?'< 1 СЕК':'...'):'')+hopGerms(540,1580,540,1270,7,t,clamp((lt-b+0.4)/1.2,0,1));
+   tx=cap('НӘТИЖЕ?',120,96,lt)+(lt>b?cap('<span class="y">1 СЕКУНДҚА</span><br>ЖЕТПЕЙ-АҚ!',1500,92,lt-b):'');break;}
+  case 5: { const b=4.9;
+   if(lt<b){bg=lab();fx=melon(290,1050,0.75,0)+germsIn(290,1030,220,120,lt>0.6?9:0,t,clamp((lt-0.6)*2,0,1))+gummy(790,1050,0.95)+(lt>3.2?germsIn(790,1030,80,40,1,t,1):'')
+     +lbl26(290,1300,'ЕҢ КӨП',lt-0.3,64)+(lt>2.4?lbl26(790,1300,'ЕҢ АЗ',lt-2.4,64):'');
+     tx=cap('<span class="y">ДЫМҚЫЛ</span> = ҚАУІПТІ',120,80,lt)+cap('СУЛЫ ҚАРБЫЗ VS МАРМЕЛАД',250,52,lt-0.5);}
+   else{bg=lab();const p=clamp((lt-b-0.6)/1.2,0,1);
+     fx=`<line x1="150" y1="1460" x2="930" y2="1460" stroke="#1b1b1b" stroke-width="10"/>`+vbar(320,1460,0.18,p,'#4fc3f7','',t,0)+vbar(760,1460,0.85,p,'#e53935','',t,6)
+     +swatch(320,1590,170,'carpet',lt-b)+swatch(760,1590,170,'tile',lt-b-0.2)+lbl26(320,1760,'КІЛЕМ',lt-b,56)+lbl26(760,1760,'ПЛИТКА',lt-b-0.2,56);
+     tx=cap('<span class="y">КІЛЕМНЕН</span> — АЗ,',120,84,lt-b)+cap('<span class="y">ПЛИТКАДАН</span> — КӨП!',240,84,lt-b-1.2);}
+   break;}
+  case 6: { bg=kitchen(false);const b=3.6;
+   if(lt<b){fx=stopwatch(540,1150,200,5,lt,'5 СЕКУНД')+(lt>1.6?stamp(540,1150,'АҢЫЗ!',clamp((lt-1.6)*2,0,1)):'');tx=cap('ЯҒНИ...',110,90,lt)+cap('<span class="y">«5 СЕКУНД ЕРЕЖЕСІ»</span>',240,64,lt-0.6);}
+   else{ch=hostAt(t,{y:900+Math.sin(t*2.2)*6});tx=card('<div>ТҮСКЕН ТАМАҚТЫ<br><span style="color:#ffd21f">ЖЕМЕ!</span></div>',60,170,960,230,'#e53935',66,lt-b)
+     +(lt>b+2.0?card('<div>ӘСІРЕСЕ — <span style="color:#ffd21f">ДЫМҚЫЛЫН</span></div>',60,440,960,150,'#1e88e5',52,lt-b-2.0):'');
+     fx=trashBin(880,1640,0.75*easeBack((lt-b)*3))+melon(880,1440-Math.max(0,1-(lt-b)*1.5)*300,0.35,40);}
+   break;}
+  default: bg=kitchen(false);ch=hostAt(t);fx=melon(860,1050,0.45,10+Math.sin(t*3)*8);
+   tx=cap('<span class="y">5 СЕКУНД</span><br>ЕРЕЖЕСІНЕ<br>СЕНЕСІҢ БЕ?',110,88,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
