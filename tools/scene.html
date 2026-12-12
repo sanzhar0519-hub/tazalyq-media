@@ -1559,6 +1559,73 @@ RENDERERS.fivesec=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">5 СЕКУНД</span><br>ЕРЕЖЕСІНЕ<br>СЕНЕСІҢ БЕ?',110,88,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 27: Kenya plastic bag ban (28.08.2017; Guinness "most severe plastic-bag penalties"; UNEP 100 mln bags/yr) ===== */
+function savanna(t){let s=`<defs><linearGradient id="svsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e57"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs>
+ <rect width="1080" height="1920" fill="url(#svsky)"/><circle cx="540" cy="760" r="210" fill="#fff1b8" opacity=".9"/>
+ <path d="M0 980 Q200 900 380 960 T760 930 T1080 960 V1100 H0Z" fill="#c98b4a" opacity=".6"/>
+ <rect y="1040" width="1080" height="880" fill="#d9a35b"/><path d="M0 1040 Q270 1010 540 1040 T1080 1035" stroke="#b8803e" stroke-width="10" fill="none"/>`;
+ const acacia=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 0 L-14 -230 L-60 -300 M-12 -200 L40 -290" stroke="#4e342e" stroke-width="22" fill="none" stroke-linecap="round"/><ellipse cx="-10" cy="-320" rx="210" ry="48" fill="#5d7a2e"/><ellipse cx="-30" cy="-345" rx="140" ry="34" fill="#6f8f36"/></g>`;
+ s+=acacia(170,1060,1.1)+acacia(900,1030,0.75);
+ for(let i=0;i<14;i++){const x=(i*83)%1080,y=1100+((i*137)%700);s+=`<path d="M${x} ${y} l10 -36 l8 30 l10 -40 l8 44" stroke="#9c6b2c" stroke-width="6" fill="none"/>`;}
+ return s;}
+function keFlag(x,y,w,t,p){const sc=easeBack(p*3),h=w*0.62,wv=i=>Math.sin(t*4+i)*8;let s='';const bands=[['#1b1b1b',0],['#fff',0.3],['#c62828',0.34],['#fff',0.66],['#2e7d32',0.7]];
+ const H=[0.3,0.04,0.32,0.04,0.3];let yy=-h/2;
+ bands.forEach(([c],i)=>{const bh=H[i]*h;s+=`<path d="M${-w/2} ${yy} Q0 ${yy+wv(1)} ${w/2} ${yy} V${yy+bh} Q0 ${yy+bh+wv(1)} ${-w/2} ${yy+bh}Z" fill="${c}"/>`;yy+=bh;});
+ s+=`<ellipse cx="0" cy="0" rx="${w*0.11}" ry="${h*0.38}" fill="#c62828" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="0" cy="0" rx="${w*0.04}" ry="${h*0.3}" fill="#1b1b1b" opacity=".5"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2-24}" y="${-h/2}" width="14" height="${h*1.9}" rx="7" fill="#795548"/>${s}<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="#1b1b1b" stroke-width="8"/></g>`;}
+function bag0(s,rot){return plasticBag(0,0,s,1).replace('translate(0 0)',`rotate(${rot||0})`);}
+function court(){let s=`<rect width="1080" height="1920" fill="#e8d3b0"/>`;
+ for(let i=0;i<7;i++)s+=`<rect x="${i*160+10}" y="120" width="140" height="900" rx="10" fill="#c49a6c" stroke="#a07548" stroke-width="6"/>`;
+ s+=`<circle cx="540" cy="330" r="120" fill="#ffd54f" stroke="#a07548" stroke-width="14"/><path d="M480 330 h120 M540 270 v120 M490 300 l-30 60 h60z M590 300 l-30 60 h60z" stroke="#8d6e63" stroke-width="8" fill="none"/>
+ <rect y="1020" width="1080" height="900" fill="#8d5a2b"/><rect x="120" y="980" width="840" height="80" rx="10" fill="#6d4321"/>`;return s;}
+function gavel(x,y,s,a){return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${a})"><rect x="-10" y="-20" width="22" height="240" rx="10" fill="#8d5a2b" stroke="#1b1b1b" stroke-width="7"/><rect x="-80" y="-80" width="160" height="70" rx="16" fill="#6d4321" stroke="#1b1b1b" stroke-width="8"/></g>`;}
+function billStack(x,y,s,n,p){const sc=easeBack(p*3);let b='';for(let i=0;i<n;i++)b+=`<g transform="translate(${(i%2)*14-7} ${-i*26})"><rect x="-160" y="-40" width="320" height="80" rx="10" fill="#66bb6a" stroke="#1b1b1b" stroke-width="7"/><circle r="26" fill="#a5d6a7" stroke="#2e7d32" stroke-width="5"/><text y="12" text-anchor="middle" font-family="M" font-weight="900" font-size="34" fill="#2e7d32">$</text></g>`;
+ return `<g transform="translate(${x} ${y}) scale(${s*sc})">${b}</g>`;}
+function bars(p){const d=easeOut(p);let s=`<g transform="translate(0 ${(d-1)*1300})"><rect x="60" y="560" width="960" height="40" fill="#455a64" stroke="#1b1b1b" stroke-width="8"/>`;
+ for(let i=0;i<8;i++)s+=`<rect x="${100+i*124}" y="590" width="34" height="1100" rx="14" fill="#78909c" stroke="#1b1b1b" stroke-width="8"/>`;
+ return s+`<rect x="60" y="1360" width="960" height="36" fill="#455a64" stroke="#1b1b1b" stroke-width="8"/></g>`;}
+function cell(){return `<rect width="1080" height="1920" fill="#5d6d7e"/><rect y="1300" width="1080" height="620" fill="#3e4a56"/>${[0,1,2,3,4,5].map(i=>`<path d="M0 ${200+i*180} h1080" stroke="#4e5d6c" stroke-width="6"/>`).join('')}<rect x="420" y="180" width="240" height="180" fill="#9fd6f0" stroke="#2c3e50" stroke-width="14"/><path d="M480 180 v180 M540 180 v180 M600 180 v180" stroke="#2c3e50" stroke-width="10"/>`;}
+function fish(x,y,s,t,i){return `<g transform="translate(${x+Math.sin(t*1.5+i)*30} ${y+Math.sin(t*2+i)*14}) scale(${s})"><path d="M-90 0 Q-20 -60 60 0 Q-20 60 -90 0Z" fill="#ffb74d" stroke="#1b1b1b" stroke-width="7"/><path d="M60 0 l50 -40 v80z" fill="#ff9800" stroke="#1b1b1b" stroke-width="7"/><circle cx="-50" cy="-8" r="9" fill="#1b1b1b"/></g>`;}
+function bird(x,y,s,t){const f=Math.sin(t*8)*30;return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-80 ${-f} Q-40 -20 0 0 Q40 -20 80 ${-f}" stroke="#1b1b1b" stroke-width="10" fill="none"/><ellipse cx="0" cy="8" rx="34" ry="18" fill="#eceff1" stroke="#1b1b1b" stroke-width="6"/><path d="M30 4 l26 6 l-26 6z" fill="#ffa000"/></g>`;}
+function floatBag(x,y,s,t,i){return `<g transform="translate(${x+Math.sin(t*1.2+i*2)*40} ${y+Math.sin(t*1.7+i)*30}) rotate(${Math.sin(t+i)*20})" opacity=".85">${bag0(s)}</g>`;}
+const lbl27=(x,y,h,p,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="${sz||56}" fill="${c||'#fff'}" stroke="#1b1b1b" stroke-width="12" paint-order="stroke" opacity="${clamp(p*4,0,1)}">${h}</text>`;
+RENDERERS.kenya=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ const svg=x=>`<svg style="position:absolute;left:0;top:0" width="1080" height="1920">${x}</svg>`;
+ switch(k){
+  case 0: { bg=store();ch=hostAt(t,{shock:lt>1.0?0.6:0});
+   fx=`<g transform="translate(890 1180)">${bag0(0.55*easeBack(lt*3),Math.sin(t*2)*8)}</g>`+(lt>1.0?`<g transform="translate(890 1180) scale(${0.32*easeBack((lt-1.0)*3)})"><rect x="-260" y="-300" width="520" height="560" rx="20" fill="none" stroke="#455a64" stroke-width="20"/>${[0,1,2,3].map(i=>`<rect x="${-200+i*120}" y="-300" width="30" height="560" fill="#78909c" stroke="#1b1b1b" stroke-width="6"/>`).join('')}</g>`:'');
+   tx=cap('<span class="y">БІР ПАКЕТ</span> ҮШІН...',180,80,lt)+cap('<span class="y">ТҮРМЕГЕ</span><br>ТҮСУГЕ БОЛА МА?!',300,96,lt-1.0);break;}
+  case 1: bg=savanna(t);ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { bg=savanna(t);const b=4.7;
+   fx=keFlag(560,560,520,t,lt)+(lt<b?calendarK(540,1250,lt-1.0):`<g transform="translate(540 1200)">${noSign(0,0,1.15,lt-b,bag0(0.55))}</g>`);
+   tx=cap('<span class="y">КЕНИЯ</span>',110,120,lt)+(lt>b?cap('ПАКЕТКЕ<br><span class="y">ТОЛЫҚ ТЫЙЫМ!</span>',1450,90,lt-b):'');break;}
+  case 3: { const b1=3.6,b2=9.5;
+   if(lt<b1){bg=court();fx=gavel(840,1300,1.1,-20+Math.max(0,Math.sin(lt*6))*-25);
+     const c=(h,y,col,d)=>lt>d?card(h,90,y,640,150,col,62,lt-d):'';
+     tx=c('ЖАСАСАҢ',380,'#1e88e5',0.3)+c('ӘКЕЛСЕҢ',580,'#fb8c00',1.2)+c('САТСАҢ',780,'#e53935',2.4);}
+   else if(lt<b2){bg=court();const v=4000000*easeOut(clamp((lt-b1)/1.4,0,1));
+     fx=billStack(540,1520,1.2,Math.min(9,1+Math.floor((lt-b1)*3)),lt-b1)+counter(540,680,v,150)+lbl27(540,800,'ШИЛЛИНГ',lt-b1,72)+(lt>6.1?lbl27(540,1000,'≈ $38 000',lt-6.1,110,'#ffd21f'):'');
+     tx=cap('<span class="y">АЙЫППҰЛ</span>',110,100,lt-b1);fx=svg(fx);}
+   else{bg=cell();fx=svg(bars(clamp((lt-b2)/0.6,0,1))+(lt>b2+0.7?lbl27(540,1000,'4 ЖЫЛ',lt-b2-0.7,230,'#ffd21f'):''));
+     tx=cap('НЕМЕСЕ —',110,80,lt-b2)+cap('<span class="y">ТҮРМЕ!</span>',230,120,lt-b2-0.3);}
+   break;}
+  case 4: { bg=worldBg(t);fx=trophy(540,1150,1.1,lt-0.4,t);
+   tx=cap('<span class="y">ӘЛЕМ РЕКОРДЫ</span>',110,96,lt)+(lt>2.2?cap('ЕҢ ҚАТАЛ<br><span class="y">ПАКЕТ ЗАҢЫ!</span>',1560,92,lt-2.2):'');break;}
+  case 5: { const b=5.3;
+   if(lt<b){bg=store();let rain='';const n=Math.floor(clamp((lt-0.4)*5,0,18));for(let i=0;i<n;i++){const ph=((t*0.35+i*0.137)%1);rain+=`<g transform="translate(${80+(i*157)%920} ${300+ph*1300}) scale(${ph>0.9?(1-ph)*10:1}) rotate(${Math.sin(t*2+i)*30})">${bag0(0.28)}</g>`;}
+     fx=svg(rain+(lt>3.2?counter(540,900,100000000*easeOut(clamp((lt-3.2)/1.2,0,1)),130):''))+'';
+     tx=cap('ТЕК <span class="y">СУПЕРМАРКЕТТЕР</span>',180,72,lt)+(lt>3.2?cap('ПАКЕТ / <span class="y">ЖЫЛЫНА</span>',1000,78,lt-3.2):'');}
+   else{bg=beach(t);fx=floatBag(300,980,0.35,t,0)+floatBag(760,1060,0.3,t,1)+fish(380,1120,0.9,t,0)+fish(800,900,0.7,t,2)+bird(560,520,1.2,t)+floatBag(640,560,0.22,t,3)+floatBag(200,1400,0.4,t,4);
+     tx=cap('<span class="y">ҚҰСТАР</span> МЕН',110,96,lt-b)+cap('<span class="y">БАЛЫҚТАР</span> ӨЛДІ',230,96,lt-b-0.4);}
+   break;}
+  case 6: { bg=store();ch=hostAt(t,{y:900+Math.sin(t*2.2)*6});const b=2.36;
+   tx=card('<div>ЗАҢ <span style="color:#ffd21f">КҮТПЕ!</span></div>',60,190,960,170,'#e53935',72,lt)+(lt>b?card('<div>ӨЗ <span style="color:#ffd21f">СӨМКЕҢДІ</span> АЛ!</div>',60,400,960,170,'#2e9e4f',68,lt-b):'');
+   fx=lt>b?toteBag(870,1560,0.9*easeBack((lt-b)*3),Math.sin(t*2)*6):`<g transform="translate(870 1560)">${noSign(0,0,0.7,lt-0.4,bag0(0.55))}</g>`;break;}
+  default: bg=savanna(t);ch=hostAt(t);fx=`<g transform="translate(880 1060)">${bag0(0.4,Math.sin(t*3)*10)}</g>`;
+   tx=cap('<span class="y">ПАКЕТ</span> ҮШІН<br><span class="y">4 ЖЫЛ</span> ТҮРМЕ?!',110,92,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+function calendarK(x,y,p){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-230" y="-200" width="460" height="400" rx="30" fill="#fff" stroke="#1b1b1b" stroke-width="10"/><rect x="-230" y="-200" width="460" height="100" rx="30" fill="#e53935" stroke="#1b1b1b" stroke-width="10"/><text y="-128" text-anchor="middle" font-family="M" font-weight="900" font-size="52" fill="#fff">ТАМЫЗ</text><text y="70" text-anchor="middle" font-family="M" font-weight="900" font-size="170" fill="#1b1b1b">28</text><text y="160" text-anchor="middle" font-family="M" font-weight="900" font-size="64" fill="#e53935">2017</text></g>`;}
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
