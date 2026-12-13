@@ -1746,6 +1746,57 @@ RENDERERS.stink29=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('ИІС <span class="y">ҚАЛАНЫ</span><br>ӨЗГЕРТТІ?!',110,96,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 30: shopping carts (Gerba & Maxwell, Univ. of Arizona, Food Protection Trends, Dec 2012: 85 carts, 5 US cities, 72% coliforms, E. coli on 51% of those identified; more bacteria than public restrooms) ===== */
+function segDur(k){return k<SEG.length-1?SEG[k+1][0]-SEG[k][0]:4;}
+function cart30(x,y,s,t,glow,dirt){const g=clamp(glow||0,0,1);let wh='';for(const wx of [-170,150])wh+=`<g transform="translate(${wx} 210)"><circle r="34" fill="#37474f" stroke="#1b1b1b" stroke-width="8"/><circle r="12" fill="#b0bec5"/></g>`;
+ let grid='';for(let i=0;i<7;i++)grid+=`<path d="M${-190+i*55} -120 L${-160+i*48} 140" stroke="#90a4ae" stroke-width="7"/>`;for(let j=0;j<4;j++)grid+=`<path d="M${-200+j*8} ${-80+j*60} H${190-j*10}" stroke="#90a4ae" stroke-width="7"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g?`<ellipse cx="-300" cy="-170" rx="${110+Math.sin(t*8)*8}" ry="60" fill="#e53935" opacity="${0.4*g}"/>`:''}
+ <path d="M-240 -150 L220 -150 L180 160 L-180 160 Z" fill="#cfd8dc" fill-opacity=".35" stroke="#546e7a" stroke-width="12" stroke-linejoin="round"/>${grid}
+ <path d="M-240 -150 L-290 -200" stroke="#546e7a" stroke-width="14" stroke-linecap="round"/><rect x="-380" y="-222" width="150" height="40" rx="18" fill="${g?'#e53935':'#e53935'}" stroke="#1b1b1b" stroke-width="8"/>
+ <path d="M-180 160 L-200 200 H170 L180 160" fill="none" stroke="#546e7a" stroke-width="12"/>${wh}
+ ${dirt?germsIn(-305,-205,170,70,dirt,t,1):''}</g>`;}
+function parking30(t){let s=`<defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8f0"/><stop offset="1" stop-color="#d4f0ff"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#pk)"/><circle cx="880" cy="230" r="80" fill="#fff8c4"/>`;
+ s+=`<rect x="80" y="520" width="920" height="420" fill="#fff3e0" stroke="#5d4037" stroke-width="8"/><rect x="80" y="520" width="920" height="110" fill="#2e9e4f" stroke="#5d4037" stroke-width="8"/><text x="540" y="598" text-anchor="middle" font-family="M" font-weight="900" font-size="68" fill="#fff">SUPERMARKET</text>`;
+ for(let i=0;i<4;i++)s+=`<rect x="${130+i*215}" y="680" width="170" height="180" fill="#9fd6f0" stroke="#5d4037" stroke-width="7"/>`;
+ s+=`<rect x="440" y="760" width="200" height="180" fill="#80deea" stroke="#5d4037" stroke-width="7"/><rect y="940" width="1080" height="980" fill="#78909c"/>`;
+ for(let i=0;i<6;i++)s+=`<path d="M${i*200+20} 1000 l-60 900" stroke="#eceff1" stroke-width="12"/>`;return s;}
+function usMap30(x,y,s,p,t){const sc=easeBack(p*3);const C=[[-330,-90],[-300,40],[-250,-170],[-20,-80],[300,80]];const L=['САН-ФРАНЦИСКО','ЛОС-АНДЖЕЛЕС','ПОРТЛЕНД','СУ-СИТИ','АТЛАНТА'];
+ let d='';C.forEach(([cx,cy],i)=>{const q=clamp((p-0.3)*3-i*0.4,0,1);if(q>0)d+=`<circle cx="${cx}" cy="${cy}" r="${24*easeBack(q*2)+Math.sin(t*6+i)*3}" fill="#e53935" stroke="#fff" stroke-width="7"/>`;});
+ return `<g transform="translate(${x} ${y}) scale(${s*sc})"><path d="M-400 -220 L-120 -200 L120 -190 L330 -160 L400 -110 L360 -40 L330 60 L380 200 L330 210 L260 120 L120 140 L40 220 L-60 120 L-200 120 L-320 90 L-390 -20 Z" fill="#7cb342" stroke="#1b1b1b" stroke-width="10" stroke-linejoin="round"/>${d}</g>`;}
+function microscope30(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-120" y="120" width="240" height="40" rx="12" fill="#37474f" stroke="#1b1b1b" stroke-width="8"/><path d="M40 120 v-120 q0 -60 -60 -80" fill="none" stroke="#546e7a" stroke-width="30" stroke-linecap="round"/><rect x="-80" y="-200" width="50" height="160" rx="12" fill="#eceff1" stroke="#1b1b1b" stroke-width="8" transform="rotate(-25 -55 -120)"/><rect x="-90" y="30" width="140" height="20" fill="#90a4ae" stroke="#1b1b1b" stroke-width="6"/></g>`;}
+const lbl30=(x,y,h,p,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="${sz||56}" fill="${c||'#fff'}" stroke="#1b1b1b" stroke-width="12" paint-order="stroke" opacity="${clamp(p*4,0,1)}">${h}</text>`;
+RENDERERS.cart30=function(t,k,lt){let bg='',fx='',ch='',tx='';const D=segDur(k);
+ switch(k){
+  case 0: { const b=D*0.62;bg=store();ch=hostAt(t,{shock:lt>b?0.6:0});
+   fx=cart30(820,960,0.62*easeBack(lt*3),t,lt>b?1:0,lt>b?Math.floor(clamp((lt-b)*6,0,7)):0);
+   tx=cap('<span class="y">АРБАНЫҢ</span><br>ТҰТҚАСЫ...',130,84,lt)+(lt>b?cap('ҚАНШАЛЫҚТЫ<br><span class="y">ТАЗА?!</span>',360,92,lt-b):'');break;}
+  case 1: bg=store();ch=hostAt(t);fx=cart30(820,960,0.62,t,1,7);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const b1=D*0.33,b2=D*0.62;
+   if(lt<b1){bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});
+     tx=cap('<span class="y">АРИЗОНА</span><br>УНИВЕРСИТЕТІ',130,92,lt)+cap('АҚШ',1560,80,lt-0.6);}
+   else if(lt<b2){bg=worldBg(t);fx=usMap30(540,1000,1.15,lt-b1,t)+lbl30(540,1420,'5 ҚАЛА',lt-b1-0.5,150,'#ffd21f');tx=cap('<span class="y">АМЕРИКА</span>',140,110,lt-b1);}
+   else{const q=lt-b2;bg=parking30(t);const n=Math.floor(clamp(q/1.2,0,1)*85);let cs='';
+     for(let i=0;i<9;i++){if(q*6<i)break;cs+=cart30(130+(i%3)*410-((i/3|0)%2)*80,1180+(i/3|0)*240,0.42,t,0,0);}
+     fx=cs+lbl30(540,1000,''+n,1,220,'#ffd21f');tx=cap('<span class="y">АРБА</span> ТЕКСЕРІЛДІ',150,84,q);}
+   break;}
+  case 3: { const b=D*0.42;bg=darkLab();
+   if(lt<b){fx=cart30(560,1150,1.25,t,1,clamp(Math.floor((lt-0.3)*10),0,14))+(lt>0.6?counter(470,800,72*easeOut(clamp((lt-0.6)/1.1,0,1)),240)+lbl30(730,800,'%',lt-0.6,180,'#ffd21f'):'');
+     tx=cap('АРБАЛАРДЫҢ',110,80,lt)+(lt>0.6?cap('<span class="y">ІШЕК</span><br><span class="y">БАКТЕРИЯЛАРЫ!</span>',1500,84,lt-0.6):'');}
+   else{const q=lt-b;fx=microscope30(300,1250,1.4)+`<circle cx="720" cy="1050" r="${230*easeBack(q*3)}" fill="#fff8e1" stroke="#1b1b1b" stroke-width="12"/>`+germsIn(720,1050,300,300,12,t,clamp(q*1.2,0,1),'#795548')+lbl30(720,1360,'E. COLI',q-0.4,80,'#ffd21f')+(q>D*0.45?stamp(540,1620,"НӘЖІС ІЗІ!",clamp((q-D*0.45)*2,0,1)):'');
+     tx=cap('<span class="y">ЖАРТЫСЫНАН</span><br>КӨБІНДЕ',110,92,q)+cap('<span class="y">ІШЕК ТАЯҚШАСЫ</span>',340,72,q-0.6);}
+   break;}
+  case 4: { bg=restroom();const p1=clamp((lt-0.6)/1.0,0,1),p2=clamp((lt-1.6)/1.4,0,1);
+   fx=vbar(300,1500,0.35,p1,'#4fc3f7','',t,2)+vbar(780,1500,0.95,p2,'#e53935','',t,9)+lbl30(300,1590,'ДӘРЕТХАНА',lt-0.6,54)+lbl30(780,1590,'АРБА',lt-1.6,70,'#ffd21f')+(p2>0.5?cart30(780,820,0.35,t,0,0):'');
+   tx=cap('<span class="y">ДӘРЕТХАНАДАН</span><br>ДА КӨП?!',110,92,lt);break;}
+  case 5: { const b1=D*0.42,b2=D*0.7;bg=store();ch=hostAt(t,{y:920+Math.sin(t*2.2)*6});
+   tx=card('<div>ТҰТҚАНЫ <span style="color:#ffd21f">СҮРТ</span></div>',60,190,960,170,'#1e88e5',70,lt-0.4)
+     +(lt>b1?card('<div>ЖЕМІСТІ <span style="color:#ffd21f">ПАКЕТКЕ</span> САЛ</div>',60,390,960,170,'#2e9e4f',62,lt-b1):'')
+     +(lt>b2?card('<div>ҚОЛДЫ <span style="color:#ffd21f">САБЫНМЕН</span> ЖУ</div>',60,590,960,170,'#e53935',62,lt-b2):'');
+   fx=lt<b2?`<g transform="translate(860 ${1560+Math.sin(t*6)*30}) rotate(${Math.sin(t*6)*15})">${rag(0,0,0.5,t)}</g>`:bubbles(t,8,1700);break;}
+  default: bg=parking30(t);ch=hostAt(t);fx=cart30(820,980,0.55,t,1,6);
+   tx=cap('АРБА <span class="y">ДӘРЕТХАНАДАН</span><br>ЛАС?!',110,90,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
