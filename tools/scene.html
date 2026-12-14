@@ -1797,6 +1797,54 @@ RENDERERS.cart30=function(t,k,lt){let bg='',fx='',ch='',tx='';const D=segDur(k);
    tx=cap('АРБА <span class="y">ДӘРЕТХАНАДАН</span><br>ЛАС?!',110,90,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 31: cold vs hot water handwashing (Rutgers, Journal of Food Protection 2017: 21 people, 6 months, 15.5/26/38 °C, soap 0.5/1/2 ml — no difference; 10 s removes bacteria significantly) ===== */
+function steam31(x,y,s,t,n){let g='';for(let i=0;i<(n||4);i++){const ph=(t*0.6+i/(n||4))%1;const xx=x+(i-1.5)*38*s,yy=y-ph*260*s;
+ g+=`<path d="M${xx} ${yy} q${18*s} ${-30*s} 0 ${-60*s} q${-18*s} ${-30*s} 0 ${-60*s}" stroke="#fff" stroke-width="${12*s}" fill="none" stroke-linecap="round" opacity="${(1-ph)*0.8}"/>`;}return g;}
+function tap31(x,y,s,t,col,deg,p,hot){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})">${faucet(0,0,1,t,1)}
+ <circle cx="0" cy="-300" r="62" fill="${col}" stroke="#1b1b1b" stroke-width="9"/><text y="-280" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#fff" stroke="#1b1b1b" stroke-width="8" paint-order="stroke">${hot?'♨':'❄'}</text>
+ <path d="M-150 330 h300 q-20 90 -150 90 q-130 0 -150 -90z" fill="#eceff1" stroke="#1b1b1b" stroke-width="9"/>
+ ${hot?steam31(0,330,0.9,t,3):''}
+ <text y="530" text-anchor="middle" font-family="M" font-weight="900" font-size="88" fill="${col}" stroke="#1b1b1b" stroke-width="14" paint-order="stroke">${deg}°C</text></g>`;}
+function dollop31(x,y,s,p,lbl){const sc=easeBack(p*3);return `<g transform="translate(${x} ${y}) scale(${s*sc})"><path d="M-90 40 q-20 -60 40 -70 q0 -60 50 -60 q50 0 50 60 q60 10 40 70z" fill="#b2ebf2" stroke="#1b1b1b" stroke-width="9"/><circle cx="-20" cy="-40" r="14" fill="#fff" opacity=".8"/>
+ <text y="140" text-anchor="middle" font-family="M" font-weight="900" font-size="64" fill="#fff" stroke="#1b1b1b" stroke-width="12" paint-order="stroke">${lbl}</text></g>`;}
+const lbl31=(x,y,h,p,sz,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="M" font-weight="900" font-size="${sz||56}" fill="${c||'#fff'}" stroke="#1b1b1b" stroke-width="12" paint-order="stroke" opacity="${clamp(p*4,0,1)}">${h}</text>`;
+RENDERERS.warm31=function(t,k,lt){let bg='',fx='',ch='',tx='';const D=segDur(k);
+ switch(k){
+  case 0: { const b=2.3;bg=bathroom();ch=hostAt(t,{shock:lt>b&&lt<b+0.8?0.6:0});const v=clamp(lt/2.5,0,1)*38;
+   fx=faucet(880,820,0.8,t,1)+steam31(880,1100,1,t,4)+thermo(170,1180,0.7*easeBack(lt*3),v);
+   tx=cap('ҚОЛДЫ <span class="y">ЫСТЫҚ</span><br>СУМЕН ЖУУ<br>КЕРЕК ПЕ?',110,80,lt)+(lt>b?cap('«ЫСТЫҚ СУ МИКРОБТЫ<br><span class="y">ӨЛТІРЕДІ!»</span>',470,58,lt-b):'');break;}
+  case 1: bg=bathroom();ch=hostAt(t);fx=faucet(880,820,0.8,t,1)+steam31(880,1100,1,t,4);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const b1=2.3,b2=5.9,b3=8.0;
+   if(lt<b1){bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});
+     tx=cap('<span class="y">РАТГЕРС</span><br>УНИВЕРСИТЕТІ',130,92,lt)+cap('АҚШ',1560,80,lt-0.6);}
+   else if(lt<b2){const q=lt-b1;bg=lab();let ic='';for(let i=0;i<21;i++){if(q*12<i)break;ic+=personIcon(160+(i%7)*126,620+(i/7|0)*190,['#1e88e5','#43a047','#fb8c00'][i%3]);}
+     fx=ic+(q>1.6?cal29(540,1330,q-1.6,'ТӘЖІРИБЕ','6','АЙ'):'');tx=cap('<span class="y">21</span> АДАМ',150,110,q);}
+   else if(lt<b3){const q=lt-b2;bg=lab();fx=hand28(560,1050,2.4,-8)+germsIn(600,1020,320,320,14,t,clamp(q*1.5,0,1));
+     tx=cap('ҚОЛҒА <span class="y">ЗИЯНСЫЗ</span><br>БАКТЕРИЯ',130,88,q);}
+   else{const q=lt-b3;bg=bathroom();
+     fx=tap31(200,900,0.85,t,'#1e88e5','15',q)+(q>0.8?tap31(540,900,0.85,t,'#fbc02d','26',q-0.8):'')+(q>1.9?tap31(880,900,0.85,t,'#e53935','38',q-1.9,1):'');
+     tx=cap('<span class="y">СУЫҚ</span> · ЖЫЛЫ · <span class="y">ЫСТЫҚ</span>',140,70,q);}
+   break;}
+  case 3: { bg=darkLab();const p=clamp((lt-0.7)/1.2,0,1);const xs=[220,540,860],cs=['#1e88e5','#fbc02d','#e53935'],dg=['15°','26°','38°'];
+   for(let i=0;i<3;i++)fx+=vbar(xs[i],1450,0.55,p,cs[i],'',t,5)+lbl31(xs[i],1550,dg[i],lt-4.9-i*0.5,90,cs[i]);
+   fx+=(lt>2.5?lbl31(380,1260,'=',lt-2.5,140,'#fff')+lbl31(700,1260,'=',lt-2.7,140,'#fff'):'')+(lt>7.4?stamp(540,960,'БӘРІБІР!',clamp((lt-7.4)*2,0,1)):'');
+   tx=cap('НӘТИЖЕ?',110,90,lt)+(lt>0.9?cap('АЙЫРМАШЫЛЫҚ<br><span class="y">ЖОҚ!</span>',260,96,lt-0.9):'');break;}
+  case 4: { const b=4.6;bg=lab();
+   if(lt<b){fx=dollop31(230,1050,1,lt-1.6,'0,5 МЛ')+dollop31(540,1050,1.3,lt-2.0,'1 МЛ')+dollop31(850,1050,1.6,lt-2.4,'2 МЛ')+(lt>3.4?lbl31(540,1500,'= БІРДЕЙ',lt-3.4,110,'#ffd21f'):'');
+     tx=cap('ТАҒЫ БІР <span class="y">ҚЫЗЫҒЫ</span>',110,84,lt)+cap('<span class="y">САБЫН</span> МӨЛШЕРІ',300,76,lt-1.6);}
+   else{const q=lt-b;const fr=clamp(q/3.5,0,1);
+     fx=clockFace(300,1050,190,fr,'')+lbl31(300,1340,Math.round(fr*10)+' СЕК',q,90,'#ffd21f')+hand28(780,1150,1.5,-8)+germsIn(780,1050,220,260,12,t,1-clamp((q-0.8)/2.6,0,0.85))+(q>1.2?bubbles(t,8,1500):'');
+     tx=cap('ТІПТІ <span class="y">10 СЕКУНД</span>',110,92,q)+(q>2.2?cap('БАКТЕРИЯ <span class="y">АЗАЙДЫ!</span>',1560,80,q-2.2):'');}
+   break;}
+  case 5: { const b1=2.8,b2=6.2;bg=bathroom();ch=hostAt(t,{y:920+Math.sin(t*2.2)*6});
+   tx=card('<div>ҚОЛДЫ <span style="color:#ffd21f">КҮЙДІРМЕ</span></div>',60,170,960,170,'#e53935',66,lt-0.4)
+     +(lt>b1?card('<div><span style="color:#ffd21f">ЫҢҒАЙЛЫ СУ</span> + САБЫН</div>',60,370,960,170,'#1e88e5',60,lt-b1):'')
+     +(lt>b2?card('<div>ЭНЕРГИЯ <span style="color:#ffd21f">ҮНЕМ</span></div>',60,570,960,170,'#2e9e4f',66,lt-b2):'');
+   fx=lt>b1?soapBar(860,1560,0.7,-10,t):bubbles(t,8,1700);break;}
+  default: bg=bathroom();ch=hostAt(t);fx=faucet(880,700,0.8,t,1);
+   tx=cap('ЫСТЫҚ СУ<br><span class="y">МІНДЕТТІ ЕМЕС?!</span>',110,88,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
