@@ -1845,6 +1845,59 @@ RENDERERS.warm31=function(t,k,lt){let bg='',fx='',ch='',tx='';const D=segDur(k);
    tx=cap('ЫСТЫҚ СУ<br><span class="y">МІНДЕТТІ ЕМЕС?!</span>',110,88,lt)+qEnd(lt,0.3,0.6,1.0,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== video 32: microwave ovens (Univ. of Valencia/Darwin Bioprospecting, Frontiers in Microbiology, 2024: 30 microwaves — 10 home, 10 shared/office, 10 lab; 747 bacterial genera; Klebsiella, Enterococcus, Aeromonas in home ones) ===== */
+function mw32(x,y,s,t,o){o=o||{};const on=o.on,op=o.open;let g='';
+ g+=`<ellipse cx="0" cy="168" rx="230" ry="22" fill="#000" opacity=".18"/><rect x="-220" y="-140" width="440" height="290" rx="26" fill="#eceff1" stroke="#1b1b1b" stroke-width="9"/>`;
+ const wc=op?'#fff3d6':(on?'#ffcc80':'#37474f');
+ g+=`<rect x="-195" y="-115" width="300" height="240" rx="14" fill="${wc}" stroke="#1b1b1b" stroke-width="6"/>`;
+ g+=`<ellipse cx="-45" cy="95" rx="115" ry="20" fill="#b0bec5" stroke="#1b1b1b" stroke-width="4"/>`;
+ const mx=-45+(on?Math.sin(t*3)*55:0),mwid=on?Math.abs(Math.cos(t*3))*0.5+0.5:1;
+ g+=`<g transform="translate(${mx} 50) scale(${mwid} 1)"><rect x="-38" y="-45" width="76" height="80" rx="10" fill="#e53935" stroke="#1b1b1b" stroke-width="5"/><path d="M38 -25 q30 0 30 20 q0 20 -30 20" stroke="#1b1b1b" stroke-width="6" fill="none"/></g>`;
+ if(o.dirty){const sp=[[-150,-80,20,'#8d6e63'],[-60,-95,14,'#c62828'],[40,-70,24,'#a1887f'],[-120,20,16,'#ef6c00'],[60,10,12,'#8d6e63'],[-10,-40,10,'#c62828']];
+  for(const [a,b,r,c] of sp)g+=`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}" opacity=".85"/><circle cx="${a+r}" cy="${b+r*0.8}" r="${r*0.4}" fill="${c}" opacity=".85"/>`;}
+ if(o.germs)g+=germsIn(-45,-10,250,160,o.germs,t,o.gp===undefined?1:o.gp);
+ if(on)g+=`<rect x="-195" y="-115" width="300" height="240" rx="14" fill="#ffe082" opacity="${0.25+0.15*Math.sin(t*10)}"/>`;
+ g+=`<rect x="120" y="-115" width="80" height="240" rx="10" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="5"/><rect x="130" y="-100" width="60" height="36" rx="6" fill="#263238"/>
+ <text x="160" y="-74" text-anchor="middle" font-family="M" font-weight="900" font-size="24" fill="${on?'#76ff03':'#546e7a'}">${on?'0:'+(30-Math.floor(t*2)%30+'').padStart(2,'0'):'0:00'}</text>
+ <circle cx="160" cy="-20" r="16" fill="#90a4ae" stroke="#1b1b1b" stroke-width="4"/><circle cx="160" cy="30" r="16" fill="#90a4ae" stroke="#1b1b1b" stroke-width="4"/><rect x="135" y="70" width="50" height="30" rx="8" fill="#43a047" stroke="#1b1b1b" stroke-width="4"/>`;
+ if(op)g+=`<path d="M-220 -140 L-390 -175 L-390 185 L-220 150z" fill="#eceff1" stroke="#1b1b1b" stroke-width="9" stroke-linejoin="round"/><path d="M-235 -110 L-370 -135 L-370 145 L-235 125z" fill="#455a64" opacity=".8"/>`;
+ if(on){for(let i=0;i<3;i++){const ph=(t*0.8+i/3)%1;g+=`<rect x="${-220-ph*120}" y="${-140-ph*120}" width="${440+ph*240}" height="${290+ph*240}" rx="${26+ph*60}" fill="none" stroke="#ffd21f" stroke-width="8" opacity="${(1-ph)*0.7}"/>`;}}
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;}
+function tag32(x,y,txt,p,c,w){const sc=easeBack(p*3);w=w||520;return `<g transform="translate(${x} ${y}) scale(${sc})" opacity="${clamp(p*6,0,1)}"><rect x="${-w/2}" y="-52" width="${w}" height="104" rx="52" fill="${c}" stroke="#fff" stroke-width="7"/><text y="20" text-anchor="middle" font-family="M" font-weight="900" font-size="54" fill="#fff" stroke="#1b1b1b" stroke-width="10" paint-order="stroke">${txt}</text></g>`;}
+RENDERERS.micro32=function(t,k,lt){let bg='',fx='',ch='',tx='';
+ switch(k){
+  case 0: { const b=3.4;bg=kitchen(false);ch=hostAt(t,{shock:lt>b&&lt<b+1.0?0.7:0});
+   fx=mw32(780,830,0.8,t,{on:1});
+   tx=cap('<span class="y">МИКРОТОЛҚЫНДЫ</span><br>ПЕШ: ЫСТЫҚ + СӘУЛЕ',110,70,lt)+(lt>b?cap('МИКРОБ <span class="y">ТІРІ</span><br>ҚАЛА МА?',330,80,lt-b):'');break;}
+  case 1: bg=kitchen(false);ch=hostAt(t);fx=mw32(780,830,0.8,t,{on:1});tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);break;
+  case 2: { const b1=3.3,b2=5.5;
+   if(lt<b1){bg=lab();ch=scientist({x:0,y:810+Math.sin(t*2)*5,s:1,mouth:0.15+0.15*Math.sin(t*9),blink:blinkAt(t)});
+     tx=cap('<span class="y">ВАЛЕНСИЯ</span><br>УНИВЕРСИТЕТІ',130,92,lt)+cap('ИСПАНИЯ',1560,80,lt-0.6);}
+   else if(lt<b2){const q=lt-b1;bg=lab();for(let i=0;i<30;i++){if(q*18<i)break;fx+=mw32(140+(i%6)*160,640+(i/6|0)*160,0.29,t,{});}
+     tx=cap('<span class="y">30</span> МИКРОТОЛҚЫНДЫ<br>ПЕШ ТЕКСЕРІЛДІ',150,76,q);}
+   else{const q=lt-b2;bg=lab();const L=[['ҮЙ',0],['КЕҢСЕ',0.85],['ЗЕРТХАНА',1.8]];
+     L.forEach(([n,d],i)=>{if(q>d){const x=200+i*340;fx+=`<g transform="translate(${x} 900) scale(${easeBack((q-d)*3)})">${mw32(0,0,0.62,t,{})}</g>`+lbl31(x,1150,n,q-d,i==2?52:64,'#ffd21f')+lbl31(x,1240,'×10',q-d-0.2,64,'#fff');}});
+     tx=cap('ҚАЙДАН?',150,100,q);}
+   break;}
+  case 3: { bg=darkLab();const p=clamp((lt-0.8)/1.7,0,1);
+   tx=cap('НӘТИЖЕ?',110,100,lt);
+   if(lt>0.8){fx=counter(540,980,747*easeOut(p),300)+germsIn(540,1450,900,320,16,t,p)+germsIn(540,520,900,160,8,t,p);
+     tx+=cap('БАКТЕРИЯ <span class="y">ТУЫСЫ!</span>',1040,84,lt-1.0);}
+   break;}
+  case 4: { bg=kitchen(false);fx=mw32(560,800,1.35,t,{open:1,dirty:1,germs:10,gp:clamp(lt*1.5,0,1)})
+     +(lt>1.2?tag32(540,1180,'КЛЕБСИЕЛЛА',lt-1.2,'#c62828'):'')+(lt>2.3?tag32(540,1310,'ЭНТЕРОКОКК',lt-2.3,'#6a1b9a'):'');
+   tx=cap('ҮЙДЕГІ <span class="y">ПЕШТЕ</span>',110,96,lt)+(lt>3.4?cap('АУРУ ТУДЫРУЫ<br><span class="y">МҮМКІН!</span>',1420,76,lt-3.4):'');break;}
+  case 5: { bg=darkLab();fx=mw32(540,860,1.4,t,{on:1,germs:9})+(lt>2.4?stamp(540,1560,'ТІРІ!',clamp((lt-2.4)*2,0,1)):'');
+   tx=cap('ЫСТЫҚ + <span class="y">СӘУЛЕ</span>',110,96,lt)+(lt>1.3?cap('БӘРІН <span class="y">ӨЛТІРМЕЙДІ!</span>',1180,78,lt-1.3):'');break;}
+  case 6: { const b1=3.9,b2=6.5;bg=kitchen(false);ch=hostAt(t,{y:920+Math.sin(t*2.2)*6});
+   tx=card('<div>ӘР ҚОЛДАНҒАН СОҢ <span style="color:#ffd21f">СҮРТ</span></div>',40,170,1000,170,'#1e88e5',58,lt-0.3)
+     +(lt>b1?card('<div>ТӨГІЛГЕНДІ <span style="color:#ffd21f">БІРДЕН</span></div>',40,370,1000,170,'#e53935',62,lt-b1):'')
+     +(lt>b2?card('<div>ЖИІ <span style="color:#ffd21f">ДЕЗИНФЕКЦИЯ</span></div>',40,570,1000,170,'#2e9e4f',62,lt-b2):'');
+   fx=mw32(540,960,0.75,t,{open:1,dirty:lt<b1?1:0})+`<g transform="translate(${470+Math.sin(t*5)*60} ${960+Math.cos(t*5)*25})">${rag(0,0,0.45,t)}</g>`;break;}
+  default: bg=kitchen(false);ch=hostAt(t);fx=mw32(820,760,0.55,t,{dirty:1,germs:5});
+   tx=cap('СЕНІҢ ПЕШІҢ<br><span class="y">ҚАШАН</span> ЖУЫЛДЫ?',110,84,lt)+qEnd(lt,3.3,3.8,4.5,'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
