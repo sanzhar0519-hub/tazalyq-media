@@ -2063,6 +2063,84 @@ RENDERERS.crow34=function(t,k,lt){let bg='',fx='',ch='',tx='';
    tx=cap('<span class="y">6 ҚАРҒА</span> САЯБАҚ<br>ТАЗАЛАЙДЫ?!',130,96,lt)+qEnd(lt,2.5,3.3,4.15,'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== Kamikatsu zero-waste town: 45 categories, 80% recycled ===== */
+function hills35(t,dusk){let s=`<rect width="1080" height="1920" fill="${dusk?'#ffd9a8':'#bfe9fb'}"/><circle cx="${850}" cy="330" r="95" fill="#fff3b0"/>`;
+ for(let i=0;i<3;i++){const x=((i*430+t*14)%1400)-160,y=250+i*120;s+=`<g fill="#fff" opacity=".9"><ellipse cx="${x}" cy="${y}" rx="110" ry="38"/><ellipse cx="${x+50}" cy="${y-28}" rx="62" ry="40"/></g>`;}
+ s+=`<path d="M-40 1150 L180 560 L400 900 L610 480 L840 880 L980 640 L1140 1150Z" fill="#7fb58a"/><path d="M-40 1180 Q160 760 380 980 Q620 700 800 980 Q960 820 1140 1180Z" fill="#4f9a5f"/>`;
+ for(let i=0;i<14;i++){const x=20+i*80,y=1010+((i*53)%90);s+=`<path d="M${x} ${y-150} l46 100 h-24 l34 70 h-112 l34 -70 h-24z" fill="${i%2?'#2f7d46':'#3b8d52'}"/>`;}
+ s+=`<rect y="1120" width="1080" height="800" fill="#a9d18e"/><path d="M380 1120 Q520 1400 250 1920 H860 Q760 1400 560 1120Z" fill="#e8d3a6"/>`;
+ const H=(x,y,k,w)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-110" y="-120" width="220" height="140" fill="${w}" stroke="#4e342e" stroke-width="7"/><path d="M-160 -112 Q-80 -140 -60 -220 H60 Q80 -140 160 -112Z" fill="#455a64" stroke="#263238" stroke-width="7"/><rect x="-84" y="-84" width="70" height="104" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/><path d="M-49 -84 v104 M-84 -32 h70" stroke="#6d4c41" stroke-width="5"/><rect x="18" y="-74" width="66" height="54" fill="#fff8e1" stroke="#6d4c41" stroke-width="6"/></g>`;
+ return s+H(170,1160,1,'#f5e6cc')+H(910,1180,1.1,'#efdcbc')+H(660,1110,0.62,'#f5e6cc');}
+const COL35=['#1e88e5','#fbc02d','#43a047','#e53935','#8e24aa','#fb8c00','#00acc1','#6d4c41','#ec407a'];
+function ic35(i){i%=9;return i==0?item35(0,0,0,0.5,0):i==1?item35(1,0,6,0.55,0):i==2?can(0,0,0.28,0,'#e53935'):i==3?bottle(0,22,0.26,0,'#a5d6a7'):i==4?battery(0,4,0.28,0):i==5?phone(0,0,0.24,0):i==6?`<path d="M-30 -26 l18 -8 q12 10 24 0 l18 8 l10 22 l-16 6 v32 h-48 v-32 l-16 -6z" fill="#7e57c2" stroke="#1b1b1b" stroke-width="5"/>`:i==7?`<rect x="-32" y="-22" width="64" height="48" fill="#c79a5b" stroke="#1b1b1b" stroke-width="5"/><path d="M-32 -22 l14 -14 h64 l-14 14 M0 -22 v48" stroke="#1b1b1b" stroke-width="5" fill="none"/>`:`<circle cy="-8" r="24" fill="#fff59d" stroke="#1b1b1b" stroke-width="5"/><rect x="-12" y="14" width="24" height="20" fill="#90a4ae" stroke="#1b1b1b" stroke-width="5"/>`;}
+function grid35(p,y0){let s='';for(let i=0;i<45;i++){const a=clamp(p*45-i,0,1);if(a<=0)continue;const c=i%9,r=Math.floor(i/9);
+ s+=`<g transform="translate(${92+c*112} ${y0+r*150}) scale(${easeBack(a)})"><rect x="-50" y="-62" width="100" height="126" rx="14" fill="${COL35[(c+r*2)%9]}" stroke="#1b1b1b" stroke-width="7"/><rect x="-40" y="-50" width="80" height="102" rx="10" fill="#fff" opacity=".88"/>${ic35(c+r*4)}</g>`;}return s;}
+function jpMap35(x,y,s,p,t){const pul=1+Math.sin(t*6)*0.15;return `<g transform="translate(${x} ${y}) scale(${s*easeBack(p*3)})"><g fill="#7cb342" stroke="#1b1b1b" stroke-width="10" stroke-linejoin="round">
+ <path d="M190 -430 l90 50 l70 10 l-30 70 l-80 20 l-60 50 l-40 -60z"/><path d="M180 -250 q60 60 40 150 q-10 90 -50 150 q-30 60 -100 60 l-40 40 l-40 -50 q-90 0 -170 50 l-40 -30 q80 -70 170 -90 q70 -20 100 -90 q60 -30 70 -110z"/><path d="M-130 170 l100 -20 l10 40 l-60 50 l-60 -10z"/><path d="M-250 170 l70 10 l10 60 l-40 100 l-50 -20 l-10 -80z"/></g>
+ <g transform="translate(-50 185) scale(${pul})"><path d="M0 0 q-46 -60 -46 -96 a46 46 0 0 1 92 0 q0 36 -46 96z" fill="#e53935" stroke="#fff" stroke-width="8"/><circle cy="-96" r="17" fill="#fff"/></g></g>`;}
+function center35(){let s=`<rect width="1080" height="1920" fill="#f1e1c4"/><path d="M0 0 h1080 v210 l-540 -130 l-540 130z" fill="#8d5a3b"/>`;
+ for(let i=0;i<6;i++)s+=`<rect x="${20+i*205}" y="200" width="22" height="1000" fill="#a9744f"/>`;
+ for(let r=0;r<2;r++)for(let i=0;i<5;i++)s+=`<rect x="${58+i*205}" y="${430+r*300}" width="150" height="190" rx="10" fill="${COL35[(i+r*4)%9]}" opacity=".75"/><rect x="${78+i*205}" y="${450+r*300}" width="110" height="50" fill="#fff" opacity=".9"/>`;
+ return s+`<rect y="1180" width="1080" height="740" fill="#cfc6b8"/><path d="M0 1180 h1080" stroke="#8d8577" stroke-width="12"/>`;}
+function shop35(){let s=`<rect width="1080" height="1920" fill="#fdeccb"/>`;for(let r=0;r<3;r++){s+=`<rect x="30" y="${760+r*330}" width="1020" height="30" rx="8" fill="#a9744f" stroke="#5d4037" stroke-width="7"/>`;}
+ return s+`<rect y="1500" width="1080" height="420" fill="#c79a5b"/>`;}
+function goods35(i,x,y,s){const g=[`<path d="M-50 -90 h100 v90 q0 20 -20 20 h-60 q-20 0 -20 -20z M50 -70 q44 0 44 32 q0 32 -44 32" fill="#42a5f5" stroke="#1b1b1b" stroke-width="9"/>`,
+ `<circle cy="-60" r="62" fill="#c98b57" stroke="#1b1b1b" stroke-width="8"/><circle cx="-48" cy="-112" r="24" fill="#c98b57" stroke="#1b1b1b" stroke-width="8"/><circle cx="48" cy="-112" r="24" fill="#c98b57" stroke="#1b1b1b" stroke-width="8"/><ellipse cy="-44" rx="28" ry="22" fill="#f3d7b5"/><circle cx="-22" cy="-76" r="8"/><circle cx="22" cy="-76" r="8"/><ellipse cy="-54" rx="9" ry="7"/>`,
+ `<path d="M-20 0 h40 l-8 -70 h-24z" fill="#8d6e63" stroke="#1b1b1b" stroke-width="8"/><path d="M-70 -66 l30 -84 h80 l30 84z" fill="#ffca28" stroke="#1b1b1b" stroke-width="8"/>`,
+ `<g stroke="#1b1b1b" stroke-width="8"><rect x="-70" y="-28" width="140" height="28" fill="#e53935"/><rect x="-60" y="-56" width="124" height="28" fill="#1e88e5"/><rect x="-66" y="-84" width="128" height="28" fill="#43a047"/></g>`,
+ `<path d="M-64 -130 l34 -14 q30 24 60 0 l34 14 l30 44 l-30 20 v66 h-128 v-66 l-30 -20z" fill="#ab47bc" stroke="#1b1b1b" stroke-width="9"/>`,
+ `<path d="M-60 -120 h120 l-14 120 h-92z" fill="#26a69a" stroke="#1b1b1b" stroke-width="9"/><path d="M-60 -90 h120" stroke="#fff" stroke-width="12"/>`];
+ return `<g transform="translate(${x} ${y}) scale(${s})">${g[i%6]}</g>`;}
+function man35(x,y,s,t,ph,c,inner){const b=Math.abs(Math.sin(t*6+ph))*-12;return `<g transform="translate(${x} ${y+b}) scale(${s})"><path d="M-26 110 l${Math.sin(t*6+ph)*16} 80 M26 110 l${-Math.sin(t*6+ph)*16} 80" stroke="#263238" stroke-width="30" stroke-linecap="round"/><path d="M-70 125 q-6 -165 70 -165 q76 0 70 165z" fill="${c}" stroke="#1b1b1b" stroke-width="8"/><circle cy="-86" r="54" fill="${SKIN}" stroke="#1b1b1b" stroke-width="8"/><path d="M-56 -90 q0 -62 56 -62 q56 0 56 62 q-30 -26 -56 -22 q-30 -4 -56 22z" fill="#1b1b1b"/><circle cx="-18" cy="-80" r="6"/><circle cx="18" cy="-80" r="6"/><path d="M-16 -60 q16 14 32 0" stroke="#7a2a20" stroke-width="6" fill="none" stroke-linecap="round"/>${inner||''}</g>`;}
+const P35={eki: 2.67, onda: 4.83, jap: 5.75, k45: 7.05, aty: 9.14, kami: 9.93, myn: 10.92, qyz: 14.02, kolik: 15.3, turg: 18.12, apar: 18.71, qol: 20.5, nat: 22.03, s80: 23.95, bukil: 25.92, j20: 27.68, kerek: 29.47, duken: 31.8, kez: 33.19, tegin: 34.5, yagni: 35.69, emes: 37.77, shik: 38.58, bug: 39.64, plas: 40.58, ras: 42.65, otir: 43.26, kom: 44.07, end: 44.82};
+RENDERERS.kamikatsu35=function(t,k,lt){let bg='',fx='',ch='',tx='';const a=n=>t-P35[n];
+ switch(k){
+  case 0: bg=homeRoom();ch=hostAt(t,{shock:a('eki')>0&&a('eki')<0.7?0.4:0});
+   fx=bin35(200,1620,0.95,'#1e88e5','?',lt+0.2,t)+bin35(880,1620,0.95,'#43a047','?',a('eki'),t);
+   tx=cap('ҚОҚЫСТЫ <span class="y">НЕШЕ</span><br>ТҮРГЕ БӨЛЕСІҢ?',130,96,lt+0.2)+(a('eki')>0?cap('<span class="y">2?</span>&nbsp; ӘЛДЕ &nbsp;<span class="y">3?</span>',390,110,a('eki')):'');break;
+  case 1: if(a('jap')<0){bg=homeRoom();ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,120,lt);}
+   else if(a('k45')<0){bg=hills35(t);ch=hostAt(t,{shock:0.5});fx=jpFlag(540,560,2.1*easeBack(a('jap')*3));tx=cap('<span class="y">ЖАПОНИЯДА...</span>',180,112,a('jap'));}
+   else{const q=a('k45');bg=hills35(t);fx=grid35(clamp((q+0.05)/1.5,0,1),880);const n=Math.max(1,Math.round(45*clamp(q/1.5,0,1)));
+    tx=cap(`<span class="y" style="font-size:300px">${n}</span>`,170,300,1)+cap('ТҮРГЕ БӨЛЕДІ!',530,108,q-0.2);}
+   break;
+  case 2: bg=hills35(t);
+   if(a('myn')<0){fx=jpMap35(540,1130,1.35,lt+0.1,t);tx=cap('ОНЫҢ АТЫ —',150,70,lt)+(a('kami')>-0.05?cap('<span class="y">КАМИКАЦУ</span>',240,140,a('kami')+0.05):'');}
+   else{const q=a('myn');for(let i=0;i<15;i++){const c=i%5,r=Math.floor(i/5);fx+=`<g transform="translate(${150+c*195} ${1130+r*200}) scale(${1.35*easeBack((q-i*0.07)*4)})">${personIcon(0,0,COL35[i%9])}</g>`;}
+    tx=cap('БАР БОЛҒАНЫ',150,76,q)+cap('<span class="y">~1 500</span> АДАМ',250,128,q-0.5);}
+   break;
+  case 3: if(a('kolik')<0){bg=hills35(t);ch=hostAt(t,{shock:0.6});tx=cap('<span class="y">ҚЫЗЫҒЫ...</span>',180,120,lt);}
+   else if(a('turg')<0){const q=a('kolik');bg=hills35(t);fx=truck(540,1180,2.1*easeBack(q*3),0);const z=clamp((q-1.0)*4,0,1);
+    if(z>0)fx+=`<g transform="translate(540 1150) scale(${1.6-0.6*easeOut(z)})" opacity="${z}"><circle r="330" fill="none" stroke="#e53935" stroke-width="52"/><path d="M-230 -230 L230 230" stroke="#e53935" stroke-width="52"/></g>`;
+    tx=cap('ҚОҚЫС КӨЛІГІ<br><span class="y">МҮЛДЕ ЖОҚ!</span>',140,106,q);}
+   else if(a('qol')<0){const q=a('turg');bg=hills35(t);const bx=(c)=>`<g>${bag35(86,70,0.55,c,0)}</g>`;
+    fx=man35(170+q*125,1330,1.35,t,0,'#1e88e5',bx('#fbc02d'))+man35(-40+q*125,1560,1.5,t,1.5,'#fb8c00',bx('#8e24aa'))+man35(440+q*95,1180,1.1,t,3,'#00897b',bx('#e53935'));
+    tx=cap('ОРТАЛЫҚҚА<br><span class="y">ӨЗДЕРІ</span> АПАРАДЫ',140,90,q);}
+   else{const q=a('qol');bg=center35();const X=[200,540,880],C=['#1e88e5','#fbc02d','#43a047'],L=['ҚАҒАЗ','ПЛАСТИК','БАНКА'];
+    X.forEach((x,i)=>{for(let j=0;j<3;j++){const d=clamp((q-i*0.15-j*0.45)/0.5,0,1);if(d>0&&d<1){const Y=940+d*d*470,o=i==2?can(x,Y,0.5,d*140,'#e53935'):item35(i,x,Y,1.1,d*160);fx+=o;}}fx+=bin35(x,1560,1.0,C[i],L[i],q-i*0.08+0.2,t);});
+    tx=cap('<span class="y">ӨЗ ҚОЛЫМЕН</span><br>СҰРЫПТАЙДЫ',140,108,q);}
+   break;
+  case 4: if(a('s80')<0.0&&a('s80')<-0.45){bg=center35();ch=hostAt(t,{shock:0.5});tx=cap('НӘТИЖЕСІ<br><span class="y">ҚАНДАЙ?</span>',150,120,lt);}
+   else if(a('bukil')<0){const q=a('s80')+0.45,p=easeOut(clamp((q-0.2)/1.2,0,1));bg=hills35(t);
+    fx=`<g transform="translate(540 1090) scale(${easeBack(q*3)})">${pie(0,0,350,0.8*p+0.001,'#43a047','#cfd8dc')}</g>`+lbl35(540,1165,Math.round(80*p)+'%',q,230,'#ffd21f')+lbl35(540,1590,'ҚАЙТА ӨҢДЕЛЕДІ',q-0.9,92);
+    tx=cap('<span class="y">КАМИКАЦУ</span>',170,130,q);}
+   else{const q=a('bukil'),q2=a('j20')+0.1;bg=hills35(t);const bar=(x,v,p,c,l)=>{const h=780*v*easeOut(p);return `<rect x="${x-140}" y="${1530-h}" width="280" height="${h}" rx="18" fill="${c}" stroke="#1b1b1b" stroke-width="12"/>`+lbl35(x,1500-h,Math.round(v*100)+'%',p,130,'#ffd21f')+lbl35(x,1620,l,1,64);};
+    fx=`<path d="M90 1530 h900" stroke="#1b1b1b" stroke-width="14" stroke-linecap="round"/>`+bar(300,0.8,clamp(q*2.2,0,1),'#43a047','КАМИКАЦУ')+bar(780,0.2,clamp(q2*2.5,0,1),'#e53935','ЖАПОНИЯ');
+    tx=cap('БҮКІЛ ЕЛДЕ —<br><span class="y">ШАМАМЕН 20%</span>',150,100,q);}
+   break;
+  case 5: { bg=shop35();const tk=a('tegin');
+   for(let i=0;i<9;i++){const r=Math.floor(i/3),x=200+(i%3)*340,y=760+r*330,d=clamp((lt-0.1-i*0.22)/0.35,0,1);if(d<=0)continue;if(i==7&&tk>0)continue;fx+=goods35(i,x,y-(1-easeOut(d))*260,1.25);}
+   if(a('kez')>0)fx+=man35(372,1440,1.5,tk>0?t:0,0,'#1e88e5',tk>0?goods35(1,72,90,0.75):'');
+   tx=a('duken')<0?cap('КЕРЕКСІЗ, БІРАҚ<br><span class="y">БҮТІН ЗАТТАР</span>',120,98,lt):tk<0?cap('<span class="y">АРНАЙЫ</span><br>ДҮКЕНГЕ ҚОЯДЫ',120,102,a('duken')):cap('КЕЗ КЕЛГЕН АДАМҒА<br><span class="y">ТЕГІН!</span>',110,74,tk);break;}
+  case 6: if(a('bug')<0){bg=center35();ch=hostAt(t,{y:900+Math.sin(t*2.2)*6});
+    tx=cap('ДҰРЫС <span class="y">БӨЛІНГЕН</span>',130,88,lt)+(a('emes')>0?cap('ҚОҚЫС — <span style="color:#ff8a80">ҚОҚЫС ЕМЕС</span>',245,70,a('emes')):'')+(a('shik')>0?card('<div>ПАЙДАЛЫ <span style="color:#ffd21f">ШИКІЗАТ!</span></div>',60,390,960,170,'#2e9e4f',70,a('shik')):'');}
+   else{const q=a('bug'),w=a('plas');bg=homeRoom();ch=hostAt(t);
+    for(const [x,c,l,kd] of [[200,'#fbc02d','ПЛАСТИК',1],[880,'#1e88e5','ҚАҒАЗ',0]]){if(w>0)for(let j=0;j<3;j++){const d=clamp((w-j*0.4-(kd?0:0.25))/0.5,0,1);if(d>0&&d<1)fx+=item35(kd,x,1000+d*d*430,1.0,d*180);}fx+=bin35(x,1600,0.95,c,l,q+0.1,t);}
+    tx=cap('<span class="y">БҮГІННЕН</span> БАСТА!',130,82,q)+(w>0?card('<div>ПЛАСТИК ПЕН ҚАҒАЗДЫ<br><span style="color:#ffd21f">БӨЛЕК ЖИНА</span></div>',60,290,960,240,'#2e9e4f',62,w):'');}
+   break;
+  default: bg=hills35(t);ch=hostAt(t);
+   tx=cap('ҚОҚЫСТЫ <span class="y">45&nbsp;ТҮРГЕ</span><br>БӨЛЕТІН ҚАЛАШЫҚ',130,84,lt)+qEnd(lt,P35.ras-SEG[7][0],P35.otir-SEG[7][0],P35.kom-SEG[7][0],'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
