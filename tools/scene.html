@@ -2141,6 +2141,78 @@ RENDERERS.kamikatsu35=function(t,k,lt){let bg='',fx='',ch='',tx='';const a=n=>t-
    tx=cap('ҚОҚЫСТЫ <span class="y">45&nbsp;ТҮРГЕ</span><br>БӨЛЕТІН ҚАЛАШЫҚ',130,84,lt)+qEnd(lt,P35.ras-SEG[7][0],P35.otir-SEG[7][0],P35.kom-SEG[7][0],'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ---------- 36: Everest garbage ---------- */
+function snow36(t){let s='';for(let i=0;i<46;i++){const x=(i*137+t*(30+i%5*14)+Math.sin(t+i)*18)%1120-20,y=(i*211+t*(90+i%7*26))%1960-20;s+=`<circle cx="${x}" cy="${y}" r="${4+i%4*2}" fill="#fff" opacity=".8"/>`;}return s;}
+function flags36(x1,y1,x2,y2,t){const C=['#1e88e5','#fff','#e53935','#43a047','#fbc02d'];let s=`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${Math.max(y1,y2)+90} ${x2} ${y2}" stroke="#4e342e" stroke-width="5" fill="none"/>`;
+ for(let i=1;i<12;i++){const u=i/12,cy=Math.max(y1,y2)+90,x=(1-u)*(1-u)*x1+2*u*(1-u)*(x1+x2)/2+u*u*x2,y=(1-u)*(1-u)*y1+2*u*(1-u)*cy+u*u*y2;s+=`<path d="M${x-26} ${y} h52 l${Math.sin(t*5+i)*8} 56 h-52z" fill="${C[i%5]}" stroke="#37474f" stroke-width="3"/>`;}return s;}
+function everest36(t){return `<defs><linearGradient id="sk36" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fd0"/><stop offset="1" stop-color="#bfe3f7"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sk36)"/>
+ <path d="M-60 1250 L190 720 L330 900 L470 760 L700 1250Z" fill="#8fa9c4"/><path d="M190 720 L110 890 L170 860 L205 920 L250 850 L330 900Z" fill="#fff"/>
+ <path d="M520 1250 L880 690 L1140 1180 V1250Z" fill="#8fa9c4"/><path d="M880 690 L775 855 L850 835 L890 910 L940 830 L985 890Z" fill="#fff"/>
+ <path d="M60 1300 L540 470 L1020 1300Z" fill="#5f7c9c"/><path d="M540 470 L1020 1300 H640 L590 900Z" fill="#48637f"/>
+ <path d="M540 470 L370 765 L440 735 L480 830 L540 750 L600 850 L650 745 L715 775Z" fill="#fff"/>
+ <path d="M720 560 q120 -60 260 -20 q-130 10 -260 50z" fill="#fff" opacity=".7"/>
+ <path d="M0 1230 Q250 1140 540 1210 T1080 1180 V1920 H0Z" fill="#eef6fb"/><path d="M0 1420 Q300 1340 620 1430 T1080 1390 V1920 H0Z" fill="#dbeaf4"/>${snow36(t)}`;}
+function camp36(t){return `<defs><linearGradient id="ck36" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15305f"/><stop offset="1" stop-color="#7fb0dc"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#ck36)"/>
+ <path d="M-40 1200 L420 420 L760 900 L1120 560 V1300 H-40Z" fill="#445f7d"/><path d="M420 420 L250 710 L340 680 L400 780 L470 690 L590 660Z" fill="#fff"/><path d="M1120 560 L930 740 L1010 730 L1120 850Z" fill="#fff"/>
+ <path d="M0 1130 Q300 1040 560 1110 T1080 1060 V1920 H0Z" fill="#e6f1f8"/><path d="M0 1400 Q360 1320 700 1400 T1080 1370 V1920 H0Z" fill="#cfe1ee"/>${snow36(t*1.8)}`;}
+function tent36(x,y,s,c,torn){return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#1b1b1b" stroke-width="9" stroke-linejoin="round"><path d="M-170 90 Q-120 -110 0 -120 Q120 -110 170 90Z" fill="${c}"/><path d="M-50 90 Q-30 -40 0 -118 Q30 -40 50 90Z" fill="#37474f"/>${torn?`<path d="M80 -70 l18 46 l22 -14 l-6 52 l28 -10" fill="none"/><path d="M-130 10 l34 10 l-14 26" fill="none"/><rect x="-116" y="-40" width="44" height="40" fill="#fff59d" stroke-width="6" transform="rotate(-14 -94 -20)"/>`:''}</g>`;}
+function oxy36(x,y,s,rot,c){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})" stroke="#1b1b1b" stroke-width="8"><rect x="-16" y="-148" width="32" height="36" fill="#cfd8dc"/><path d="M-34 -150 h68" stroke-width="14" stroke-linecap="round"/><path d="M-48 -70 q0 -48 48 -48 q48 0 48 48 v160 q0 24 -24 24 h-48 q-24 0 -24 -24z" fill="${c||'#fb8c00'}"/><rect x="-48" y="-30" width="96" height="58" fill="#fff" stroke-width="6"/><text y="17" text-anchor="middle" font-family="M" font-weight="900" font-size="46" fill="#1b1b1b" stroke="none">O₂</text></g>`;}
+function rope36(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})" fill="none"><g stroke="#1b1b1b" stroke-width="34"><ellipse rx="86" ry="60"/><path d="M80 20 q60 40 40 90"/></g><g stroke="#ec407a" stroke-width="20"><ellipse rx="86" ry="60"/><path d="M80 20 q60 40 40 90"/></g><path d="M-100 0 h30 M70 0 h30 M0 -74 v28 M0 46 v28" stroke="#fff" stroke-width="9"/></g>`;}
+function climber36(x,y,s,t,ph,c,inner,flip){const w=Math.sin(t*5+ph),b=Math.abs(w)*-10;return `<g transform="translate(${x} ${y+b}) scale(${s*(flip?-1:1)} ${s})"><path d="M-28 110 l${w*18} 80 M28 110 l${-w*18} 80" stroke="#263238" stroke-width="36" stroke-linecap="round"/>
+ <path d="M60 10 L120 40 M120 -60 V200" stroke="#1b1b1b" stroke-width="22" stroke-linecap="round"/><path d="M60 10 L118 40" stroke="${c}" stroke-width="12" stroke-linecap="round"/>
+ <path d="M-78 128 q-8 -172 78 -172 q86 0 78 172z" fill="${c}" stroke="#1b1b1b" stroke-width="8"/><path d="M-74 50 h148" stroke="#1b1b1b" stroke-width="7"/><path d="M0 -40 v168" stroke="#fff" stroke-width="7"/>
+ <circle cy="-88" r="66" fill="${c}" stroke="#1b1b1b" stroke-width="8"/><circle cy="-84" r="46" fill="${SKIN}"/><rect x="-46" y="-112" width="92" height="36" rx="16" fill="#80deea" stroke="#1b1b1b" stroke-width="8"/><path d="M-18 -58 q18 14 36 0" stroke="#7a2a20" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-62 -120 q62 -70 124 0z" fill="#fbc02d" stroke="#1b1b1b" stroke-width="8"/>${inner||''}</g>`;}
+function pile36(x,y,s,n){let g='';const L=[()=>tent36(-250,20,1.0,'#fb8c00',1),()=>oxy36(-60,10,0.95,-24),()=>tent36(230,10,1.05,'#1e88e5',1),()=>can(40,40,0.7,70,'#e53935',0.3),()=>rope36(-120,90,0.9,10),()=>oxy36(120,50,0.9,78,'#43a047'),()=>can(-330,110,0.7,-35,'#43a047'),()=>bag35(330,90,0.9,'#37474f',8),()=>can(250,130,0.62,100,'#fbc02d',0.4),()=>bag35(-20,110,0.85,'#5d4037',-8)];
+ L.forEach((f,i)=>{const p=clamp(n-i,0,1);if(p>0)g+=`<g transform="translate(0 ${-(1-easeOut(p))*500})" opacity="${clamp(p*4,0,1)}">${f()}</g>`;});return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;}
+function usd36(x,y,s,rot){return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><rect x="-150" y="-70" width="300" height="140" rx="12" fill="#66bb6a" stroke="#1b1b1b" stroke-width="9"/><rect x="-128" y="-50" width="256" height="100" fill="none" stroke="#e8f5e9" stroke-width="6"/><circle r="40" fill="#e8f5e9"/><text y="24" text-anchor="middle" font-family="M" font-weight="900" font-size="66" fill="#2e7d32">$</text></g>`;}
+const P36={tau: 0.92, iya: 2.5, ev: 3.06, al: 3.77, onda: 6.45, qoq: 7.46, tonna: 8.18, shat: 9.76, ott: 10.92, kons: 12.24, arq: 13.64, y14: 14.61, nepal: 16.14, alp: 18.14, k8: 19.09, alyp: 20.52, ait: 21.8, d4: 22.73, aiy: 23.88, y24: 24.97, ask: 26.72, t11: 29.33, esk: 31.19, y57: 32.42, biraq: 34.76, lager: 35.27, q40: 37.14, yagni: 39.47, tas: 40.33, joq: 41.81, tau2: 43.09, oz: 44.05, ras: 46.08, otir: 46.68, kom: 47.44, end: 48.9};
+RENDERERS.everest36=function(t,k,lt){let bg='',fx='',ch='',tx='';const a=n=>t-P36[n];
+ switch(k){
+  case 0: bg=everest36(t);
+   if(a('iya')<0){ch=hostAt(t,{y:930+Math.sin(t*2.2)*6});fx=flags36(-20,470,1100,440,t);tx=cap('ӘЛЕМДЕГІ ЕҢ <span class="y">БИІК</span><br>ТАУ ҚАЙСЫ?',150,104,lt+0.25);}
+   else if(a('al')<0){const q=a('ev')+0.1;fx=everest36(t)+(q>0?`<g transform="translate(540 480) scale(${easeBack(q*3)})"><path d="M0 0 V-150" stroke="#1b1b1b" stroke-width="12"/><path d="M0 -150 l130 36 l-130 40z" fill="#e53935" stroke="#1b1b1b" stroke-width="8"/></g>`+lbl35(540,1130,'8 849 м',q-0.2,150,'#ffd21f'):'');tx=q>0?cap('<span class="y">ЭВЕРЕСТ!</span>',130,160,q):'';}
+   else{const q=a('al');ch=hostAt(t,{shock:0.6,y:930});fx=flags36(-20,500,1100,470,t)+`<g transform="rotate(${Math.sin(t*4)*8} 880 800)">${lbl35(880,860,'?',q,260,'#ffd21f')}</g><g transform="rotate(${-Math.sin(t*4)*8} 190 800)">${lbl35(190,860,'?',q-0.3,260,'#ffd21f')}</g>`;tx=cap('ОНЫҢ БАСЫНДА<br><span class="y">НЕ ЖАТЫР?</span>',150,108,q);}
+   break;
+  case 1: bg=everest36(t);ch=hostAt(t);fx=flags36(-20,470,1100,440,t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,124,lt);break;
+  case 2: bg=camp36(t);
+   if(a('shat')<0){fx=pile36(540,1400,1.25,clamp(lt*6,0,10));tx=cap('<span class="y">ТОННАЛАҒАН</span><br>ҚОҚЫС!',150,124,a('tonna')+0.15);}
+   else{const it=[['shat','ЕСКІ ШАТЫРЛАР',(x,y)=>tent36(x,y,1.15,'#fb8c00',1)],['ott','ОТТЕГІ БАЛЛОНДАРЫ',(x,y)=>oxy36(x-70,y,0.95,-14)+oxy36(x+70,y,0.95,12,'#43a047')],['kons','КОНСЕРВІ БАНКАЛАРЫ',(x,y)=>can(x-75,y+10,0.85,-14,'#e53935')+can(x+75,y+10,0.85,16,'#1e88e5')],['arq','АРҚАНДАР',(x,y)=>rope36(x,y-5,1.25,0)]];
+    it.forEach(([n,l,f],i)=>{const q=a(n)+0.1;if(q<=0)return;const x=i%2?800:280,y=680+Math.floor(i/2)*500;fx+=`<g transform="translate(${x} ${y}) scale(${easeBack(q*3.5)}) translate(${-x} ${-y})"><rect x="${x-230}" y="${y-210}" width="460" height="430" rx="40" fill="#fff" opacity=".93" stroke="#1b1b1b" stroke-width="10"/>${f(x,y-25)}${lbl35(x,y+185,l,1,l.length>17?32:l.length>14?34:44,'#ffd21f')}</g>`;});
+    tx=cap('ТАУДА НЕ <span class="y">ҚАЛҒАН?</span>',190,96,a('shat'));}
+   break;
+  case 3: bg=everest36(t);
+   if(a('alp')<0){const q=lt,r=a('nepal')+0.1;fx=`<g transform="translate(540 900) scale(${easeBack(q*3)})"><rect x="-260" y="-230" width="520" height="460" rx="40" fill="#fff" stroke="#1b1b1b" stroke-width="12"/><path d="M-260 -110 v-80 q0 -40 40 -40 h440 q40 0 40 40 v80z" fill="#e53935" stroke="#1b1b1b" stroke-width="12"/><path d="M-130 -270 v80 M130 -270 v80" stroke="#1b1b1b" stroke-width="26" stroke-linecap="round"/><text y="120" text-anchor="middle" font-family="M" font-weight="900" font-size="180" fill="#1b1b1b">2014</text></g>`+(r>0?stamp(540,1330,'ЕРЕЖЕ!',r*3):'');
+    tx=cap('НЕПАЛДА',140,110,r)+cap('<span class="y">ҚАТАЛ ЕРЕЖЕ</span>',270,118,r-0.5);}
+   else if(a('ait')<0){const q=a('alp'),w=a('k8')+0.1;
+    fx=climber36(200+Math.min(q,1.6)*70,1290,1.9,t,0,'#e53935',`<g transform="translate(-95 40)">${bag35(0,0,0.62,'#43a047',-8)}</g>`)+
+     (w>0?`<g transform="translate(840 1330) scale(${easeBack(w*3)})"><path d="M-170 190 h340 l-40 -90 h-260z" fill="#90a4ae" stroke="#1b1b1b" stroke-width="10"/><rect x="-190" y="80" width="380" height="30" rx="12" fill="#cfd8dc" stroke="#1b1b1b" stroke-width="9"/><rect x="-84" y="122" width="168" height="56" rx="10" fill="#1b1b1b"/><text y="165" text-anchor="middle" font-family="M" font-weight="900" font-size="46" fill="#76ff03">${Math.min(8,Math.round(w*10))} кг</text>${bag35(0,-10,1.15,'#43a047',0)}</g>`:'');
+    tx=cap('ӘР АЛЬПИНИСТ',140,96,q)+(w>0?cap('КЕМІНДЕ <span class="y">8 КЕЛІ</span><br>ҚОҚЫС АЛЫП ТҮСЕДІ',260,76,w):'');}
+   else{const q=a('d4')+0.15,f=clamp(a('aiy')/1.0,0,1);ch=hostAt(t,{shock:0.7,y:960});
+    if(q>0)for(let i=0;i<5;i++)fx+=`<g opacity="${1-f}">${usd36(540+(i-2)*(60+f*330),800-i%2*20+f*(i%2*160-60),1.15*easeBack(q*4-i*0.2),(i-2)*12+f*200)}</g>`;
+    tx=q>0?cap('<span class="y">4 000 $</span>',130,170,q)+cap('КЕПІЛАҚЫ <span style="color:#ff8a80">КҮЙЕДІ!</span>',330,84,a('aiy')+0.1):cap('ӘЙТПЕСЕ...',170,120,a('ait'));}
+   break;
+  case 4: bg=everest36(t);
+   if(a('esk')<0){const q=lt,C=['#558b2f','#e53935','#558b2f','#1e88e5'],w=a('t11')+0.1;
+    for(let i=0;i<4;i++)fx+=climber36(940+i*210-q*205,1120+(3-i)*0+Math.max(0,(540-(940+i*210-q*205))*0.22),1.15,t,i*1.4,C[i],`<g transform="translate(-92 30)">${bag35(0,0,0.62,['#fbc02d','#8e24aa','#37474f','#fb8c00'][i],-6)}</g>`,1);
+    if(w>0)fx+=pile36(540,1500,1.0,clamp(w*7,0,10));
+    tx=w<=0?(a('ask')<0?cap('<span class="y">2024</span> ЖЫЛ',150,140,q):cap('ӘСКЕРИЛЕР МЕН<br><span class="y">ШЕРПАЛАР</span>',150,92,a('ask'))):cap(`<span class="y">${Math.min(11,Math.max(1,Math.round(w*14)))} ТОННА</span>`,130,170,w)+cap('ҚОҚЫС ТҮСІРДІ!',340,96,w-0.4);}
+   else{const q=a('esk'),w=a('y57')+0.1;fx=`<g transform="translate(540 1080) rotate(${Math.sin(t*3)*5}) scale(${2.1*easeBack(q*3)})">${can(0,0,1,0,'#a1887f',0.25)}<path d="M-50 -20 l22 18 l-14 26 M30 -60 l-12 24 l20 14" stroke="#4e342e" stroke-width="7" fill="none"/></g>`+(w>0?stamp(540,1480,'1957 жыл',w*3):'');
+    tx=cap('ЕҢ <span class="y">ЕСКІСІ</span>',140,124,q)+(w>0?cap('67 ЖЫЛ БҰРЫНҒЫ!',300,78,w-0.6):'');}
+   break;
+  case 5: bg=camp36(t);{const w=a('q40')+0.1;
+    fx=tent36(180,1090,0.7,'#fbc02d')+tent36(900,1070,0.7,'#e53935')+pile36(540,1400,1.25,w>0?clamp(5+w*6,0,10):clamp(a('lager')*3,0,5));
+    tx=w<=0?(a('lager')<0?cap('БІРАҚ...',170,130,lt):cap('ЕҢ БИІК ЛАГЕРЬ',150,96,a('lager'))+cap('<span class="y">8 000 МЕТР</span>',270,128,a('lager')-0.3)):cap('ӘЛІ <span class="y">40–50</span>',130,160,w)+cap('ТОННА ҚАЛУЫ МҮМКІН',320,66,w-0.4);}
+   break;
+  case 6: bg=everest36(t);
+   if(a('tau2')<0){ch=hostAt(t);fx=flags36(-20,500,1100,470,t)+(a('tas')>0?can(170,1010,0.7*easeBack(a('tas')*3),-20+Math.sin(t*3)*6,'#e53935')+bag35(910,1010,0.9*easeBack(a('tas')*3-0.5),'#43a047',8):'');
+    tx=a('tas')<0?cap('ЯҒНИ...',170,130,lt):cap('ТАСТАҒАН ҚОҚЫС',140,84,a('tas'))+(a('joq')>0?cap('<span class="y">ӨЗДІГІНЕН</span><br>ЖОҒАЛМАЙДЫ',255,104,a('joq')):'');}
+   else{const q=a('tau2'),w=a('oz');fx=flags36(-20,560,1100,530,t)+climber36(330+q*90,1280,2.1,t,0,'#1e88e5',w>0?`<g transform="translate(-100 40) scale(${easeBack(w*3)})">${bag35(0,0,0.75,'#43a047',-8)}</g>`:'')+(w>0?'':bag35(240,1560,1.1,'#43a047',0));
+    tx=cap('ТАУҒА ШЫҚСАҢ',130,92,q)+(w>0?card('<div>ҚОҚЫСЫҢДЫ<br><span style="color:#ffd21f">АЛЫП ҚАЙТ!</span></div>',90,260,900,250,'#2e9e4f',88,w):'');}
+   break;
+  default: bg=everest36(t);ch=hostAt(t);
+   tx=cap('ЭВЕРЕСТТЕ<br><span class="y">ТОННАЛАҒАН ҚОҚЫС</span>',130,74,lt)+qEnd(lt,P36.ras-SEG[7][0],P36.otir-SEG[7][0],P36.kom-SEG[7][0],'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
