@@ -2348,6 +2348,62 @@ RENDERERS.ocean38=function(t,k,lt){let bg='',fx='',ch='',tx='';const a=n=>t-P38[
   default: bg=ocean38(t,700);ch=hostAt(t);tx=cap('ҚАЗАҚСТАННЫҢ ЖАРТЫСЫНАН<br><span class="y">ҮЛКЕН ҚОҚЫС АЛАБЫ</span>',140,62,lt)+qEnd(lt,P38.ras-SEG[7][0],P38.otir-SEG[7][0],P38.kom-SEG[7][0],'✓ РАС','✕ ӨТІРІК');
  } return [bg,fx,ch,tx];};
 
+/* ===== 39: shoes indoors ===== */
+const SOLE39='M0 -300 C105 -300 142 -200 128 -90 C118 -5 88 40 94 125 C104 235 70 300 0 300 C-70 300 -100 235 -92 125 C-86 40 -134 0 -138 -95 C-142 -205 -100 -300 0 -300Z';
+function sole39(x,y,s,rot,c,n,t,p){let tr='';for(let i=0;i<7;i++)tr+=`<path d="M-104 ${-235+i*34} q52 -24 104 0 t104 0" stroke="#1b1b1b" stroke-width="11" fill="none" opacity=".55"/>`;for(let i=0;i<4;i++)tr+=`<path d="M-64 ${130+i*38} h128" stroke="#1b1b1b" stroke-width="12" stroke-linecap="round" opacity=".55"/>`;
+ return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})"><path d="${SOLE39}" fill="${c||'#8d9aa3'}" stroke="#1b1b1b" stroke-width="16" stroke-linejoin="round"/>${tr}${n?germsIn(0,-110,190,290,Math.ceil(n*.65),t,p===undefined?1:p)+germsIn(0,180,110,150,Math.floor(n*.35),t,p===undefined?1:p):''}</g>`;}
+function shoe39(x,y,s,rot,c){c=c||'#e53935';return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})" stroke="#1b1b1b" stroke-width="11" stroke-linejoin="round"><path d="M-150 -20 L-158 -150 Q-150 -172 -120 -160 Q-70 -140 -30 -162 Q20 -100 90 -84 Q168 -70 170 -20Z" fill="${c}"/><path d="M92 -84 Q168 -70 170 -20 H84 Q74 -60 92 -84Z" fill="#fff"/><path d="M-30 -120 l34 -22 M0 -94 l34 -24 M34 -74 l30 -26" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M-156 -110 q30 14 44 90" fill="none" stroke="#fff" stroke-width="10"/><rect x="-164" y="-28" width="344" height="44" rx="20" fill="#fafafa"/><path d="M-110 -4 h230" stroke-width="5" opacity=".4"/></g>`;}
+function hall39(open){let s=`<rect width="1080" height="1920" fill="#f2e3c6"/><rect width="1080" height="130" fill="#e6d0a4"/>`;
+ for(let i=0;i<9;i++)s+=`<rect x="${i*130+20}" y="130" width="46" height="1130" fill="#fff" opacity=".22"/>`;
+ s+=`<rect x="70" y="430" width="430" height="840" rx="10" fill="#6d4c41"/>`+(open?`<rect x="100" y="460" width="370" height="810" fill="#9fd6f0"/><path d="M100 900 l60 -60 v-120 h90 v80 h60 v-140 h100 v180 l60 30 V1270 H100Z" fill="#b0bec5"/><rect x="100" y="1080" width="370" height="190" fill="#8bc34a"/><path d="M230 1270 L270 1080 h40 L390 1270Z" fill="#cfc6bd"/><path d="M100 460 L10 400 V1330 L100 1270Z" fill="#8d5a3b" stroke="#5d4037" stroke-width="8"/>`
+  :`<rect x="100" y="460" width="370" height="810" fill="#a1673f"/><rect x="140" y="510" width="290" height="300" rx="10" fill="#8d5a3b"/><rect x="140" y="860" width="290" height="350" rx="10" fill="#8d5a3b"/><circle cx="430" cy="850" r="20" fill="#ffd54f" stroke="#5d4037" stroke-width="6"/>`);
+ s+=`<rect x="610" y="520" width="400" height="36" rx="10" fill="#8d6e63"/><path d="M670 556 v34 q0 20 20 20 M930 556 v34 q0 20 20 20" stroke="#5d4037" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M640 620 q50 -50 100 0 l26 290 h-150z" fill="#2c5bb0"/><path d="M690 590 v320" stroke="#e3b23c" stroke-width="9"/><path d="M910 620 q40 -30 70 0 l10 190 h-92z" fill="#e57361"/>
+ <rect y="1260" width="1080" height="660" fill="#c08a5a"/><rect y="1260" width="1080" height="22" fill="#8d5a3b"/>`;
+ for(let r=1;r<6;r++)s+=`<path d="M0 ${1282+r*r*12+r*55} H1080" stroke="#9a6a40" stroke-width="5" opacity=".6"/>`;
+ return s+`<path d="M90 1300 H480 L530 1400 H40Z" fill="#43a047" stroke="#2e7d32" stroke-width="10"/>`;}
+function shelf39(x,y,s,n,t){let o='';const C=['#e53935','#1e88e5','#fb8c00','#43a047'];for(let i=0;i<4;i++){const q=easeBack(clamp((n-i*0.16)*4,0,1));if(n>i*0.16)o+=shoe39(-150+(i%2)*300,i<2?-240:-35,0.7*q,0,C[i]);}
+ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-330" y="-420" width="28" height="450" fill="#6d4c41" stroke="#1b1b1b" stroke-width="9"/><rect x="302" y="-420" width="28" height="450" fill="#6d4c41" stroke="#1b1b1b" stroke-width="9"/>${[-230,-25].map(yy=>`<rect x="-330" y="${yy}" width="660" height="30" rx="6" fill="#a1673f" stroke="#1b1b1b" stroke-width="9"/>`).join('')}${o}</g>`;}
+function step39(t){ // shoe walks over clean tiles, leaving germs
+ const T=1.75,st=Math.floor(t/T),f=(t/T)%1,px=i=>200+i*195,Y=i=>1500-(i%2)*70;let s='';
+ for(let i=0;i<=st&&i<4;i++){const a=i<st?1:(f>0.55?1:0);if(a)s+=`<g transform="translate(${px(i)} ${Y(i)})"><ellipse rx="130" ry="36" fill="#9ccc65" opacity=".75"/></g>`+germsIn(px(i),Y(i)-14,190,50,6,t,1);}
+ const i=Math.min(st,3),e=st>3?1:easeOut(clamp(f/0.55,0,1)),x=px(i)-250*(1-e),y=Y(i)-Math.sin(e*Math.PI)*210-(1-e)*20,r=-18*Math.sin(e*Math.PI);
+ return s+`<g transform="translate(${x} ${y}) rotate(${r}) scale(1.25)"><path d="M-150 -140 L-160 -690 H-8 L-30 -140Z" fill="#37474f" stroke="#1b1b1b" stroke-width="11"/></g>`+shoe39(x,y,1.25,r);}
+function baby39(x,y,s,t){const a=Math.sin(t*5)*14,b=-a;const L=(x0,y0,r,c,l)=>`<g transform="translate(${x0} ${y0}) rotate(${r})"><rect x="-24" y="-10" width="48" height="${l}" rx="24" fill="${c}" stroke="#1b1b1b" stroke-width="9"/><circle cy="${l-8}" r="27" fill="${SKIN}" stroke="#1b1b1b" stroke-width="8"/></g>`;
+ return `<g transform="translate(${x} ${y+Math.abs(Math.sin(t*5))*-8}) scale(${s})"><ellipse cx="10" cy="168" rx="230" ry="20" opacity=".18"/>${L(80,40,b-5,'#ffca28',115)}${L(-120,60,30+a,'#ffca28',90)}<path d="M-190 40 Q-200 -70 -80 -80 Q50 -95 120 -40 Q140 60 60 80 Q-120 110 -190 40Z" fill="#ffd54f" stroke="#1b1b1b" stroke-width="11"/><circle cx="-60" cy="-10" r="14" fill="#fff"/><circle cx="20" cy="20" r="14" fill="#fff"/><circle cx="-120" cy="30" r="12" fill="#fff"/>${L(50,50,a-5,'#ffd54f',110)}${L(-140,60,30+b,'#ffd54f',92)}
+ <g transform="translate(165 -100) rotate(${Math.sin(t*2.5)*5})"><circle r="104" fill="${SKIN}" stroke="#1b1b1b" stroke-width="11"/><circle cx="-92" cy="12" r="22" fill="${SKIN}" stroke="#1b1b1b" stroke-width="8"/><path d="M-20 -100 q20 -44 44 -14 q-18 -8 -20 18" fill="#3b2414" stroke="#3b2414" stroke-width="8"/><circle cx="10" cy="-6" r="13" fill="#1d120a"/><circle cx="66" cy="-6" r="13" fill="#1d120a"/><circle cx="14" cy="-11" r="4" fill="#fff"/><circle cx="70" cy="-11" r="4" fill="#fff"/><circle cx="-10" cy="32" r="20" fill="#f28b8b" opacity=".6"/><circle cx="82" cy="30" r="16" fill="#f28b8b" opacity=".6"/><path d="M14 34 q26 36 48 0z" fill="#7a1f24"/></g></g>`;}
+function mop39(x,y,s,t){const d=Math.sin(t*4)*150;let f='';for(let i=0;i<8;i++)f+=`<path d="M${-84+i*24} 0 q${-10-d*0.1} 50 ${-d*0.12+(i-4)*8} 96" stroke="${i%2?'#eceff1':'#cfd8dc'}" stroke-width="30" stroke-linecap="round" fill="none"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="100" rx="330" ry="46" fill="#b3e5fc" opacity=".8"/><g transform="translate(${d} 0)"><path d="M0 0 L${60-d*0.3} -640" stroke="#1b1b1b" stroke-width="38" stroke-linecap="round"/><path d="M0 0 L${60-d*0.3} -640" stroke="#fb8c00" stroke-width="22" stroke-linecap="round"/><g stroke-linejoin="round">${f}</g><rect x="-110" y="-30" width="220" height="50" rx="20" fill="#1e88e5" stroke="#1b1b1b" stroke-width="10"/></g></g>`;}
+const P39={ui: 1.08, ariz: 4.59, ush: 7.02, bir: 9.68, orta: 10.95, sany: 12.04, al: 14.68, taza: 16.22, p90: 17.99, kosh: 20.14, hou: 22.31, otyz: 23.66, bes: 25.14, ish: 27.04, yag: 29.7, bos: 30.97, jai: 32.61, nag: 33.82, she: 35.73, juu: 36.97, sur: 38.33, bala: 39.84, ras: 42.67, bak: 13.19, otir: 43.45, kom: 44.3};
+RENDERERS.shoes39=function(t,k,lt){let bg='',fx='',ch='',tx='';const a=n=>t-P39[n]+0.1;
+ switch(k){
+  case 0:{bg=hall39(1);const x=Math.min(250+lt*190,800),q=a('ui');let pr='';for(let i=0;i<5;i++){const px=330+i*125;if(px<x-60)pr+=`<g transform="translate(${px} ${1640+(i%2)*34})"><ellipse rx="52" ry="17" fill="#5d4037" opacity=".6"/></g>`+germsIn(px,1620+(i%2)*34,90,30,2,t,1);}
+   fx=pr+body37(x,1620,2.1,t*0.62,{kz:1});tx=q<0?cap('КӨШЕДЕН <span class="y">КЕЛІП...</span>',170,108,lt+0.3):cap('ҮЙГЕ <span class="y">АЯҚ КИІММЕН</span><br>КІРЕСІҢ БЕ?',140,80,q);break;}
+  case 1: bg=hall39(0);ch=hostAt(t);tx=cap('ОНДА <span class="y">ТЫҢДА!</span>',180,124,lt);break;
+  case 2:{bg=lab();const u=a('ush'),b=a('bir'),n=a('sany'),m=a('bak');
+   if(u<0){ch=scientist({x:0,y:810,s:1,mouth:0,blink:blinkAt(t)});tx=cap('<span class="y">АРИЗОНА</span><br>УНИВЕРСИТЕТІ',140,112,lt);}
+   else if(b<0){fx=[[320,900,'#e53935'],[760,900,'#1e88e5'],[320,1230,'#fb8c00'],[760,1230,'#43a047']].map(([x,y,c],i)=>shoe39(x,y,1.05*easeBack(clamp(u*3-i*.35,0,1)),Math.sin(t*3+i)*4,c)).join('');tx=cap('<span class="y">3 АЙ</span> КИІЛГЕН<br>АЯҚ КИІМДЕР',140,108,u);}
+   else{fx=sole39(540,1130,1.45*easeBack(b*3),Math.sin(t*1.5)*3,'#8d9aa3',26,t,clamp(n<0?0.15:0.15+n*.8,0,1));tx=n<0?cap('1 АЯҚ КИІМДЕ<br><span class="y">ОРТА ЕСЕППЕН</span>',140,100,b):cap(`<span class="y" style="white-space:nowrap">${Math.round(421*easeOut(n/1.2))} 000</span>`,120,180,n)+cap('БАКТЕРИЯ',325,110,m);}
+   break;}
+  case 3:{bg=tFloor(0);const q=a('p90'),w=a('kosh'),z=a('taza');fx=step39(Math.max(0,t-SEG[3][0]));
+   tx=q<0?(z<0?cap('СОЛ АЯҚ КИІММЕН...',170,90,lt):cap('<span class="y">ТАЗА ЕДЕНДІ</span><br>БАССА ШЕ?',140,120,z)):cap('<span class="y">90%+</span>',90,200,q)+(w>0?cap('ЖАҒДАЙДА<br>ЕДЕНГЕ <span class="y">КӨШКЕН!</span>',325,88,w):'');break;}
+  case 4:{const o=a('otyz'),b=a('bes'),i5=a('ish');
+   if(b<0){bg=worldBg(t);let h='';if(o>0)for(let i=0;i<30;i++)h+=houseIcon(170+(i%6)*148,720+Math.floor(i/6)*175,0.72,clamp(o*1.6-i*0.035,0,1),t,i);else h=pin37(540,1200,2.2,lt+.1,t);fx=h;tx=o<0?cap('<span class="y">ХЬЮСТОН</span><br>АҚШ',150,130,lt):cap('<span class="y">30 ҮЙ</span> ТЕКСЕРІЛДІ',160,104,o);}
+   else{bg=lab();fx=`<rect y="560" width="1080" height="1010" fill="#16324a" opacity=".55"/>`+[0,1,2,3,4].map(i=>{const bad=i==1||i==3,on=bad&&b>0.8;return sole39([210,540,870,375,705][i],i<3?800:1300,0.68*easeBack(clamp(b*3-i*.3,0,1)),0,on?'#ef5350':'#b0bec5',on?7:0,t,1);}).join('');
+    tx=cap('ӘР 5 ТАБАННЫҢ<br><span class="y">ЕКЕУІНЕН</span>',80,94,b)+(i5>0?cap('ІШЕК АУРУЫН ҚОЗДЫРАТЫН<br><span class="y">БАКТЕРИЯ</span> ШЫҚТЫ!',330,56,i5):'');}
+   break;}
+  case 5:{bg=hall39(0);const b=a('bos'),j=a('jai'),n=a('nag');
+   if(j<0){fx=shelf39(540,1500,1.35,b>0?b:0,t);tx=b<0?cap('ЯҒНИ...',170,140,lt):cap('<span class="y">БОСАҒАДА</span><br>ШЕШУ —',140,124,b);}
+   else{ch=hostAt(t);tx=n<0?cap('ЖАЙ ӘДЕТ <span class="y">ЕМЕС</span>',170,108,j):cap('НАҒЫЗ<br><span class="y">ГИГИЕНА!</span>',130,140,n);}
+   break;}
+  case 6:{const j=a('juu'),s=a('sur'),b=a('bala');
+   if(j<0){bg=hall39(0);fx=shelf39(540,1500,1.35,9,t);tx=cap('БОСАҒАДА <span class="y">ШЕШ</span>',170,108,lt);}
+   else if(s<0){bg=bathroom();fx=`<rect x="512" y="640" width="56" height="620" rx="24" fill="#81d4fa" opacity=".85"/><path d="M1090 560 H600 Q540 560 540 650" stroke="#1b1b1b" stroke-width="92" fill="none"/><path d="M1090 560 H600 Q540 560 540 644" stroke="#cfd8dc" stroke-width="70" fill="none"/><rect x="780" y="440" width="40" height="80" fill="#90a4ae" stroke="#1b1b1b" stroke-width="9"/><rect x="720" y="405" width="160" height="46" rx="22" fill="#e53935" stroke="#1b1b1b" stroke-width="9"/>`+sole39(540,1290,1.15,90+Math.sin(t*5)*5,'#8d9aa3',Math.max(0,Math.round(8-j*8)),t,1)+`<g>${bubbles(t,16,1500)}</g>`;tx=cap('ТАБАНЫН <span class="y">ЖИІ ЖУ</span>',170,86,j);}
+   else if(b<0){bg=hall39(0);fx=mop39(540,1500,1.2,t);tx=cap('ЕДЕНДІ <span class="y">СҮРТ</span>',170,124,s);}
+   else{bg=homeRoom();fx=baby39(300+b*130,1420,1.45,t);tx=cap('ӘСІРЕСЕ ҮЙДЕ<br><span class="y">ЕҢБЕКТЕЙТІН БАЛА</span><br>БОЛСА',120,78,b);}
+   break;}
+  default: bg=hall39(0);ch=hostAt(t);tx=cap('АЯҚ КИІМ ТАБАНЫНДА<br><span class="y">421 000 БАКТЕРИЯ</span>',140,74,lt)+qEnd(lt,P39.ras-SEG[7][0],P39.otir-SEG[7][0],P39.kom-SEG[7][0],'✓ РАС','✕ ӨТІРІК');
+ } return [bg,fx,ch,tx];};
+
 window.render=function(t){
  const k=sceneIdx(t), lt=t-SEG[k][0];
  const [bg,fx,ch,tx]=RENDERERS[window.VIDEO](t,k,lt);
